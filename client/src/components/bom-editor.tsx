@@ -733,146 +733,177 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div>
-                  <Label htmlFor="license-cost">License Unit Cost ($)</Label>
-                  <Input
-                    id="license-cost"
-                    type="number"
-                    step="0.01"
-                    value={config.licenseUnitCost}
-                    onChange={(e) => setConfig({...config, licenseUnitCost: Number(e.target.value)})}
-                    className="mt-1"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="ai-license-cost">AI License Unit Cost ($)</Label>
-                  <Input
-                    id="ai-license-cost"
-                    type="number"
-                    step="0.01"
-                    value={config.aiLicenseUnitCost}
-                    onChange={(e) => setConfig({...config, aiLicenseUnitCost: Number(e.target.value)})}
-                    className="mt-1"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="device-count">Device Count</Label>
-                  <Input
-                    id="device-count"
-                    type="number"
-                    value={config.deviceCount}
-                    onChange={(e) => setConfig({...config, deviceCount: Number(e.target.value)})}
-                    className="mt-1"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="resource-band">Resource Band</Label>
-                  <Select 
-                    value={config.resourceBand} 
-                    onValueChange={(value) => setConfig({...config, resourceBand: value})}
-                  >
-                    <SelectTrigger className="mt-1 text-xs">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="G7-G10 (Offshore)">G7-G10 (Offshore)</SelectItem>
-                      <SelectItem value="G5-G6 (Offshore)">G5-G6 (Offshore)</SelectItem>
-                      <SelectItem value="G3-G4 (Offshore)">G3-G4 (Offshore)</SelectItem>
-                      <SelectItem value="Senior (Band 3)">Senior (Band 3)</SelectItem>
-                      <SelectItem value="Mid-Level (Band 2)">Mid-Level (Band 2)</SelectItem>
-                      <SelectItem value="Junior (Band 1)">Junior (Band 1)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                
-                <div>
-                  <Label htmlFor="consulting-rate">Consulting Rate ($)</Label>
-                  <Input
-                    id="consulting-rate"
-                    type="number"
-                    step="0.01"
-                    value={config.consultingRate}
-                    onChange={(e) => setConfig({...config, consultingRate: Number(e.target.value)})}
-                    className="mt-1"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="bau-resources">BAU Resources</Label>
-                  <Input
-                    id="bau-resources"
-                    type="number"
-                    value={config.bauResources}
-                    onChange={(e) => setConfig({...config, bauResources: Number(e.target.value)})}
-                    className="mt-1"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="bau-weekly-rate">BAU Weekly Rate ($)</Label>
-                  <Input
-                    id="bau-weekly-rate"
-                    type="number"
-                    step="0.01"
-                    value={config.bauWeeklyRate}
-                    onChange={(e) => setConfig({...config, bauWeeklyRate: Number(e.target.value)})}
-                    className="mt-1"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="consulting-weeks">Consulting Weeks</Label>
-                  <Input
-                    id="consulting-weeks"
-                    type="number"
-                    value={config.consultingWeeks}
-                    onChange={(e) => setConfig({...config, consultingWeeks: Number(e.target.value)})}
-                    className="mt-1"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="deal-duration">Deal Duration</Label>
-                  <Input
-                    id="deal-duration"
-                    type="number"
-                    value={config.dealDuration}
-                    onChange={(e) => setConfig({...config, dealDuration: Number(e.target.value)})}
-                    className="mt-1"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="deal-duration-unit">Duration Unit</Label>
-                  <Select 
-                    value={config.dealDurationUnit} 
-                    onValueChange={(value) => setConfig({...config, dealDurationUnit: value})}
-                  >
-                    <SelectTrigger className="mt-1 text-xs">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Weeks">Weeks</SelectItem>
-                      <SelectItem value="Months">Months</SelectItem>
-                      <SelectItem value="Years">Years</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-              
-              <div className="mt-4 p-3 bg-blue-50 rounded border">
-                <p className="text-sm text-blue-800">
-                  <strong>Preview:</strong> License: ${(config.deviceCount * config.licenseUnitCost).toLocaleString()} | 
-                  AI: ${(config.deviceCount * config.aiLicenseUnitCost).toLocaleString()} | 
-                  Consulting: ${config.consultingRate.toLocaleString()} | 
-                  BAU Annual: ${(config.bauResources * config.bauWeeklyRate * 52).toLocaleString()} | 
-                  Deal Duration: {config.dealDuration} {config.dealDurationUnit}
-                </p>
-              </div>
+              <Tabs defaultValue="license" className="w-full">
+                <TabsList className="grid w-full grid-cols-3">
+                  <TabsTrigger value="license">License</TabsTrigger>
+                  <TabsTrigger value="consulting">Consulting</TabsTrigger>
+                  <TabsTrigger value="bau">BAU</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="license" className="mt-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label htmlFor="license-cost">License Unit Cost ($)</Label>
+                      <Input
+                        id="license-cost"
+                        type="number"
+                        step="0.01"
+                        value={config.licenseUnitCost}
+                        onChange={(e) => setConfig({...config, licenseUnitCost: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="ai-license-cost">AI License Unit Cost ($)</Label>
+                      <Input
+                        id="ai-license-cost"
+                        type="number"
+                        step="0.01"
+                        value={config.aiLicenseUnitCost}
+                        onChange={(e) => setConfig({...config, aiLicenseUnitCost: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="device-count">Device Count</Label>
+                      <Input
+                        id="device-count"
+                        type="number"
+                        value={config.deviceCount}
+                        onChange={(e) => setConfig({...config, deviceCount: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="mt-4 p-3 bg-blue-50 rounded border">
+                    <p className="text-sm text-blue-800">
+                      <strong>Preview:</strong> License: ${(config.deviceCount * config.licenseUnitCost).toLocaleString()} | 
+                      AI: ${(config.deviceCount * config.aiLicenseUnitCost).toLocaleString()}
+                    </p>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="consulting" className="mt-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <Label htmlFor="consulting-rate">Consulting Rate ($)</Label>
+                      <Input
+                        id="consulting-rate"
+                        type="number"
+                        step="0.01"
+                        value={config.consultingRate}
+                        onChange={(e) => setConfig({...config, consultingRate: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="consulting-weeks">Consulting Weeks</Label>
+                      <Input
+                        id="consulting-weeks"
+                        type="number"
+                        value={config.consultingWeeks}
+                        onChange={(e) => setConfig({...config, consultingWeeks: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="resource-band">Resource Band</Label>
+                      <Select 
+                        value={config.resourceBand} 
+                        onValueChange={(value) => setConfig({...config, resourceBand: value})}
+                      >
+                        <SelectTrigger className="mt-1 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="G7-G10 (Offshore)">G7-G10 (Offshore)</SelectItem>
+                          <SelectItem value="G5-G6 (Offshore)">G5-G6 (Offshore)</SelectItem>
+                          <SelectItem value="G3-G4 (Offshore)">G3-G4 (Offshore)</SelectItem>
+                          <SelectItem value="Senior (Band 3)">Senior (Band 3)</SelectItem>
+                          <SelectItem value="Mid-Level (Band 2)">Mid-Level (Band 2)</SelectItem>
+                          <SelectItem value="Junior (Band 1)">Junior (Band 1)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-4 p-3 bg-blue-50 rounded border">
+                    <p className="text-sm text-blue-800">
+                      <strong>Preview:</strong> Consulting: ${config.consultingRate.toLocaleString()} | 
+                      Duration: {config.consultingWeeks} Weeks | 
+                      Band: {config.resourceBand}
+                    </p>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="bau" className="mt-6">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                      <Label htmlFor="bau-resources">BAU Resources</Label>
+                      <Input
+                        id="bau-resources"
+                        type="number"
+                        value={config.bauResources}
+                        onChange={(e) => setConfig({...config, bauResources: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="bau-weekly-rate">BAU Weekly Rate ($)</Label>
+                      <Input
+                        id="bau-weekly-rate"
+                        type="number"
+                        step="0.01"
+                        value={config.bauWeeklyRate}
+                        onChange={(e) => setConfig({...config, bauWeeklyRate: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="deal-duration">Deal Duration</Label>
+                      <Input
+                        id="deal-duration"
+                        type="number"
+                        value={config.dealDuration}
+                        onChange={(e) => setConfig({...config, dealDuration: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="deal-duration-unit">Duration Unit</Label>
+                      <Select 
+                        value={config.dealDurationUnit} 
+                        onValueChange={(value) => setConfig({...config, dealDurationUnit: value})}
+                      >
+                        <SelectTrigger className="mt-1 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Weeks">Weeks</SelectItem>
+                          <SelectItem value="Months">Months</SelectItem>
+                          <SelectItem value="Years">Years</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-4 p-3 bg-blue-50 rounded border">
+                    <p className="text-sm text-blue-800">
+                      <strong>Preview:</strong> BAU Annual: ${(config.bauResources * config.bauWeeklyRate * 52).toLocaleString()} | 
+                      Deal Duration: {config.dealDuration} {config.dealDurationUnit} | 
+                      Resources: {config.bauResources}
+                    </p>
+                  </div>
+                </TabsContent>
+              </Tabs>
             </CardContent>
           </Card>
 
