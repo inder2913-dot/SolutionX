@@ -282,7 +282,10 @@ export default function BOMTemplates() {
   const allTemplates = [...predefinedTemplates, ...userTemplates];
   
   const filteredTemplates = allTemplates.filter(template => {
-    const teamMatch = templateTeam === "all" || template.category === templateTeam;
+    // Handle "My Templates" filter - show only user-created templates
+    const teamMatch = templateTeam === "all" || 
+                     (templateTeam === "my-templates" && template.tags.includes("user-created")) ||
+                     (templateTeam !== "my-templates" && template.category === templateTeam);
     const productMatch = templateProduct === "all" || template.product === templateProduct;
     return teamMatch && productMatch;
   });
@@ -422,6 +425,7 @@ export default function BOMTemplates() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Teams</SelectItem>
+                  <SelectItem value="my-templates">👤 My Templates</SelectItem>
                   <SelectItem value="Digital Workplace(DWP)">Digital Workplace (DWP)</SelectItem>
                   <SelectItem value="Digital ITO(DITO)">Digital ITO (DITO)</SelectItem>
                   <SelectItem value="Hybrid Cloud Solutions">Hybrid Cloud Solutions</SelectItem>
