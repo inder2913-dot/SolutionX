@@ -50,7 +50,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     consultingRate: 20721.25,
     bauResources: 1,
     bauWeeklyRate: 2826.92, // 147000 / 52 weeks
-    resourceBand: 'G7-G10 (Offshore)'
+    resourceBand: 'G7-G10 (Offshore)',
+    dealDuration: 12,
+    dealDurationUnit: 'Months'
   });
 
   // Initialize form data when BOM loads
@@ -594,6 +596,34 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     className="mt-1"
                   />
                 </div>
+                
+                <div>
+                  <Label htmlFor="deal-duration">Deal Duration</Label>
+                  <Input
+                    id="deal-duration"
+                    type="number"
+                    value={config.dealDuration}
+                    onChange={(e) => setConfig({...config, dealDuration: Number(e.target.value)})}
+                    className="mt-1"
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="deal-duration-unit">Duration Unit</Label>
+                  <Select 
+                    value={config.dealDurationUnit} 
+                    onValueChange={(value) => setConfig({...config, dealDurationUnit: value})}
+                  >
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Weeks">Weeks</SelectItem>
+                      <SelectItem value="Months">Months</SelectItem>
+                      <SelectItem value="Years">Years</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
               
               <div className="mt-4 p-3 bg-blue-50 rounded border">
@@ -601,7 +631,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <strong>Preview:</strong> License: ${(config.deviceCount * config.licenseUnitCost).toLocaleString()} | 
                   AI: ${(config.deviceCount * config.aiLicenseUnitCost).toLocaleString()} | 
                   Consulting: ${config.consultingRate.toLocaleString()} | 
-                  BAU Annual: ${(config.bauResources * config.bauWeeklyRate * 52).toLocaleString()}
+                  BAU Annual: ${(config.bauResources * config.bauWeeklyRate * 52).toLocaleString()} | 
+                  Deal Duration: {config.dealDuration} {config.dealDurationUnit}
                 </p>
               </div>
             </CardContent>
