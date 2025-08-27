@@ -330,12 +330,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     }
   }, [config, bom]);
 
-  // Populate countries for existing items that don't have them set (one-time only)
+  // Update countries for existing items when global location settings change
   useEffect(() => {
     if (bom && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
-      // Update consulting items that have location but no country
+      // Update consulting items based on their location type
       setConsultingItems(items => items.map(item => {
-        if (item.location && !item.country) {
+        if (item.location) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
@@ -347,9 +347,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         return item;
       }));
       
-      // Update BAU items that have location but no country
+      // Update BAU items based on their location type
       setBauItems(items => items.map(item => {
-        if (item.location && !item.country) {
+        if (item.location) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
