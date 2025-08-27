@@ -325,6 +325,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         setManuallyOverriddenItems(new Set(bom.manuallyOverriddenItems));
       }
       
+      // Restore manually overridden wages if saved
+      if (bom.manuallyOverriddenWages) {
+        setManuallyOverriddenWages(new Set(bom.manuallyOverriddenWages));
+      }
+      
     }
   }, [bom]);
 
@@ -347,36 +352,29 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     }
   }, [config, bom]);
 
-  // Track which items have been manually overridden
+  // Track which items have been manually overridden (countries and wages)
   const [manuallyOverriddenItems, setManuallyOverriddenItems] = useState<Set<string>>(new Set());
+  const [manuallyOverriddenWages, setManuallyOverriddenWages] = useState<Set<string>>(new Set());
 
   // Track when BOM data is fully loaded (including manual overrides)
   const [isBomFullyLoaded, setIsBomFullyLoaded] = useState(false);
   
   useEffect(() => {
-    if (bom && bom.manuallyOverriddenItems !== undefined) {
-      // BOM is fully loaded when both bom exists and manual overrides are processed
+    if (bom && bom.manuallyOverriddenItems !== undefined && bom.manuallyOverriddenWages !== undefined) {
+      // BOM is fully loaded when both bom exists and all manual overrides are processed
       setIsBomFullyLoaded(true);
     } else {
       setIsBomFullyLoaded(false);
     }
   }, [bom]);
 
-  // Initial population when BOM loads - only fill empty countries, preserve database values and manual overrides
+  // Initial population when BOM loads - only fill empty countries and wages, preserve database values and manual overrides
   useEffect(() => {
-    console.log('Initial population effect running with:');
-    console.log('- BOM exists:', !!bom);
-    console.log('- BOM fully loaded:', isBomFullyLoaded);
-    console.log('- LocationSettings:', locationSettings);
-    console.log('- ManuallyOverriddenItems:', Array.from(manuallyOverriddenItems));
-    
     if (isBomFullyLoaded && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
       // Only populate items that have location but no country AND aren't manually overridden
       setConsultingItems(items => {
-        console.log('Processing consulting items for initial population:', items.map(item => ({ id: item.id, location: item.location, country: item.country, isOverridden: manuallyOverriddenItems.has(item.id) })));
         return items.map(item => {
           const shouldUpdate = item.location && !item.country && !manuallyOverriddenItems.has(item.id);
-          console.log(`Item ${item.id}: shouldUpdate=${shouldUpdate}, location=${item.location}, country=${item.country}, overridden=${manuallyOverriddenItems.has(item.id)}`);
           if (shouldUpdate) {
             const newItem = { ...item };
             if (item.location === 'Offshore' && locationSettings.offshore.country) {
@@ -384,12 +382,25 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
             } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
               newItem.country = locationSettings.onsite.country;
             }
-            console.log(`Updated ${item.id} country from '${item.country}' to '${newItem.country}'`);
             return newItem;
           }
           return item; // Keep existing country values and manual overrides
         });
       });
+      
+      // Populate wages from global settings (similar to countries)
+      setConsultingItems(items => items.map(item => {
+        if (item.location && !item.wagesPerHour && !manuallyOverriddenWages.has(item.id)) {
+          const newItem = { ...item };
+          if (item.location === 'Offshore' && locationSettings.offshore.wagesPerHour) {
+            newItem.wagesPerHour = locationSettings.offshore.wagesPerHour;
+          } else if (item.location === 'Onsite' && locationSettings.onsite.wagesPerHour) {
+            newItem.wagesPerHour = locationSettings.onsite.wagesPerHour;
+          }
+          return newItem;
+        }
+        return item; // Keep existing wage values and manual overrides
+      }));
       
       setBauItems(items => items.map(item => {
         if (item.location && !item.country && !manuallyOverriddenItems.has(item.id)) {
@@ -403,14 +414,27 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         }
         return item; // Keep existing country values and manual overrides
       }));
+      
+      setBauItems(items => items.map(item => {
+        if (item.location && !item.wagesPerHour && !manuallyOverriddenWages.has(item.id)) {
+          const newItem = { ...item };
+          if (item.location === 'Offshore' && locationSettings.offshore.wagesPerHour) {
+            newItem.wagesPerHour = locationSettings.offshore.wagesPerHour;
+          } else if (item.location === 'Onsite' && locationSettings.onsite.wagesPerHour) {
+            newItem.wagesPerHour = locationSettings.onsite.wagesPerHour;
+          }
+          return newItem;
+        }
+        return item; // Keep existing wage values and manual overrides
+      }));
     }
-  }, [isBomFullyLoaded, locationSettings, manuallyOverriddenItems]); // Wait for BOM to be fully loaded
+  }, [isBomFullyLoaded, locationSettings, manuallyOverriddenItems, manuallyOverriddenWages]); // Wait for BOM to be fully loaded
 
   // Handle user changes to global location settings
   const handleLocationSettingsChange = (newSettings: any) => {
     setLocationSettings(newSettings);
     
-    // Only update items that don't have countries set and aren't manually overridden
+    // Update countries for items that don't have countries set and aren't manually overridden
     if (newSettings.offshore.country || newSettings.onsite.country) {
       setConsultingItems(items => items.map(item => {
         if (item.location && !manuallyOverriddenItems.has(item.id) && !item.country) {
@@ -432,6 +456,35 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
             newItem.country = newSettings.offshore.country;
           } else if (item.location === 'Onsite' && newSettings.onsite.country) {
             newItem.country = newSettings.onsite.country;
+          }
+          return newItem;
+        }
+        return item;
+      }));
+    }
+    
+    // Update wages for items that don't have manual wage overrides
+    if (newSettings.offshore.wagesPerHour || newSettings.onsite.wagesPerHour) {
+      setConsultingItems(items => items.map(item => {
+        if (item.location && !manuallyOverriddenWages.has(item.id)) {
+          const newItem = { ...item };
+          if (item.location === 'Offshore' && newSettings.offshore.wagesPerHour) {
+            newItem.wagesPerHour = newSettings.offshore.wagesPerHour;
+          } else if (item.location === 'Onsite' && newSettings.onsite.wagesPerHour) {
+            newItem.wagesPerHour = newSettings.onsite.wagesPerHour;
+          }
+          return newItem;
+        }
+        return item;
+      }));
+      
+      setBauItems(items => items.map(item => {
+        if (item.location && !manuallyOverriddenWages.has(item.id)) {
+          const newItem = { ...item };
+          if (item.location === 'Offshore' && newSettings.offshore.wagesPerHour) {
+            newItem.wagesPerHour = newSettings.offshore.wagesPerHour;
+          } else if (item.location === 'Onsite' && newSettings.onsite.wagesPerHour) {
+            newItem.wagesPerHour = newSettings.onsite.wagesPerHour;
           }
           return newItem;
         }
@@ -572,13 +625,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const updateConsultingItem = (id: string, field: string, value: any) => {
     // Mark item as manually overridden if country is being changed
     if (field === 'country') {
-      console.log('Marking consulting item as manually overridden:', id);
-      setManuallyOverriddenItems(prev => {
-        const newSet = new Set(prev);
-        newSet.add(id);
-        console.log('Updated manuallyOverriddenItems:', Array.from(newSet));
-        return newSet;
-      });
+      setManuallyOverriddenItems(prev => new Set(prev).add(id));
+    }
+    
+    // Mark item as manually overridden if wage is being changed
+    if (field === 'wagesPerHour') {
+      setManuallyOverriddenWages(prev => new Set(prev).add(id));
     }
     
     setConsultingItems(items => items.map(item => {
@@ -605,13 +657,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const updateBauItem = (id: string, field: string, value: any) => {
     // Mark item as manually overridden if country is being changed
     if (field === 'country') {
-      console.log('Marking BAU item as manually overridden:', id);
-      setManuallyOverriddenItems(prev => {
-        const newSet = new Set(prev);
-        newSet.add(id);
-        console.log('Updated manuallyOverriddenItems for BAU:', Array.from(newSet));
-        return newSet;
-      });
+      setManuallyOverriddenItems(prev => new Set(prev).add(id));
+    }
+    
+    // Mark item as manually overridden if wage is being changed  
+    if (field === 'wagesPerHour') {
+      setManuallyOverriddenWages(prev => new Set(prev).add(id));
     }
     
     setBauItems(items => items.map(item => {
@@ -943,9 +994,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       totalItems: allItems.length,
       currency: selectedCurrency,
       locationSettings: locationSettings,
-      manuallyOverriddenItems: Array.from(manuallyOverriddenItems)
+      manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
+      manuallyOverriddenWages: Array.from(manuallyOverriddenWages)
     };
-    console.log('Saving BOM with manuallyOverriddenItems:', Array.from(manuallyOverriddenItems));
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
 
