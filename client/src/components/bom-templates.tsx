@@ -41,6 +41,7 @@ interface BomTemplate {
   name: string;
   description: string;
   category: string;
+  product?: string;
   items: BomTemplateItem[];
   tags: string[];
   createdAt: string;
@@ -53,6 +54,7 @@ const predefinedTemplates: BomTemplate[] = [
     name: "TDx Solution BOM",
     description: "Technical Documentation and Knowledge Management platform with advanced collaboration features",
     category: "Digital Workplace(DWP)",
+    product: "TDx",
     tags: ["tdx", "documentation", "knowledge-management"],
     items: [
       // Software Licenses
@@ -77,6 +79,7 @@ const predefinedTemplates: BomTemplate[] = [
     name: "AugVue Solution BOM", 
     description: "Augmented reality visualization platform for workplace productivity and training",
     category: "Digital Workplace(DWP)",
+    product: "AugVue",
     tags: ["augvue", "augmented-reality", "visualization", "training"],
     items: [
       // AR Hardware
@@ -101,6 +104,7 @@ const predefinedTemplates: BomTemplate[] = [
     name: "TPM Solution BOM",
     description: "Technology Portfolio Management platform for IT asset and project portfolio optimization",
     category: "Digital Workplace(DWP)",
+    product: "TPM",
     tags: ["tpm", "portfolio-management", "asset-management"],
     items: [
       // Core Platform
@@ -128,6 +132,7 @@ const predefinedTemplates: BomTemplate[] = [
     name: "Smart Devices Solution BOM",
     description: "IoT and smart device management platform for workplace automation and monitoring",
     category: "Digital Workplace(DWP)",
+    product: "Smart Devices",
     tags: ["smart-devices", "iot", "automation", "monitoring"],
     items: [
       // IoT Platform
@@ -248,7 +253,8 @@ export default function BOMTemplates() {
   const [selectedTemplate, setSelectedTemplate] = useState<BomTemplate | null>(null);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [projectName, setProjectName] = useState("");
-  const [templateCategory, setTemplateCategory] = useState("all");
+  const [templateTeam, setTemplateTeam] = useState("all");
+  const [templateProduct, setTemplateProduct] = useState("all");
   const { toast } = useToast();
 
   const { data: projects = [] } = useQuery({
@@ -292,9 +298,11 @@ export default function BOMTemplates() {
     },
   });
 
-  const filteredTemplates = predefinedTemplates.filter(template => 
-    templateCategory === "all" || template.category === templateCategory
-  );
+  const filteredTemplates = predefinedTemplates.filter(template => {
+    const teamMatch = templateTeam === "all" || template.category === templateTeam;
+    const productMatch = templateProduct === "all" || template.product === templateProduct;
+    return teamMatch && productMatch;
+  });
 
   const handleExportTemplate = async (template: BomTemplate, format: string) => {
     // Create export data
@@ -419,24 +427,39 @@ export default function BOMTemplates() {
         </div>
       </div>
 
-      {/* Category Filter */}
+      {/* Filters */}
       <Card>
         <CardContent className="p-6">
-          <div className="flex items-center space-x-4">
-            <Label htmlFor="category-filter">Filter by Category:</Label>
-            <Select value={templateCategory} onValueChange={setTemplateCategory}>
-              <SelectTrigger className="w-48" data-testid="select-template-category">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Categories</SelectItem>
-                <SelectItem value="Digital Workplace(DWP)">Digital Workplace (DWP)</SelectItem>
-                <SelectItem value="Digital ITO(DITO)">Digital ITO (DITO)</SelectItem>
-                <SelectItem value="Hybrid Cloud Solutions">Hybrid Cloud Solutions</SelectItem>
-                <SelectItem value="Infrastructure">Infrastructure</SelectItem>
-                <SelectItem value="Security">Security</SelectItem>
-              </SelectContent>
-            </Select>
+          <div className="flex items-center space-x-8">
+            <div className="flex items-center space-x-4">
+              <Label htmlFor="team-filter">Filter by Team:</Label>
+              <Select value={templateTeam} onValueChange={setTemplateTeam}>
+                <SelectTrigger className="w-48" data-testid="select-template-team">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Teams</SelectItem>
+                  <SelectItem value="Digital Workplace(DWP)">Digital Workplace (DWP)</SelectItem>
+                  <SelectItem value="Digital ITO(DITO)">Digital ITO (DITO)</SelectItem>
+                  <SelectItem value="Hybrid Cloud Solutions">Hybrid Cloud Solutions</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Label htmlFor="product-filter">Filter by Product:</Label>
+              <Select value={templateProduct} onValueChange={setTemplateProduct}>
+                <SelectTrigger className="w-48" data-testid="select-template-product">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Products</SelectItem>
+                  <SelectItem value="TDx">TDx</SelectItem>
+                  <SelectItem value="AugVue">AugVue</SelectItem>
+                  <SelectItem value="TPM">TPM</SelectItem>
+                  <SelectItem value="Smart Devices">Smart Devices</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </CardContent>
       </Card>
