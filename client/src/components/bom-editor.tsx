@@ -41,8 +41,8 @@ interface BomEditorProps {
 
 // Predefined options for dropdowns
 const CATEGORIES = [
-  'License Unit Cost ($)',
-  'AI License Unit Cost ($)',
+  'License Unit Cost',
+  'AI License Unit Cost',
   'Device Count',
   'Planning, Implementation and UAT',
   'Functional Testing',
