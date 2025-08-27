@@ -1919,7 +1919,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.offshore.workingHoursPerDay}
+                            value={consultingLocationSettings.offshore.workingHoursPerDay}
                             onChange={(e) => setConsultingLocationSettings({
                               ...consultingLocationSettings,
                               offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: e.target.value }
