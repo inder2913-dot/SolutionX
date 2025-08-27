@@ -338,12 +338,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   // Track which items have been manually overridden
   const [manuallyOverriddenItems, setManuallyOverriddenItems] = useState<Set<string>>(new Set());
 
-  // Update countries for existing items when global location settings change (only if not manually overridden)
+  // Update countries for existing items when global location settings change (only if not manually overridden and no existing country)
   useEffect(() => {
     if (bom && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
-      // Update consulting items based on their location type, but only if not manually overridden
+      // Update consulting items based on their location type, but only if not manually overridden AND no existing country
       setConsultingItems(items => items.map(item => {
-        if (item.location && !manuallyOverriddenItems.has(item.id)) {
+        if (item.location && !manuallyOverriddenItems.has(item.id) && !item.country) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
@@ -355,9 +355,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         return item;
       }));
       
-      // Update BAU items based on their location type, but only if not manually overridden
+      // Update BAU items based on their location type, but only if not manually overridden AND no existing country
       setBauItems(items => items.map(item => {
-        if (item.location && !manuallyOverriddenItems.has(item.id)) {
+        if (item.location && !manuallyOverriddenItems.has(item.id) && !item.country) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
