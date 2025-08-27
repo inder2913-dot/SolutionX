@@ -781,29 +781,51 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
               </div>
             </div>
             
-            <div className="flex items-center gap-4">
-              {/* Currency Selector */}
-              <div className="flex items-center gap-2">
-                <Label htmlFor="currency-select" className="text-sm font-medium whitespace-nowrap">Currency:</Label>
-                <Select value={selectedCurrency.code} onValueChange={(value) => {
-                  const currency = CURRENCIES.find(c => c.code === value);
-                  if (currency) setSelectedCurrency(currency);
-                }}>
-                  <SelectTrigger id="currency-select" className="w-40">
-                    <SelectValue>{selectedCurrency.symbol} {selectedCurrency.code}</SelectValue>
-                  </SelectTrigger>
-                  <SelectContent className="max-h-64 overflow-y-auto">
-                    {CURRENCIES.map((currency) => (
-                      <SelectItem key={currency.code} value={currency.code}>
-                        {currency.symbol} {currency.code} - {currency.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+            <div className="flex flex-col gap-3">
+              {/* First Row: Currency and Save Buttons */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Label htmlFor="currency-select" className="text-sm font-medium whitespace-nowrap">Currency:</Label>
+                  <Select value={selectedCurrency.code} onValueChange={(value) => {
+                    const currency = CURRENCIES.find(c => c.code === value);
+                    if (currency) setSelectedCurrency(currency);
+                  }}>
+                    <SelectTrigger id="currency-select" className="w-32">
+                      <SelectValue>{selectedCurrency.symbol} {selectedCurrency.code}</SelectValue>
+                    </SelectTrigger>
+                    <SelectContent className="max-h-64 overflow-y-auto">
+                      {CURRENCIES.map((currency) => (
+                        <SelectItem key={currency.code} value={currency.code}>
+                          {currency.symbol} {currency.code} - {currency.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="flex gap-2">
+                <Button 
+                  variant="outline" 
+                  onClick={() => handleSave(false, false)}
+                  disabled={updateBomMutation.isPending}
+                  data-testid="button-save-current"
+                >
+                  <Save className="w-4 h-4 mr-2" />
+                  Save v{bom.version}
+                </Button>
+                <Button 
+                  onClick={() => handleSave(true, false)}
+                  disabled={updateBomMutation.isPending}
+                  data-testid="button-save-new-version"
+                >
+                  <GitBranch className="w-4 h-4 mr-2" />
+                  Save as v{getNextVersion(bom.version)}
+                </Button>
+                </div>
               </div>
 
-              {/* Location Settings */}
-              <div className="flex items-center gap-4 border-l pl-4">
+              {/* Second Row: Location Settings */}
+              <div className="flex items-center gap-6 pt-2 border-t">
                 {/* Offshore Settings */}
                 <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
@@ -813,7 +835,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       offshore: { ...prev.offshore, country: value }
                     }));
                   }}>
-                    <SelectTrigger className="w-36">
+                    <SelectTrigger className="w-32">
                       <SelectValue placeholder="Country" />
                     </SelectTrigger>
                     <SelectContent className="max-h-64 overflow-y-auto">
@@ -834,8 +856,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         ...prev,
                         offshore: { ...prev.offshore, wagesPerHour: Number(e.target.value) }
                       }))}
-                      className="w-20 text-xs"
-                      placeholder="Wages/Hr"
+                      className="w-16 text-xs"
+                      placeholder="35"
                     />
                     <span className="text-xs text-muted-foreground">/hr</span>
                   </div>
@@ -850,7 +872,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       onsite: { ...prev.onsite, country: value }
                     }));
                   }}>
-                    <SelectTrigger className="w-36">
+                    <SelectTrigger className="w-32">
                       <SelectValue placeholder="Country" />
                     </SelectTrigger>
                     <SelectContent className="max-h-64 overflow-y-auto">
@@ -871,32 +893,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         ...prev,
                         onsite: { ...prev.onsite, wagesPerHour: Number(e.target.value) }
                       }))}
-                      className="w-20 text-xs"
-                      placeholder="Wages/Hr"
+                      className="w-16 text-xs"
+                      placeholder="150"
                     />
                     <span className="text-xs text-muted-foreground">/hr</span>
                   </div>
                 </div>
-              </div>
-              
-              <div className="flex gap-2">
-                <Button 
-                  variant="outline" 
-                  onClick={() => handleSave(false, false)}
-                  disabled={updateBomMutation.isPending}
-                  data-testid="button-save-current"
-                >
-                  <Save className="w-4 h-4 mr-2" />
-                  Save v{bom.version}
-                </Button>
-                <Button 
-                  onClick={() => handleSave(true, false)}
-                  disabled={updateBomMutation.isPending}
-                  data-testid="button-save-new-version"
-                >
-                  <GitBranch className="w-4 h-4 mr-2" />
-                  Save as v{getNextVersion(bom.version)}
-                </Button>
               </div>
             </div>
           </div>
