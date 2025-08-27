@@ -339,45 +339,39 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   // Track which items have been manually overridden
   const [manuallyOverriddenItems, setManuallyOverriddenItems] = useState<Set<string>>(new Set());
 
-  // Update countries for existing items when global location settings change (only if not manually overridden and no existing country)
-  useEffect(() => {
-    console.log('Location settings effect running. manuallyOverriddenItems:', Array.from(manuallyOverriddenItems));
-    if (bom && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
-      // Update consulting items based on their location type, but only if not manually overridden AND no existing country
+  // Simple approach: Only populate empty countries from global settings when user explicitly changes global settings
+  const handleLocationSettingsChange = (newSettings: any) => {
+    setLocationSettings(newSettings);
+    
+    // Only update items that don't have countries set and aren't manually overridden
+    if (newSettings.offshore.country || newSettings.onsite.country) {
       setConsultingItems(items => items.map(item => {
-        const shouldUpdate = item.location && !manuallyOverriddenItems.has(item.id) && !item.country;
-        console.log(`Item ${item.id}: location=${item.location}, country=${item.country}, overridden=${manuallyOverriddenItems.has(item.id)}, shouldUpdate=${shouldUpdate}`);
-        if (shouldUpdate) {
+        if (item.location && !manuallyOverriddenItems.has(item.id) && !item.country) {
           const newItem = { ...item };
-          if (item.location === 'Offshore' && locationSettings.offshore.country) {
-            newItem.country = locationSettings.offshore.country;
-          } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
-            newItem.country = locationSettings.onsite.country;
+          if (item.location === 'Offshore' && newSettings.offshore.country) {
+            newItem.country = newSettings.offshore.country;
+          } else if (item.location === 'Onsite' && newSettings.onsite.country) {
+            newItem.country = newSettings.onsite.country;
           }
-          console.log(`Updated ${item.id} country to:`, newItem.country);
           return newItem;
         }
         return item;
       }));
       
-      // Update BAU items based on their location type, but only if not manually overridden AND no existing country
       setBauItems(items => items.map(item => {
-        const shouldUpdate = item.location && !manuallyOverriddenItems.has(item.id) && !item.country;
-        console.log(`BAU Item ${item.id}: location=${item.location}, country=${item.country}, overridden=${manuallyOverriddenItems.has(item.id)}, shouldUpdate=${shouldUpdate}`);
-        if (shouldUpdate) {
+        if (item.location && !manuallyOverriddenItems.has(item.id) && !item.country) {
           const newItem = { ...item };
-          if (item.location === 'Offshore' && locationSettings.offshore.country) {
-            newItem.country = locationSettings.offshore.country;
-          } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
-            newItem.country = locationSettings.onsite.country;
+          if (item.location === 'Offshore' && newSettings.offshore.country) {
+            newItem.country = newSettings.offshore.country;
+          } else if (item.location === 'Onsite' && newSettings.onsite.country) {
+            newItem.country = newSettings.onsite.country;
           }
-          console.log(`Updated BAU ${item.id} country to:`, newItem.country);
           return newItem;
         }
         return item;
       }));
     }
-  }, [locationSettings, bom, manuallyOverriddenItems]);
+  };
 
   const updateBomMutation = useMutation({
     mutationFn: async ({ bomData, asNewVersion, shouldRedirect = false }: { bomData: any; asNewVersion: boolean; shouldRedirect?: boolean }) => {
@@ -1093,10 +1087,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
                   <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                    setLocationSettings(prev => ({
-                      ...prev,
-                      offshore: { ...prev.offshore, country: value }
-                    }));
+                    handleLocationSettingsChange({
+                      ...locationSettings,
+                      offshore: { ...locationSettings.offshore, country: value }
+                    });
                   }}>
                     <SelectTrigger className="w-32">
                       <SelectValue placeholder="Country" />
@@ -1115,10 +1109,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       type="number"
                       step="0.01"
                       value={locationSettings.offshore.wagesPerHour}
-                      onChange={(e) => setLocationSettings(prev => ({
-                        ...prev,
-                        offshore: { ...prev.offshore, wagesPerHour: Number(e.target.value) }
-                      }))}
+                      onChange={(e) => handleLocationSettingsChange({
+                        ...locationSettings,
+                        offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                      })}
                       className="w-16 text-xs"
                       placeholder="35"
                     />
@@ -1130,10 +1124,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium whitespace-nowrap text-green-600">Onsite:</Label>
                   <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                    setLocationSettings(prev => ({
-                      ...prev,
-                      onsite: { ...prev.onsite, country: value }
-                    }));
+                    handleLocationSettingsChange({
+                      ...locationSettings,
+                      onsite: { ...locationSettings.onsite, country: value }
+                    });
                   }}>
                     <SelectTrigger className="w-32">
                       <SelectValue placeholder="Country" />
@@ -1152,10 +1146,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       type="number"
                       step="0.01"
                       value={locationSettings.onsite.wagesPerHour}
-                      onChange={(e) => setLocationSettings(prev => ({
-                        ...prev,
-                        onsite: { ...prev.onsite, wagesPerHour: Number(e.target.value) }
-                      }))}
+                      onChange={(e) => handleLocationSettingsChange({
+                        ...locationSettings,
+                        onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                      })}
                       className="w-16 text-xs"
                       placeholder="150"
                     />
