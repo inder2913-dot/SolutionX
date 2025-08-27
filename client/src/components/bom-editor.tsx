@@ -368,6 +368,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         setManuallyOverriddenWages(new Set(bom.manuallyOverriddenWages));
       }
       
+      // Restore TDx configuration if saved
+      if (bom.config) {
+        setConfig(bom.config);
+      }
+      
     }
   }, [bom]);
 
@@ -1189,7 +1194,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       currency: selectedCurrency,
       locationSettings: locationSettings,
       manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
-      manuallyOverriddenWages: Array.from(manuallyOverriddenWages)
+      manuallyOverriddenWages: Array.from(manuallyOverriddenWages),
+      config: config
     };
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
