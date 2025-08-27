@@ -325,6 +325,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         console.log('Restoring manually overridden items:', bom.manuallyOverriddenItems);
         setManuallyOverriddenItems(new Set(bom.manuallyOverriddenItems));
       }
+      
+      // Debug: Log the state of consulting items after loading
+      console.log('Consulting items loaded from database:', consulting.map(item => ({ id: item.id, location: item.location, country: item.country })));
     }
   }, [bom]);
 
@@ -341,20 +344,31 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Initial population when BOM loads - only fill empty countries, preserve database values and manual overrides
   useEffect(() => {
+    console.log('Initial population effect running with:');
+    console.log('- BOM exists:', !!bom);
+    console.log('- LocationSettings:', locationSettings);
+    console.log('- ManuallyOverriddenItems:', Array.from(manuallyOverriddenItems));
+    
     if (bom && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
       // Only populate items that have location but no country AND aren't manually overridden
-      setConsultingItems(items => items.map(item => {
-        if (item.location && !item.country && !manuallyOverriddenItems.has(item.id)) {
-          const newItem = { ...item };
-          if (item.location === 'Offshore' && locationSettings.offshore.country) {
-            newItem.country = locationSettings.offshore.country;
-          } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
-            newItem.country = locationSettings.onsite.country;
+      setConsultingItems(items => {
+        console.log('Processing consulting items for initial population:', items.map(item => ({ id: item.id, location: item.location, country: item.country, isOverridden: manuallyOverriddenItems.has(item.id) })));
+        return items.map(item => {
+          const shouldUpdate = item.location && !item.country && !manuallyOverriddenItems.has(item.id);
+          console.log(`Item ${item.id}: shouldUpdate=${shouldUpdate}, location=${item.location}, country=${item.country}, overridden=${manuallyOverriddenItems.has(item.id)}`);
+          if (shouldUpdate) {
+            const newItem = { ...item };
+            if (item.location === 'Offshore' && locationSettings.offshore.country) {
+              newItem.country = locationSettings.offshore.country;
+            } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
+              newItem.country = locationSettings.onsite.country;
+            }
+            console.log(`Updated ${item.id} country from '${item.country}' to '${newItem.country}'`);
+            return newItem;
           }
-          return newItem;
-        }
-        return item; // Keep existing country values and manual overrides
-      }));
+          return item; // Keep existing country values and manual overrides
+        });
+      });
       
       setBauItems(items => items.map(item => {
         if (item.location && !item.country && !manuallyOverriddenItems.has(item.id)) {
