@@ -643,96 +643,173 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to populate BOM items
   const applyTDxConfiguration = () => {
-    // Generate License items based on configuration
-    const licenseItems: any[] = [];
+    // Update License items based on configuration
+    setLicenseItems(prevItems => {
+      const updatedItems = [...prevItems];
+      
+      // Update or create TDx Standard License
+      if (config.licenseUnitCost > 0 && config.deviceCount > 0) {
+        const existingIndex = updatedItems.findIndex(item => 
+          item.category === 'TDx License' || item.item === 'TDx Standard License'
+        );
+        
+        if (existingIndex !== -1) {
+          // Update existing item
+          updatedItems[existingIndex] = {
+            ...updatedItems[existingIndex],
+            category: 'TDx License',
+            item: 'TDx Standard License',
+            quantity: config.deviceCount,
+            unitCost: config.licenseUnitCost,
+            notes: 'Generated from TDx Configuration'
+          };
+        } else {
+          // Create new item only if none exists
+          updatedItems.push({
+            id: `license-tdx-${Date.now()}`,
+            category: 'TDx License',
+            item: 'TDx Standard License',
+            description: 'TDx standard license per device',
+            quantity: config.deviceCount,
+            unitCost: config.licenseUnitCost,
+            totalCost: config.deviceCount * config.licenseUnitCost,
+            notes: 'Generated from TDx Configuration',
+            duration: 12,
+            durationUnit: 'Months',
+            isOneTime: false
+          });
+        }
+      }
+      
+      // Update or create TDx AI License
+      if (config.aiLicenseUnitCost > 0 && config.deviceCount > 0) {
+        const existingIndex = updatedItems.findIndex(item => 
+          item.category === 'TDx AI License' || item.item === 'TDx AI License'
+        );
+        
+        if (existingIndex !== -1) {
+          // Update existing item
+          updatedItems[existingIndex] = {
+            ...updatedItems[existingIndex],
+            category: 'TDx AI License',
+            item: 'TDx AI License',
+            quantity: config.deviceCount,
+            unitCost: config.aiLicenseUnitCost,
+            notes: 'Generated from TDx Configuration'
+          };
+        } else {
+          // Create new item only if none exists
+          updatedItems.push({
+            id: `license-ai-${Date.now()}`,
+            category: 'TDx AI License',
+            item: 'TDx AI License',
+            description: 'TDx AI license per device',
+            quantity: config.deviceCount,
+            unitCost: config.aiLicenseUnitCost,
+            totalCost: config.deviceCount * config.aiLicenseUnitCost,
+            notes: 'Generated from TDx Configuration',
+            duration: 12,
+            durationUnit: 'Months',
+            isOneTime: false
+          });
+        }
+      }
+      
+      return updatedItems;
+    });
     
-    if (config.licenseUnitCost > 0 && config.deviceCount > 0) {
-      licenseItems.push({
-        id: `license-tdx-${Date.now()}`,
-        category: 'TDx License',
-        item: 'TDx Standard License',
-        description: 'TDx standard license per device',
-        quantity: config.deviceCount,
-        unitCost: config.licenseUnitCost,
-        totalCost: config.deviceCount * config.licenseUnitCost,
-        notes: 'Generated from TDx Configuration',
-        duration: 12,
-        durationUnit: 'Months',
-        isOneTime: false
-      });
-    }
-    
-    if (config.aiLicenseUnitCost > 0 && config.deviceCount > 0) {
-      licenseItems.push({
-        id: `license-ai-${Date.now()}`,
-        category: 'TDx AI License',
-        item: 'TDx AI License',
-        description: 'TDx AI license per device',
-        quantity: config.deviceCount,
-        unitCost: config.aiLicenseUnitCost,
-        totalCost: config.deviceCount * config.aiLicenseUnitCost,
-        notes: 'Generated from TDx Configuration',
-        duration: 12,
-        durationUnit: 'Months',
-        isOneTime: false
-      });
-    }
-    
-    // Generate Consulting items based on configuration
-    const consultingItems: any[] = [];
+    // Update Consulting items based on configuration
     if (config.consultingHourlyRate > 0 && config.consultingResources > 0 && config.consultingWeeks > 0) {
-      consultingItems.push({
-        id: `consulting-tdx-${Date.now()}`,
-        category: 'TDx Implementation',
-        item: 'TDx Consulting Services',
-        description: 'TDx implementation and governance consulting',
-        quantity: config.consultingResources,
-        wagesPerHour: config.consultingHourlyRate,
-        workingHoursPerDay: config.consultingPerDayHours,
-        workingDaysPerWeek: 5,
-        totalCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks * config.consultingResources,
-        vendor: '',
-        notes: `Generated from TDx Configuration - ${config.resourceBand}`,
-        duration: config.consultingWeeks,
-        durationUnit: 'Weeks',
-        location: config.resourceBand,
-        country: ''
+      setConsultingItems(prevItems => {
+        const updatedItems = [...prevItems];
+        const existingIndex = updatedItems.findIndex(item => 
+          item.category === 'TDx Implementation' || item.item === 'TDx Consulting Services'
+        );
+        
+        if (existingIndex !== -1) {
+          // Update existing item
+          updatedItems[existingIndex] = {
+            ...updatedItems[existingIndex],
+            category: 'TDx Implementation',
+            item: 'TDx Consulting Services',
+            quantity: config.consultingResources,
+            wagesPerHour: config.consultingHourlyRate,
+            workingHoursPerDay: config.consultingPerDayHours,
+            duration: config.consultingWeeks,
+            durationUnit: 'Weeks',
+            location: config.resourceBand,
+            notes: `Generated from TDx Configuration - ${config.resourceBand}`
+          };
+        } else {
+          // Create new item only if none exists
+          updatedItems.push({
+            id: `consulting-tdx-${Date.now()}`,
+            category: 'TDx Implementation',
+            item: 'TDx Consulting Services',
+            description: 'TDx implementation and governance consulting',
+            quantity: config.consultingResources,
+            wagesPerHour: config.consultingHourlyRate,
+            workingHoursPerDay: config.consultingPerDayHours,
+            workingDaysPerWeek: 5,
+            totalCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks * config.consultingResources,
+            vendor: '',
+            notes: `Generated from TDx Configuration - ${config.resourceBand}`,
+            duration: config.consultingWeeks,
+            durationUnit: 'Weeks',
+            location: config.resourceBand,
+            country: ''
+          });
+        }
+        
+        return updatedItems;
       });
     }
     
-    // Generate BAU items based on configuration
-    const bauItems: any[] = [];
+    // Update BAU items based on configuration
     if (config.bauHourlyRate > 0 && config.bauResources > 0 && config.bauWeeks > 0) {
-      bauItems.push({
-        id: `bau-tdx-${Date.now()}`,
-        category: 'TDx BAU Support',
-        item: 'TDx BAU Services',
-        description: 'TDx business as usual support services',
-        quantity: config.bauResources,
-        wagesPerHour: config.bauHourlyRate,
-        workingHoursPerDay: config.bauPerDayHours,
-        workingDaysPerWeek: 5,
-        totalCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources,
-        vendor: '',
-        notes: `Generated from TDx Configuration - ${config.bauResourceBand}`,
-        duration: config.bauWeeks,
-        durationUnit: 'Weeks',
-        location: config.bauResourceBand,
-        country: ''
+      setBauItems(prevItems => {
+        const updatedItems = [...prevItems];
+        const existingIndex = updatedItems.findIndex(item => 
+          item.category === 'TDx BAU Support' || item.item === 'TDx BAU Services'
+        );
+        
+        if (existingIndex !== -1) {
+          // Update existing item
+          updatedItems[existingIndex] = {
+            ...updatedItems[existingIndex],
+            category: 'TDx BAU Support',
+            item: 'TDx BAU Services',
+            quantity: config.bauResources,
+            wagesPerHour: config.bauHourlyRate,
+            workingHoursPerDay: config.bauPerDayHours,
+            duration: config.bauWeeks,
+            durationUnit: 'Weeks',
+            location: config.bauResourceBand,
+            notes: `Generated from TDx Configuration - ${config.bauResourceBand}`
+          };
+        } else {
+          // Create new item only if none exists
+          updatedItems.push({
+            id: `bau-tdx-${Date.now()}`,
+            category: 'TDx BAU Support',
+            item: 'TDx BAU Services',
+            description: 'TDx business as usual support services',
+            quantity: config.bauResources,
+            wagesPerHour: config.bauHourlyRate,
+            workingHoursPerDay: config.bauPerDayHours,
+            workingDaysPerWeek: 5,
+            totalCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources,
+            vendor: '',
+            notes: `Generated from TDx Configuration - ${config.bauResourceBand}`,
+            duration: config.bauWeeks,
+            durationUnit: 'Weeks',
+            location: config.bauResourceBand,
+            country: ''
+          });
+        }
+        
+        return updatedItems;
       });
-    }
-
-    // Apply the generated items to the respective state arrays
-    if (licenseItems.length > 0) {
-      setLicenseItems(prev => [...prev, ...licenseItems]);
-    }
-    
-    if (consultingItems.length > 0) {
-      setConsultingItems(prev => [...prev, ...consultingItems]);
-    }
-    
-    if (bauItems.length > 0) {
-      setBauItems(prev => [...prev, ...bauItems]);
     }
   };
 
