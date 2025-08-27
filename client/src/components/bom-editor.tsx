@@ -815,6 +815,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       return updatedItem;
     }));
+
+    // Auto-save the BOM to persist configuration changes
+    setTimeout(() => handleSave(), 100);
   };
 
   // Apply TDx Configuration to update existing BOM items
@@ -868,6 +871,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       return updatedItem;
     }));
+
+    // Auto-save the BOM to persist configuration changes
+    setTimeout(() => handleSave(), 100);
   };
 
   const updateOverallItem = (id: string, field: string, value: any) => {
