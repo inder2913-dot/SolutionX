@@ -801,7 +801,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = Number(bauLocationSettings.offshore.workingHoursPerDay) || 0;
+        updatedItem.workingHoursPerDay = Number(consultingLocationSettings.offshore.workingHoursPerDay) || 0;
       }
       
       // Apply onsite settings to onsite items
@@ -835,9 +835,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
-        const offshoreHours = Number(consultingLocationSettings.offshore.workingHoursPerDay) || 0;
-        console.log(`DEBUG: Applying offshore hours for ${item.item}: "${consultingLocationSettings.offshore.workingHoursPerDay}" -> ${offshoreHours}`);
-        updatedItem.workingHoursPerDay = offshoreHours;
+        updatedItem.workingHoursPerDay = Number(consultingLocationSettings.offshore.workingHoursPerDay) || 0;
       }
       
       // Apply onsite settings to onsite items
@@ -862,7 +860,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = Number(bauLocationSettings.offshore.workingHoursPerDay) || 0;
+        updatedItem.workingHoursPerDay = Number(consultingLocationSettings.offshore.workingHoursPerDay) || 0;
       }
       
       // Apply onsite settings to onsite items
@@ -1770,7 +1768,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.offshore.workingHoursPerDay}
+                            value={consultingLocationSettings.offshore.workingHoursPerDay}
                             onChange={(e) => setBauLocationSettings({
                               ...bauLocationSettings,
                               offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
@@ -1884,7 +1882,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.offshore.workingHoursPerDay}
+                            value={consultingLocationSettings.offshore.workingHoursPerDay}
                             onChange={(e) => setBauLocationSettings({
                               ...bauLocationSettings,
                               offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
@@ -2325,7 +2323,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.offshore.workingHoursPerDay}
+                            value={consultingLocationSettings.offshore.workingHoursPerDay}
                             onChange={(e) => setBauLocationSettings({
                               ...bauLocationSettings,
                               offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
@@ -2439,7 +2437,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.offshore.workingHoursPerDay}
+                            value={consultingLocationSettings.offshore.workingHoursPerDay}
                             onChange={(e) => setBauLocationSettings({
                               ...bauLocationSettings,
                               offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
