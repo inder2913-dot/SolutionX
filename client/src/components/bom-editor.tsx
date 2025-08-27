@@ -619,7 +619,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       quantity: 1,
       unitCost: 0,
       totalCost: 0,
-      notes: ''
+      notes: '',
+      duration: 12,
+      durationUnit: 'Months',
+      isOneTime: false
     };
     setLicenseItems([...licenseItems, newItem]);
   };
@@ -1042,6 +1045,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       'Working Days/Week': item.workingDaysPerWeek || '',
       'Total Working Hours': item.totalWorkingHours || '',
       Duration: item.duration || '',
+      'Duration Unit': item.durationUnit || '',
+      'One-Time': item.isOneTime ? 'Yes' : 'No',
       Location: item.location || '',
       Country: item.country || '',
       'BOM Tab': item.bomType || ''
@@ -1635,6 +1640,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-2 text-left text-xs font-medium">Description</th>
                           <th className="p-2 text-left text-xs font-medium">Quantity</th>
                           <th className="p-2 text-left text-xs font-medium">Unit Cost</th>
+                          <th className="p-2 text-left text-xs font-medium">Duration</th>
+                          <th className="p-2 text-left text-xs font-medium">Duration Unit</th>
+                          <th className="p-2 text-left text-xs font-medium">One-Time</th>
                           <th className="p-2 text-left text-xs font-medium">Total Cost</th>
                           <th className="p-2 text-left text-xs font-medium">Notes</th>
                           <th className="p-2 text-left text-xs font-medium">Actions</th>
@@ -1691,8 +1699,41 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               </div>
                             </td>
                             <td className="p-2 text-xs">
+                              <Input
+                                type="number"
+                                value={item.duration || 0}
+                                onChange={(e) => updateLicenseItem(item.id, 'duration', Number(e.target.value))}
+                                className="min-w-[70px] text-xs"
+                              />
+                            </td>
+                            <td className="p-2 text-xs">
+                              <Select
+                                value={item.durationUnit || 'Months'}
+                                onValueChange={(value) => updateLicenseItem(item.id, 'durationUnit', value)}
+                              >
+                                <SelectTrigger className="min-w-[70px] text-xs">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="Weeks">Weeks</SelectItem>
+                                  <SelectItem value="Months">Months</SelectItem>
+                                  <SelectItem value="Years">Years</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </td>
+                            <td className="p-2 text-xs">
+                              <div className="flex items-center justify-center">
+                                <input
+                                  type="checkbox"
+                                  checked={item.isOneTime || false}
+                                  onChange={(e) => updateLicenseItem(item.id, 'isOneTime', e.target.checked)}
+                                  className="w-4 h-4"
+                                />
+                              </div>
+                            </td>
+                            <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                {formatCurrency(item.totalCost || 0)}
+                                {formatCurrency(item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Months'))}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -1722,7 +1763,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       License Items: {licenseItems.length} | 
-                      Total Cost: {formatCurrency(licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0))}
+                      Total Cost: {formatCurrency(licenseItems.reduce((sum, item) => sum + (item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Months')), 0))}
                     </div>
                     <Button 
                       onClick={() => handleSave(false, false)}
@@ -2177,7 +2218,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   Total Cost: {formatCurrency(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
                               consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0) +
                               bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0) +
-                              licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0))}
+                              licenseItems.reduce((sum, item) => sum + (item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Months')), 0))}
                 </div>
               </div>
             </CardContent>
