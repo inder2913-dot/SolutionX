@@ -7,8 +7,8 @@ import {
   Copy, 
   Lightbulb, 
   Settings,
-  Layout,
-  Code
+  Calendar,
+  Zap
 } from "lucide-react";
 import BOMTemplates from "@/components/bom-templates";
 
@@ -17,24 +17,24 @@ export default function TemplatesHub() {
 
   const comingSoonFeatures = [
     {
-      id: "solution-templates",
-      title: "Solution Templates",
+      id: "solution-deck",
+      title: "Solution Deck",
       description: "Pre-built solution architectures and frameworks",
       icon: Lightbulb,
       color: "bg-primary/10 text-primary"
     },
     {
-      id: "project-templates", 
-      title: "Project Templates",
-      description: "Complete project setup templates with workflows",
-      icon: Layout,
+      id: "project-plan", 
+      title: "Project Plan",
+      description: "Complete project planning templates and workflows",
+      icon: Calendar,
       color: "bg-secondary/10 text-secondary"
     },
     {
-      id: "code-templates",
-      title: "Code Templates",
-      description: "Reusable code snippets and boilerplates",
-      icon: Code,
+      id: "presto",
+      title: "PRESTO",
+      description: "Rapid automation and deployment templates",
+      icon: Zap,
       color: "bg-green-100 text-green-600"
     }
   ];
@@ -70,19 +70,19 @@ export default function TemplatesHub() {
         <TabsList className="grid w-full grid-cols-4" data-testid="templates-sub-tabs">
           <TabsTrigger value="bom-templates" data-testid="tab-bom-templates">
             <FileText className="w-4 h-4 mr-2" />
-            BOM Templates
+            BOMs
           </TabsTrigger>
-          <TabsTrigger value="solution-templates" data-testid="tab-solution-templates">
+          <TabsTrigger value="solution-deck" data-testid="tab-solution-deck">
             <Lightbulb className="w-4 h-4 mr-2" />
-            Solution Templates
+            Solution Deck
           </TabsTrigger>
-          <TabsTrigger value="project-templates" data-testid="tab-project-templates">
-            <Layout className="w-4 h-4 mr-2" />
-            Project Templates
+          <TabsTrigger value="project-plan" data-testid="tab-project-plan">
+            <Calendar className="w-4 h-4 mr-2" />
+            Project Plan
           </TabsTrigger>
-          <TabsTrigger value="code-templates" data-testid="tab-code-templates">
-            <Code className="w-4 h-4 mr-2" />
-            Code Templates
+          <TabsTrigger value="presto" data-testid="tab-presto">
+            <Zap className="w-4 h-4 mr-2" />
+            PRESTO
           </TabsTrigger>
         </TabsList>
 
@@ -90,15 +90,15 @@ export default function TemplatesHub() {
           <BOMTemplates />
         </TabsContent>
 
-        <TabsContent value="solution-templates" className="space-y-6">
+        <TabsContent value="solution-deck" className="space-y-6">
           {renderComingSoon(comingSoonFeatures[0])}
         </TabsContent>
 
-        <TabsContent value="project-templates" className="space-y-6">
+        <TabsContent value="project-plan" className="space-y-6">
           {renderComingSoon(comingSoonFeatures[1])}
         </TabsContent>
 
-        <TabsContent value="code-templates" className="space-y-6">
+        <TabsContent value="presto" className="space-y-6">
           {renderComingSoon(comingSoonFeatures[2])}
         </TabsContent>
       </Tabs>
