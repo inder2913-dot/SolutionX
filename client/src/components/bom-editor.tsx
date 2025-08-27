@@ -952,10 +952,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <TabsContent value="overall" className="mt-6">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-medium">Overall BOM Summary</h3>
-                    <Button onClick={addOverallItem} size="sm">
-                      <Plus className="w-4 h-4 mr-2" />
-                      Add Overall Item
-                    </Button>
                   </div>
                   
                   <div className="overflow-x-auto">
@@ -963,103 +959,18 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       <thead className="bg-muted/50">
                         <tr>
                           <th className="p-2 text-left text-xs font-medium">Category</th>
-                          <th className="p-2 text-left text-xs font-medium">Component</th>
-                          <th className="p-2 text-left text-xs font-medium">Description</th>
-                          <th className="p-2 text-left text-xs font-medium">Quantity</th>
-                          <th className="p-2 text-left text-xs font-medium">Unit</th>
-                          <th className="p-2 text-left text-xs font-medium">Unit Cost</th>
                           <th className="p-2 text-left text-xs font-medium">Total Cost</th>
-                          <th className="p-2 text-left text-xs font-medium">Vendor</th>
                           <th className="p-2 text-left text-xs font-medium">Notes</th>
-                          <th className="p-2 text-left text-xs font-medium">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
                         {bomItems.map((item) => (
                           <tr key={item.id} className="border-t">
-                            <td className="p-2 text-xs">
-                              <Combobox
-                                value={item.category || ''}
-                                onChange={(value) => updateOverallItem(item.id, 'category', value)}
-                                options={CATEGORIES}
-                                placeholder="Category"
-                                className="min-w-[100px]"
-                              />
+                            <td className="p-2 text-xs">{item.category}</td>
+                            <td className="p-2 text-xs font-medium">
+                              ${(item.totalCost || 0).toLocaleString()}
                             </td>
-                            <td className="p-2 text-xs">
-                              <Combobox
-                                value={item.item || ''}
-                                onChange={(value) => updateOverallItem(item.id, 'item', value)}
-                                options={COMPONENTS}
-                                placeholder="Component"
-                                className="min-w-[120px]"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Combobox
-                                value={item.description || ''}
-                                onChange={(value) => updateOverallItem(item.id, 'description', value)}
-                                options={DESCRIPTIONS}
-                                placeholder="Description"
-                                className="min-w-[150px]"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Input
-                                type="number"
-                                value={item.quantity || 0}
-                                onChange={(e) => updateOverallItem(item.id, 'quantity', Number(e.target.value))}
-                                className="min-w-[70px] text-xs"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Input
-                                value={item.unit || ''}
-                                onChange={(e) => updateOverallItem(item.id, 'unit', e.target.value)}
-                                placeholder="Unit"
-                                className="min-w-[70px] text-xs"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Input
-                                type="number"
-                                step="0.01"
-                                value={item.unitCost || 0}
-                                onChange={(e) => updateOverallItem(item.id, 'unitCost', Number(e.target.value))}
-                                className="min-w-[90px] text-xs"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <div className="min-w-[100px] font-medium text-xs">
-                                ${(item.totalCost || 0).toLocaleString()}
-                              </div>
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Input
-                                value={item.vendor || ''}
-                                onChange={(e) => updateOverallItem(item.id, 'vendor', e.target.value)}
-                                placeholder="Vendor"
-                                className="min-w-[90px] text-xs"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Input
-                                value={item.notes || ''}
-                                onChange={(e) => updateOverallItem(item.id, 'notes', e.target.value)}
-                                placeholder="Notes"
-                                className="min-w-[100px] text-xs"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => deleteOverallItem(item.id)}
-                                className="text-destructive hover:text-destructive"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
-                            </td>
+                            <td className="p-2 text-xs">{item.notes}</td>
                           </tr>
                         ))}
                       </tbody>
