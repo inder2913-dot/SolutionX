@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   ArrowLeft, 
   Package,
@@ -34,6 +35,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   });
 
   const [bomItems, setBomItems] = useState<any[]>([]);
+  const [consultingItems, setConsultingItems] = useState<any[]>([]);
   const [bomName, setBomName] = useState('');
   const [bomDescription, setBomDescription] = useState('');
   
@@ -52,7 +54,21 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   // Initialize form data when BOM loads
   useEffect(() => {
     if (bom) {
-      setBomItems(bom.items || []);
+      const allItems = bom.items || [];
+      // Split items into overall BOM and consulting details
+      const consulting = allItems.filter((item: any) => 
+        item.category?.toLowerCase().includes('consulting') ||
+        item.category?.toLowerCase().includes('governance') ||
+        item.category?.toLowerCase().includes('implementation')
+      );
+      const overall = allItems.filter((item: any) => 
+        !item.category?.toLowerCase().includes('consulting') &&
+        !item.category?.toLowerCase().includes('governance') &&
+        !item.category?.toLowerCase().includes('implementation')
+      );
+      
+      setBomItems(overall);
+      setConsultingItems(consulting);
       setBomName(bom.name || '');
       setBomDescription(bom.description || '');
     }
@@ -100,9 +116,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     return `${major}.${minor + 1}`;
   };
 
-  const addItem = () => {
+  const addOverallItem = () => {
     const newItem = {
-      id: Date.now().toString(),
+      id: `overall-${Date.now()}`,
       category: '',
       item: '',
       description: '',
@@ -116,7 +132,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     setBomItems([...bomItems, newItem]);
   };
 
-  const updateItem = (id: string, field: string, value: any) => {
+  const addConsultingItem = () => {
+    const newItem = {
+      id: `consulting-${Date.now()}`,
+      category: 'Consulting, Governance and Implementation',
+      item: '',
+      description: '',
+      quantity: 1,
+      unit: '',
+      unitCost: 0,
+      totalCost: 0,
+      vendor: '',
+      notes: ''
+    };
+    setConsultingItems([...consultingItems, newItem]);
+  };
+
+  const updateOverallItem = (id: string, field: string, value: any) => {
     setBomItems(items => items.map(item => {
       if (item.id === id) {
         const updatedItem = { ...item, [field]: value };
@@ -130,15 +162,37 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     }));
   };
 
-  const deleteItem = (id: string) => {
+  const updateConsultingItem = (id: string, field: string, value: any) => {
+    setConsultingItems(items => items.map(item => {
+      if (item.id === id) {
+        const updatedItem = { ...item, [field]: value };
+        // Auto-calculate total cost
+        if (field === 'quantity' || field === 'unitCost') {
+          updatedItem.totalCost = updatedItem.quantity * updatedItem.unitCost;
+        }
+        return updatedItem;
+      }
+      return item;
+    }));
+  };
+
+  const deleteOverallItem = (id: string) => {
     setBomItems(items => items.filter(item => item.id !== id));
+  };
+
+  const deleteConsultingItem = (id: string) => {
+    setConsultingItems(items => items.filter(item => item.id !== id));
   };
 
   // Auto-populate items based on configuration
   const generateItemsFromConfig = () => {
-    const generatedItems = [
+    // Calculate consulting total for overall BOM
+    const consultingTotal = config.consultingRate;
+    
+    // Overall BOM items
+    const overallItems = [
       {
-        id: '1',
+        id: 'overall-1',
         category: 'License Cost English',
         item: 'Per device/annum',
         description: `License (Standard) - 52 weeks`,
@@ -150,7 +204,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         notes: 'No markup added'
       },
       {
-        id: '2',
+        id: 'overall-2',
         category: 'AI Intelligence Package (Optional)',
         item: 'Per device/annum',
         description: `License (Premium) - 52 weeks`,
@@ -162,19 +216,19 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         notes: 'No markup added'
       },
       {
-        id: '3',
+        id: 'overall-3',
         category: 'Consulting, Governance and Implementation',
-        item: 'Fixed / OneTime',
-        description: `Consultant (Senior Band 3)`,
+        item: 'Total from detailed breakdown',
+        description: `Total consulting services`,
         quantity: 1,
-        unit: 'weeks',
-        unitCost: config.consultingRate,
-        totalCost: config.consultingRate,
+        unit: 'lump sum',
+        unitCost: consultingTotal,
+        totalCost: consultingTotal,
         vendor: 'Vendor',
-        notes: 'Presto rates'
+        notes: 'See detailed breakdown in Consulting tab'
       },
       {
-        id: '4',
+        id: 'overall-4',
         category: 'BAU',
         item: 'Resource/annum',
         description: `DW Architect (${config.resourceBand})`,
@@ -186,15 +240,59 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         notes: 'ITO - IMS - Workplace Engineering Track Specialist'
       }
     ];
-    setBomItems(generatedItems);
+
+    // Detailed consulting breakdown
+    const consultingDetails = [
+      {
+        id: 'consulting-1',
+        category: 'Consulting, Governance and Implementation',
+        item: 'Project Manager',
+        description: `Senior Project Manager (${config.resourceBand})`,
+        quantity: config.consultingWeeks,
+        unit: 'weeks',
+        unitCost: config.consultingRate * 0.3,
+        totalCost: config.consultingWeeks * config.consultingRate * 0.3,
+        vendor: 'Vendor',
+        notes: 'Project management and governance'
+      },
+      {
+        id: 'consulting-2',
+        category: 'Consulting, Governance and Implementation',
+        item: 'Solution Architect',
+        description: `Senior Solution Architect (${config.resourceBand})`,
+        quantity: config.consultingWeeks,
+        unit: 'weeks',
+        unitCost: config.consultingRate * 0.4,
+        totalCost: config.consultingWeeks * config.consultingRate * 0.4,
+        vendor: 'Vendor',
+        notes: 'Solution design and architecture'
+      },
+      {
+        id: 'consulting-3',
+        category: 'Consulting, Governance and Implementation',
+        item: 'Implementation Specialist',
+        description: `Implementation Specialist (${config.resourceBand})`,
+        quantity: config.consultingWeeks,
+        unit: 'weeks',
+        unitCost: config.consultingRate * 0.3,
+        totalCost: config.consultingWeeks * config.consultingRate * 0.3,
+        vendor: 'Vendor',
+        notes: 'Implementation and deployment'
+      }
+    ];
+
+    setBomItems(overallItems);
+    setConsultingItems(consultingDetails);
   };
 
   const handleSave = (asNewVersion: boolean = false) => {
+    // Combine all items for saving
+    const allItems = [...bomItems, ...consultingItems];
     const bomData = {
       name: bomName,
       description: bomDescription,
-      items: bomItems,
-      totalItems: bomItems.length
+      items: allItems,
+      totalItems: allItems.length
     };
     updateBomMutation.mutate({ bomData, asNewVersion });
   };
@@ -407,127 +505,268 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
             </CardContent>
           </Card>
 
-          {/* BOM Items Table */}
+          {/* BOM Items with Tabs */}
           <Card>
             <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle>BOM Items ({bomItems.length})</CardTitle>
-                <Button onClick={addItem} size="sm">
-                  <Plus className="w-4 h-4 mr-2" />
-                  Add Item
-                </Button>
-              </div>
+              <CardTitle>BOM Items ({bomItems.length + consultingItems.length})</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-muted/50">
-                    <tr>
-                      <th className="p-3 text-left text-sm font-medium">Category</th>
-                      <th className="p-3 text-left text-sm font-medium">Component</th>
-                      <th className="p-3 text-left text-sm font-medium">Description</th>
-                      <th className="p-3 text-left text-sm font-medium">Quantity</th>
-                      <th className="p-3 text-left text-sm font-medium">Unit</th>
-                      <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
-                      <th className="p-3 text-left text-sm font-medium">Total Cost</th>
-                      <th className="p-3 text-left text-sm font-medium">Vendor</th>
-                      <th className="p-3 text-left text-sm font-medium">Notes</th>
-                      <th className="p-3 text-left text-sm font-medium">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {bomItems.map((item) => (
-                      <tr key={item.id} className="border-t">
-                        <td className="p-3">
-                          <Input
-                            value={item.category || ''}
-                            onChange={(e) => updateItem(item.id, 'category', e.target.value)}
-                            placeholder="Category"
-                            className="min-w-[120px]"
-                          />
-                        </td>
-                        <td className="p-3">
-                          <Input
-                            value={item.item || ''}
-                            onChange={(e) => updateItem(item.id, 'item', e.target.value)}
-                            placeholder="Component"
-                            className="min-w-[150px]"
-                          />
-                        </td>
-                        <td className="p-3">
-                          <Input
-                            value={item.description || ''}
-                            onChange={(e) => updateItem(item.id, 'description', e.target.value)}
-                            placeholder="Description"
-                            className="min-w-[200px]"
-                          />
-                        </td>
-                        <td className="p-3">
-                          <Input
-                            type="number"
-                            value={item.quantity || 0}
-                            onChange={(e) => updateItem(item.id, 'quantity', Number(e.target.value))}
-                            className="min-w-[80px]"
-                          />
-                        </td>
-                        <td className="p-3">
-                          <Input
-                            value={item.unit || ''}
-                            onChange={(e) => updateItem(item.id, 'unit', e.target.value)}
-                            placeholder="Unit"
-                            className="min-w-[80px]"
-                          />
-                        </td>
-                        <td className="p-3">
-                          <Input
-                            type="number"
-                            step="0.01"
-                            value={item.unitCost || 0}
-                            onChange={(e) => updateItem(item.id, 'unitCost', Number(e.target.value))}
-                            className="min-w-[100px]"
-                          />
-                        </td>
-                        <td className="p-3">
-                          <div className="min-w-[100px] font-medium">
-                            ${(item.totalCost || 0).toLocaleString()}
-                          </div>
-                        </td>
-                        <td className="p-3">
-                          <Input
-                            value={item.vendor || ''}
-                            onChange={(e) => updateItem(item.id, 'vendor', e.target.value)}
-                            placeholder="Vendor"
-                            className="min-w-[100px]"
-                          />
-                        </td>
-                        <td className="p-3">
-                          <Input
-                            value={item.notes || ''}
-                            onChange={(e) => updateItem(item.id, 'notes', e.target.value)}
-                            placeholder="Notes"
-                            className="min-w-[120px]"
-                          />
-                        </td>
-                        <td className="p-3">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => deleteItem(item.id)}
-                            className="text-destructive hover:text-destructive"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <Tabs defaultValue="overall" className="w-full">
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="overall">Overall BOM</TabsTrigger>
+                  <TabsTrigger value="consulting">Consulting, Governance and Implementation</TabsTrigger>
+                </TabsList>
 
-              <div className="flex items-center justify-between pt-4 border-t mt-6">
-                <div className="text-sm text-muted-foreground">
-                  Total Items: {bomItems.length} | 
-                  Total Cost: ${bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+                <TabsContent value="overall" className="mt-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-medium">Overall BOM Summary</h3>
+                    <Button onClick={addOverallItem} size="sm">
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add Overall Item
+                    </Button>
+                  </div>
+                  
+                  <div className="overflow-x-auto">
+                    <table className="w-full">
+                      <thead className="bg-muted/50">
+                        <tr>
+                          <th className="p-3 text-left text-sm font-medium">Category</th>
+                          <th className="p-3 text-left text-sm font-medium">Component</th>
+                          <th className="p-3 text-left text-sm font-medium">Description</th>
+                          <th className="p-3 text-left text-sm font-medium">Quantity</th>
+                          <th className="p-3 text-left text-sm font-medium">Unit</th>
+                          <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Total Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Vendor</th>
+                          <th className="p-3 text-left text-sm font-medium">Notes</th>
+                          <th className="p-3 text-left text-sm font-medium">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {bomItems.map((item) => (
+                          <tr key={item.id} className="border-t">
+                            <td className="p-3">
+                              <Input
+                                value={item.category || ''}
+                                onChange={(e) => updateOverallItem(item.id, 'category', e.target.value)}
+                                placeholder="Category"
+                                className="min-w-[120px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.item || ''}
+                                onChange={(e) => updateOverallItem(item.id, 'item', e.target.value)}
+                                placeholder="Component"
+                                className="min-w-[150px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.description || ''}
+                                onChange={(e) => updateOverallItem(item.id, 'description', e.target.value)}
+                                placeholder="Description"
+                                className="min-w-[200px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                type="number"
+                                value={item.quantity || 0}
+                                onChange={(e) => updateOverallItem(item.id, 'quantity', Number(e.target.value))}
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.unit || ''}
+                                onChange={(e) => updateOverallItem(item.id, 'unit', e.target.value)}
+                                placeholder="Unit"
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                type="number"
+                                step="0.01"
+                                value={item.unitCost || 0}
+                                onChange={(e) => updateOverallItem(item.id, 'unitCost', Number(e.target.value))}
+                                className="min-w-[100px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <div className="min-w-[100px] font-medium">
+                                ${(item.totalCost || 0).toLocaleString()}
+                              </div>
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.vendor || ''}
+                                onChange={(e) => updateOverallItem(item.id, 'vendor', e.target.value)}
+                                placeholder="Vendor"
+                                className="min-w-[100px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.notes || ''}
+                                onChange={(e) => updateOverallItem(item.id, 'notes', e.target.value)}
+                                placeholder="Notes"
+                                className="min-w-[120px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => deleteOverallItem(item.id)}
+                                className="text-destructive hover:text-destructive"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t mt-6">
+                    <div className="text-sm text-muted-foreground">
+                      Overall Items: {bomItems.length} | 
+                      Total Cost: ${bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="consulting" className="mt-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-medium">Consulting Detailed Breakdown</h3>
+                    <Button onClick={addConsultingItem} size="sm">
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add Consulting Item
+                    </Button>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full">
+                      <thead className="bg-muted/50">
+                        <tr>
+                          <th className="p-3 text-left text-sm font-medium">Category</th>
+                          <th className="p-3 text-left text-sm font-medium">Component</th>
+                          <th className="p-3 text-left text-sm font-medium">Description</th>
+                          <th className="p-3 text-left text-sm font-medium">Quantity</th>
+                          <th className="p-3 text-left text-sm font-medium">Unit</th>
+                          <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Total Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Vendor</th>
+                          <th className="p-3 text-left text-sm font-medium">Notes</th>
+                          <th className="p-3 text-left text-sm font-medium">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {consultingItems.map((item) => (
+                          <tr key={item.id} className="border-t">
+                            <td className="p-3">
+                              <Input
+                                value={item.category || ''}
+                                onChange={(e) => updateConsultingItem(item.id, 'category', e.target.value)}
+                                placeholder="Category"
+                                className="min-w-[120px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.item || ''}
+                                onChange={(e) => updateConsultingItem(item.id, 'item', e.target.value)}
+                                placeholder="Component"
+                                className="min-w-[150px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.description || ''}
+                                onChange={(e) => updateConsultingItem(item.id, 'description', e.target.value)}
+                                placeholder="Description"
+                                className="min-w-[200px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                type="number"
+                                value={item.quantity || 0}
+                                onChange={(e) => updateConsultingItem(item.id, 'quantity', Number(e.target.value))}
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.unit || ''}
+                                onChange={(e) => updateConsultingItem(item.id, 'unit', e.target.value)}
+                                placeholder="Unit"
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                type="number"
+                                step="0.01"
+                                value={item.unitCost || 0}
+                                onChange={(e) => updateConsultingItem(item.id, 'unitCost', Number(e.target.value))}
+                                className="min-w-[100px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <div className="min-w-[100px] font-medium">
+                                ${(item.totalCost || 0).toLocaleString()}
+                              </div>
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.vendor || ''}
+                                onChange={(e) => updateConsultingItem(item.id, 'vendor', e.target.value)}
+                                placeholder="Vendor"
+                                className="min-w-[100px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.notes || ''}
+                                onChange={(e) => updateConsultingItem(item.id, 'notes', e.target.value)}
+                                placeholder="Notes"
+                                className="min-w-[120px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => deleteConsultingItem(item.id)}
+                                className="text-destructive hover:text-destructive"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t mt-6">
+                    <div className="text-sm text-muted-foreground">
+                      Consulting Items: {consultingItems.length} | 
+                      Total Cost: ${consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+                    </div>
+                  </div>
+                </TabsContent>
+              </Tabs>
+
+              <div className="flex items-center justify-between pt-6 border-t mt-6 bg-muted/20 p-4 rounded">
+                <div className="text-sm font-medium">
+                  <strong>Grand Total:</strong> All Items: {bomItems.length + consultingItems.length} | 
+                  Total Cost: ${(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
+                              consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
                 </div>
               </div>
             </CardContent>
