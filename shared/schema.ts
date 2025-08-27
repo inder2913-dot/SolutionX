@@ -36,7 +36,7 @@ export const boms = pgTable("boms", {
   items: jsonb("items").notNull().default('[]'),
   totalItems: integer("total_items").notNull().default(0),
   currency: jsonb("currency").default('{"code":"USD","symbol":"$","name":"US Dollar"}'),
-  locationSettings: jsonb("location_settings").default('{"offshore":{"country":"","wagesPerHour":35},"onsite":{"country":"","wagesPerHour":150}}'),
+  locationSettings: jsonb("locationSettings").default('{"offshore":{"country":"","wagesPerHour":35},"onsite":{"country":"","wagesPerHour":150}}'),
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),
   updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
 });
