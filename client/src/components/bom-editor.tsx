@@ -300,7 +300,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   }, [config, bom]);
 
   const updateBomMutation = useMutation({
-    mutationFn: async ({ bomData, asNewVersion }: { bomData: any; asNewVersion: boolean }) => {
+    mutationFn: async ({ bomData, asNewVersion, shouldRedirect = false }: { bomData: any; asNewVersion: boolean; shouldRedirect?: boolean }) => {
       if (asNewVersion) {
         // Create new version
         const nextVersion = getNextVersion(bom.version);
@@ -316,14 +316,17 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         return apiRequest("PUT", `/api/boms/${bomId}`, bomData);
       }
     },
-    onSuccess: () => {
+    onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: ["/api/boms"] });
       queryClient.invalidateQueries({ queryKey: ["/api/deals", dealId, "boms"] });
       toast({
         title: "Success",
         description: "BOM saved successfully",
       });
-      onBack();
+      // Only redirect if explicitly requested
+      if (variables.shouldRedirect) {
+        onBack();
+      }
     },
     onError: () => {
       toast({
@@ -727,7 +730,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     setLicenseItems(licenseDetails);
   };
 
-  const handleSave = (asNewVersion: boolean = false) => {
+  const handleSave = (asNewVersion: boolean = false, shouldRedirect: boolean = false) => {
     // Combine all items for saving
     const allItems = [...bomItems, ...consultingItems, ...bauItems, ...licenseItems];
     const bomData = {
@@ -736,7 +739,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       items: allItems,
       totalItems: allItems.length
     };
-    updateBomMutation.mutate({ bomData, asNewVersion });
+    updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
 
   if (!bom) {
@@ -790,7 +793,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
               <div className="flex gap-2">
                 <Button 
                   variant="outline" 
-                  onClick={() => handleSave(false)}
+                  onClick={() => handleSave(false, false)}
                   disabled={updateBomMutation.isPending}
                   data-testid="button-save-current"
                 >
@@ -798,7 +801,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   Save v{bom.version}
                 </Button>
                 <Button 
-                  onClick={() => handleSave(true)}
+                  onClick={() => handleSave(true, false)}
                   disabled={updateBomMutation.isPending}
                   data-testid="button-save-new-version"
                 >
@@ -1229,7 +1232,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       Total Cost: {formatCurrency(licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0))}
                     </div>
                     <Button 
-                      onClick={() => handleSave(false)}
+                      onClick={() => handleSave(false, false)}
                       disabled={updateBomMutation.isPending}
                       size="sm"
                       data-testid="button-save-license"
@@ -1428,7 +1431,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       Total Cost: {formatCurrency(consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0))}
                     </div>
                     <Button 
-                      onClick={() => handleSave(false)}
+                      onClick={() => handleSave(false, false)}
                       disabled={updateBomMutation.isPending}
                       size="sm"
                       data-testid="button-save-consulting"
@@ -1627,7 +1630,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       Total Cost: {formatCurrency(bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0))}
                     </div>
                     <Button 
-                      onClick={() => handleSave(false)}
+                      onClick={() => handleSave(false, false)}
                       disabled={updateBomMutation.isPending}
                       size="sm"
                       data-testid="button-save-bau"
