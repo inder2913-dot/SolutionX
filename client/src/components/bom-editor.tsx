@@ -37,6 +37,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const [bomItems, setBomItems] = useState<any[]>([]);
   const [consultingItems, setConsultingItems] = useState<any[]>([]);
   const [bauItems, setBauItems] = useState<any[]>([]);
+  const [licenseItems, setLicenseItems] = useState<any[]>([]);
   const [bomName, setBomName] = useState('');
   const [bomDescription, setBomDescription] = useState('');
   
@@ -57,20 +58,24 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     if (bom) {
       const allItems = bom.items || [];
       
-      // Filter items for detailed tabs only - consulting and BAU details (not summary rows)
+      // Filter items for detailed tabs only
       const consulting = allItems.filter((item: any) => 
         item.id?.startsWith('consulting-') // Only detailed consulting items
       );
       const bau = allItems.filter((item: any) => 
         item.id?.startsWith('bau-') // Only detailed BAU items
       );
+      const license = allItems.filter((item: any) => 
+        item.id?.startsWith('license-') // Only detailed license items
+      );
       const overall = allItems.filter((item: any) => 
-        item.id?.startsWith('overall-') // Overall BOM summary items including consulting and BAU totals
+        item.id?.startsWith('overall-') // Overall BOM summary items including all totals
       );
       
       setBomItems(overall);
       setConsultingItems(consulting);
       setBauItems(bau);
+      setLicenseItems(license);
       setBomName(bom.name || '');
       setBomDescription(bom.description || '');
     }
@@ -166,6 +171,22 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     setBauItems([...bauItems, newItem]);
   };
 
+  const addLicenseItem = () => {
+    const newItem = {
+      id: `license-${Date.now()}`,
+      category: 'License Cost',
+      item: '',
+      description: '',
+      quantity: 1,
+      unit: '',
+      unitCost: 0,
+      totalCost: 0,
+      vendor: '',
+      notes: ''
+    };
+    setLicenseItems([...licenseItems, newItem]);
+  };
+
   const updateOverallItem = (id: string, field: string, value: any) => {
     setBomItems(items => items.map(item => {
       if (item.id === id) {
@@ -220,64 +241,50 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     setBauItems(items => items.filter(item => item.id !== id));
   };
 
+  const updateLicenseItem = (id: string, field: string, value: any) => {
+    setLicenseItems(items => items.map(item => {
+      if (item.id === id) {
+        const updatedItem = { ...item, [field]: value };
+        // Auto-calculate total cost
+        if (field === 'quantity' || field === 'unitCost') {
+          updatedItem.totalCost = updatedItem.quantity * updatedItem.unitCost;
+        }
+        return updatedItem;
+      }
+      return item;
+    }));
+  };
+
+  const deleteLicenseItem = (id: string) => {
+    setLicenseItems(items => items.filter(item => item.id !== id));
+  };
+
   // Calculate totals from detailed tabs for Overall BOM
   const consultingTotal = consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0);
   const bauTotal = bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0);
+  const licenseTotal = licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0);
 
   // Auto-populate items based on configuration
   const generateItemsFromConfig = () => {
+    // Calculate license total from config for Overall BOM summary
+    const configLicenseTotal = (config.deviceCount * config.licenseUnitCost) + (config.deviceCount * config.aiLicenseUnitCost);
+    
     // Overall BOM items - executive summary with all main categories
     const overallItems = [
       {
         id: 'overall-1',
-        category: 'License Cost English',
-        item: 'Per device/annum',
-        description: '',
-        quantity: config.deviceCount,
-        unit: '$',
-        unitCost: config.licenseUnitCost,
-        totalCost: config.deviceCount * config.licenseUnitCost,
+        category: 'License Cost',
+        item: 'Total from detailed breakdown',
+        description: 'Total license costs',
+        quantity: 1,
+        unit: 'lump sum',
+        unitCost: configLicenseTotal,
+        totalCost: configLicenseTotal,
         vendor: '$',
-        notes: 'No markup added'
+        notes: 'See License cost tab for details'
       },
       {
         id: 'overall-2',
-        category: 'AI Intelligence Package (Optional)',
-        item: 'Per device/annum',
-        description: '',
-        quantity: config.deviceCount,
-        unit: '$',
-        unitCost: config.aiLicenseUnitCost,
-        totalCost: config.deviceCount * config.aiLicenseUnitCost,
-        vendor: '$',
-        notes: 'No markup added'
-      },
-      {
-        id: 'overall-3',
-        category: 'License Cost English',
-        item: 'Pack of 10',
-        description: '',
-        quantity: 1,
-        unit: '$',
-        unitCost: 0,
-        totalCost: 0,
-        vendor: '$',
-        notes: 'No markup added'
-      },
-      {
-        id: 'overall-4',
-        category: 'Assist Module Pack English',
-        item: '',
-        description: '',
-        quantity: 1,
-        unit: '$',
-        unitCost: 0,
-        totalCost: 0,
-        vendor: '$',
-        notes: ''
-      },
-      {
-        id: 'overall-5',
         category: 'Consulting, Governance and Implementation',
         item: 'Fixed / OneTime',
         description: 'Total from detailed breakdown',
@@ -289,7 +296,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         notes: 'See Consulting tab for details'
       },
       {
-        id: 'overall-6',
+        id: 'overall-3',
         category: 'BAU',
         item: 'Resource/annum',
         description: 'Total from detailed breakdown',
@@ -334,14 +341,55 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       }
     ];
 
+    // Detailed License breakdown
+    const licenseDetails = [
+      {
+        id: 'license-1',
+        category: 'License Cost English',
+        item: 'Per device/annum',
+        description: '',
+        quantity: config.deviceCount,
+        unit: '$',
+        unitCost: config.licenseUnitCost,
+        totalCost: config.deviceCount * config.licenseUnitCost,
+        vendor: '$',
+        notes: 'No markup added'
+      },
+      {
+        id: 'license-2',
+        category: 'AI Intelligence Package (Optional)',
+        item: 'Per device/annum',
+        description: '',
+        quantity: config.deviceCount,
+        unit: '$',
+        unitCost: config.aiLicenseUnitCost,
+        totalCost: config.deviceCount * config.aiLicenseUnitCost,
+        vendor: '$',
+        notes: 'No markup added'
+      },
+      {
+        id: 'license-3',
+        category: 'Assist Module Pack English',
+        item: '',
+        description: '',
+        quantity: 1,
+        unit: '$',
+        unitCost: 0,
+        totalCost: 0,
+        vendor: '$',
+        notes: ''
+      }
+    ];
+
     setBomItems(overallItems);
     setConsultingItems(consultingDetails);
     setBauItems(bauDetails);
+    setLicenseItems(licenseDetails);
   };
 
   const handleSave = (asNewVersion: boolean = false) => {
     // Combine all items for saving
-    const allItems = [...bomItems, ...consultingItems, ...bauItems];
+    const allItems = [...bomItems, ...consultingItems, ...bauItems, ...licenseItems];
     const bomData = {
       name: bomName,
       description: bomDescription,
@@ -562,12 +610,13 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           {/* BOM Items with Tabs */}
           <Card>
             <CardHeader>
-              <CardTitle>BOM Items ({bomItems.length + consultingItems.length + bauItems.length})</CardTitle>
+              <CardTitle>BOM Items ({bomItems.length + consultingItems.length + bauItems.length + licenseItems.length})</CardTitle>
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="overall" className="w-full">
-                <TabsList className="grid w-full grid-cols-3">
+                <TabsList className="grid w-full grid-cols-4">
                   <TabsTrigger value="overall">Overall BOM</TabsTrigger>
+                  <TabsTrigger value="license">License cost</TabsTrigger>
                   <TabsTrigger value="consulting">Consulting, Governance and Implementation</TabsTrigger>
                   <TabsTrigger value="bau">BAU</TabsTrigger>
                 </TabsList>
@@ -691,8 +740,130 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       Overall Items: {bomItems.length} | 
                       Total Cost: ${(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
                       <div className="text-xs mt-1 text-green-600">
-                        Includes Consulting Total: ${consultingTotal.toLocaleString()} | BAU Total: ${bauTotal.toLocaleString()}
+                        Includes License Total: ${licenseTotal.toLocaleString()} | Consulting Total: ${consultingTotal.toLocaleString()} | BAU Total: ${bauTotal.toLocaleString()}
                       </div>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="license" className="mt-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-medium">License Cost Detailed Breakdown</h3>
+                    <Button onClick={addLicenseItem} size="sm">
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add License Item
+                    </Button>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full">
+                      <thead className="bg-muted/50">
+                        <tr>
+                          <th className="p-3 text-left text-sm font-medium">Category</th>
+                          <th className="p-3 text-left text-sm font-medium">Component</th>
+                          <th className="p-3 text-left text-sm font-medium">Description</th>
+                          <th className="p-3 text-left text-sm font-medium">Quantity</th>
+                          <th className="p-3 text-left text-sm font-medium">Unit</th>
+                          <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Total Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Vendor</th>
+                          <th className="p-3 text-left text-sm font-medium">Notes</th>
+                          <th className="p-3 text-left text-sm font-medium">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {licenseItems.map((item) => (
+                          <tr key={item.id} className="border-t">
+                            <td className="p-3">
+                              <Input
+                                value={item.category || ''}
+                                onChange={(e) => updateLicenseItem(item.id, 'category', e.target.value)}
+                                placeholder="Category"
+                                className="min-w-[120px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.item || ''}
+                                onChange={(e) => updateLicenseItem(item.id, 'item', e.target.value)}
+                                placeholder="Component"
+                                className="min-w-[150px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.description || ''}
+                                onChange={(e) => updateLicenseItem(item.id, 'description', e.target.value)}
+                                placeholder="Description"
+                                className="min-w-[200px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                type="number"
+                                value={item.quantity || 0}
+                                onChange={(e) => updateLicenseItem(item.id, 'quantity', Number(e.target.value))}
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.unit || ''}
+                                onChange={(e) => updateLicenseItem(item.id, 'unit', e.target.value)}
+                                placeholder="Unit"
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                type="number"
+                                step="0.01"
+                                value={item.unitCost || 0}
+                                onChange={(e) => updateLicenseItem(item.id, 'unitCost', Number(e.target.value))}
+                                className="min-w-[100px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <div className="min-w-[100px] font-medium">
+                                ${(item.totalCost || 0).toLocaleString()}
+                              </div>
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.vendor || ''}
+                                onChange={(e) => updateLicenseItem(item.id, 'vendor', e.target.value)}
+                                placeholder="Vendor"
+                                className="min-w-[100px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.notes || ''}
+                                onChange={(e) => updateLicenseItem(item.id, 'notes', e.target.value)}
+                                placeholder="Notes"
+                                className="min-w-[120px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => deleteLicenseItem(item.id)}
+                                className="text-destructive hover:text-destructive"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t mt-6">
+                    <div className="text-sm text-muted-foreground">
+                      License Items: {licenseItems.length} | 
+                      Total Cost: ${licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
                     </div>
                   </div>
                 </TabsContent>
@@ -944,10 +1115,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
               <div className="flex items-center justify-between pt-6 border-t mt-6 bg-muted/20 p-4 rounded">
                 <div className="text-sm font-medium">
-                  <strong>TCO 5 yrs:</strong> All Items: {bomItems.length + consultingItems.length + bauItems.length} | 
+                  <strong>TCO 5 yrs:</strong> All Items: {bomItems.length + consultingItems.length + bauItems.length + licenseItems.length} | 
                   Total Cost: ${(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
                               consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) +
-                              bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
+                              bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) +
+                              licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
                 </div>
               </div>
             </CardContent>
