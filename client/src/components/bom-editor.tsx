@@ -923,41 +923,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     </div>
                   </div>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                    <div>
-                      <Label htmlFor="deal-duration">Deal Duration</Label>
-                      <Input
-                        id="deal-duration"
-                        type="number"
-                        value={config.dealDuration}
-                        onChange={(e) => setConfig({...config, dealDuration: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="deal-duration-unit">Duration Unit</Label>
-                      <Select 
-                        value={config.dealDurationUnit} 
-                        onValueChange={(value) => setConfig({...config, dealDurationUnit: value})}
-                      >
-                        <SelectTrigger className="mt-1 text-xs">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Weeks">Weeks</SelectItem>
-                          <SelectItem value="Months">Months</SelectItem>
-                          <SelectItem value="Years">Years</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
                   
                   <div className="mt-4 p-3 bg-blue-50 rounded border">
                     <p className="text-sm text-blue-800">
                       <strong>Preview:</strong> BAU: ${(config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources).toLocaleString()} | 
-                      Duration: {config.bauWeeks} Weeks | 
-                      Deal Duration: {config.dealDuration} {config.dealDurationUnit}
+                      Duration: {config.bauWeeks} Weeks
                     </p>
                   </div>
                 </TabsContent>
