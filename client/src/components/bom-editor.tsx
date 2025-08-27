@@ -317,24 +317,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       // Restore location settings if saved
       if (bom.locationSettings) {
-        console.log('Loading BOM locationSettings:', bom.locationSettings);
         setLocationSettings(bom.locationSettings);
       }
-      console.log('Current locationSettings after BOM load:', locationSettings);
     }
   }, [bom]);
 
-  // Auto-apply configuration whenever config changes
+  // Auto-apply configuration whenever config changes - but only if items don't exist yet
   useEffect(() => {
-    if (bom) { // Only auto-apply after BOM is loaded
+    if (bom && consultingItems.length === 0 && bauItems.length === 0 && licenseItems.length === 0) { 
+      // Only auto-generate when no items exist yet (first time loading)
       generateItemsFromConfig();
     }
   }, [config, bom]);
 
-  // Update existing items when location settings change
+  // Update existing items when location settings change - but only update countries, not location choices
   useEffect(() => {
     if (bom && consultingItems.length > 0) {
-      // Update consulting items with new location settings
+      // Update consulting items with new location settings - only update country based on current location
       setConsultingItems(items => items.map(item => {
         const newItem = { ...item };
         if (item.location === 'Offshore') {
@@ -347,7 +346,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     }
     
     if (bom && bauItems.length > 0) {
-      // Update BAU items with new location settings
+      // Update BAU items with new location settings - only update country based on current location
       setBauItems(items => items.map(item => {
         const newItem = { ...item };
         if (item.location === 'Offshore') {
@@ -842,8 +841,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       currency: selectedCurrency,
       locationSettings: locationSettings
     };
-    console.log('Current locationSettings state:', locationSettings);
-    console.log('Saving bomData with locationSettings:', bomData.locationSettings);
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
 
@@ -1052,15 +1049,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
                   <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                    console.log('Setting offshore country to:', value);
-                    setLocationSettings(prev => {
-                      const newSettings = {
-                        ...prev,
-                        offshore: { ...prev.offshore, country: value }
-                      };
-                      console.log('New offshore settings:', newSettings);
-                      return newSettings;
-                    });
+                    setLocationSettings(prev => ({
+                      ...prev,
+                      offshore: { ...prev.offshore, country: value }
+                    }));
                   }}>
                     <SelectTrigger className="w-32">
                       <SelectValue placeholder="Country" />
@@ -1094,15 +1086,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium whitespace-nowrap text-green-600">Onsite:</Label>
                   <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                    console.log('Setting onsite country to:', value);
-                    setLocationSettings(prev => {
-                      const newSettings = {
-                        ...prev,
-                        onsite: { ...prev.onsite, country: value }
-                      };
-                      console.log('New onsite settings:', newSettings);
-                      return newSettings;
-                    });
+                    setLocationSettings(prev => ({
+                      ...prev,
+                      onsite: { ...prev.onsite, country: value }
+                    }));
                   }}>
                     <SelectTrigger className="w-32">
                       <SelectValue placeholder="Country" />

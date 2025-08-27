@@ -96,16 +96,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.put("/api/boms/:id", async (req, res) => {
     try {
-      console.log('PUT /api/boms/:id - Received data:', JSON.stringify(req.body, null, 2));
-      console.log('LocationSettings specifically:', req.body.locationSettings);
       const updatedBom = await storage.updateBom(req.params.id, req.body);
       if (!updatedBom) {
         return res.status(404).json({ message: "BOM not found" });
       }
-      console.log('Updated BOM locationSettings:', updatedBom.locationSettings);
       res.json(updatedBom);
     } catch (error) {
-      console.error('PUT /api/boms/:id error:', error);
       res.status(500).json({ message: "Failed to update BOM" });
     }
   });
