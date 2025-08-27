@@ -771,15 +771,19 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       const updatedItem = { ...item };
       
       // Apply offshore settings to offshore items
-      if (item.location === 'Offshore' && consultingLocationSettings.offshore.country) {
-        updatedItem.country = consultingLocationSettings.offshore.country;
+      if (item.location === 'Offshore') {
+        if (consultingLocationSettings.offshore.country) {
+          updatedItem.country = consultingLocationSettings.offshore.country;
+        }
         updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
         updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay || 8;
       }
       
       // Apply onsite settings to onsite items
-      if (item.location === 'Onsite' && consultingLocationSettings.onsite.country) {
-        updatedItem.country = consultingLocationSettings.onsite.country;
+      if (item.location === 'Onsite') {
+        if (consultingLocationSettings.onsite.country) {
+          updatedItem.country = consultingLocationSettings.onsite.country;
+        }
         updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
         updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay || 8;
       }
@@ -792,15 +796,19 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       const updatedItem = { ...item };
       
       // Apply offshore settings to offshore items
-      if (item.location === 'Offshore' && bauLocationSettings.offshore.country) {
-        updatedItem.country = bauLocationSettings.offshore.country;
+      if (item.location === 'Offshore') {
+        if (bauLocationSettings.offshore.country) {
+          updatedItem.country = bauLocationSettings.offshore.country;
+        }
         updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
         updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay || 8;
       }
       
       // Apply onsite settings to onsite items
-      if (item.location === 'Onsite' && bauLocationSettings.onsite.country) {
-        updatedItem.country = bauLocationSettings.onsite.country;
+      if (item.location === 'Onsite') {
+        if (bauLocationSettings.onsite.country) {
+          updatedItem.country = bauLocationSettings.onsite.country;
+        }
         updatedItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
         updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay || 8;
       }
@@ -816,15 +824,19 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       const updatedItem = { ...item };
       
       // Apply offshore settings to offshore items
-      if (item.location === 'Offshore' && consultingLocationSettings.offshore.country) {
-        updatedItem.country = consultingLocationSettings.offshore.country;
+      if (item.location === 'Offshore') {
+        if (consultingLocationSettings.offshore.country) {
+          updatedItem.country = consultingLocationSettings.offshore.country;
+        }
         updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
         updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay || 8;
       }
       
       // Apply onsite settings to onsite items
-      if (item.location === 'Onsite' && consultingLocationSettings.onsite.country) {
-        updatedItem.country = consultingLocationSettings.onsite.country;
+      if (item.location === 'Onsite') {
+        if (consultingLocationSettings.onsite.country) {
+          updatedItem.country = consultingLocationSettings.onsite.country;
+        }
         updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
         updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay || 8;
       }
@@ -837,15 +849,19 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       const updatedItem = { ...item };
       
       // Apply offshore settings to offshore items
-      if (item.location === 'Offshore' && bauLocationSettings.offshore.country) {
-        updatedItem.country = bauLocationSettings.offshore.country;
+      if (item.location === 'Offshore') {
+        if (bauLocationSettings.offshore.country) {
+          updatedItem.country = bauLocationSettings.offshore.country;
+        }
         updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
         updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay || 8;
       }
       
       // Apply onsite settings to onsite items
-      if (item.location === 'Onsite' && bauLocationSettings.onsite.country) {
-        updatedItem.country = bauLocationSettings.onsite.country;
+      if (item.location === 'Onsite') {
+        if (bauLocationSettings.onsite.country) {
+          updatedItem.country = bauLocationSettings.onsite.country;
+        }
         updatedItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
         updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay || 8;
       }
