@@ -316,7 +316,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     // Custom field labels
     licenseLabel: 'License Unit Cost',
     aiLicenseLabel: 'AI License Unit Cost',
-    deviceCountLabel: 'Device Count'
+    deviceCountLabel: 'Device Count',
+    assistModuleLabel: 'Assist Module Pack',
+    assistModuleUnitCost: 5,
+    assistModuleQuantity: 100
   });
 
   // Initialize form data when BOM loads
@@ -714,6 +717,40 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
             quantity: config.deviceCount,
             unitCost: config.aiLicenseUnitCost,
             totalCost: config.deviceCount * config.aiLicenseUnitCost,
+            notes: 'Generated from TDx Configuration',
+            duration: 12,
+            durationUnit: 'Months',
+            isOneTime: false
+          });
+        }
+      }
+      
+      // Update or create Assist Module Pack
+      if (config.assistModuleUnitCost > 0 && config.assistModuleQuantity > 0) {
+        const existingIndex = updatedItems.findIndex(item => 
+          item.category === config.assistModuleLabel || item.item === config.assistModuleLabel
+        );
+        
+        if (existingIndex !== -1) {
+          // Update existing item
+          updatedItems[existingIndex] = {
+            ...updatedItems[existingIndex],
+            category: config.assistModuleLabel,
+            item: config.assistModuleLabel,
+            quantity: config.assistModuleQuantity,
+            unitCost: config.assistModuleUnitCost,
+            notes: 'Generated from TDx Configuration'
+          };
+        } else {
+          // Create new item only if none exists
+          updatedItems.push({
+            id: `license-assist-${Date.now()}`,
+            category: config.assistModuleLabel,
+            item: config.assistModuleLabel,
+            description: `${config.assistModuleLabel} module`,
+            quantity: config.assistModuleQuantity,
+            unitCost: config.assistModuleUnitCost,
+            totalCost: config.assistModuleQuantity * config.assistModuleUnitCost,
             notes: 'Generated from TDx Configuration',
             duration: 12,
             durationUnit: 'Months',
@@ -1552,7 +1589,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsList>
 
                 <TabsContent value="license" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-4">
                       <div className="border rounded-lg p-4">
                         <Input
@@ -1561,7 +1598,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           placeholder="License Unit Cost"
                           className="text-sm font-medium mb-3"
                         />
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 gap-3">
                           <div>
                             <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
                             <Input
@@ -1597,7 +1634,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           placeholder="AI License Unit Cost"
                           className="text-sm font-medium mb-3"
                         />
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 gap-3">
                           <div>
                             <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
                             <Input
@@ -1624,12 +1661,49 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         </div>
                       </div>
                     </div>
+
+                    <div className="space-y-4">
+                      <div className="border rounded-lg p-4">
+                        <Input
+                          value={config.assistModuleLabel}
+                          onChange={(e) => setConfig({...config, assistModuleLabel: e.target.value})}
+                          placeholder="Assist Module Pack"
+                          className="text-sm font-medium mb-3"
+                        />
+                        <div className="grid grid-cols-1 gap-3">
+                          <div>
+                            <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
+                            <Input
+                              id="assist-module-cost"
+                              type="number"
+                              step="0.01"
+                              value={config.assistModuleUnitCost}
+                              onChange={(e) => setConfig({...config, assistModuleUnitCost: Number(e.target.value)})}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs text-muted-foreground">Quantity</label>
+                            <Input
+                              type="number"
+                              value={config.assistModuleQuantity}
+                              onChange={(e) => setConfig({...config, assistModuleQuantity: Number(e.target.value)})}
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+                        <div className="mt-2 text-xs text-muted-foreground">
+                          Total: {formatCurrency(config.assistModuleQuantity * config.assistModuleUnitCost)}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   
                   <div className="mt-4 p-3 bg-blue-50 rounded border">
                     <p className="text-sm text-blue-800">
                       <strong>Preview:</strong> License: {formatCurrency(config.deviceCount * config.licenseUnitCost)} | 
-                      AI: {formatCurrency(config.deviceCount * config.aiLicenseUnitCost)}
+                      AI: {formatCurrency(config.deviceCount * config.aiLicenseUnitCost)} |
+                      Assist: {formatCurrency(config.assistModuleQuantity * config.assistModuleUnitCost)}
                     </p>
                   </div>
                 </TabsContent>
