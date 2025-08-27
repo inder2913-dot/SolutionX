@@ -168,8 +168,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     consultingHourlyRate: 150,
     consultingPerDayHours: 8,
     consultingResources: 2.4, // Total FTE from consulting breakdown (0.5+1+0.5+0.25+0.15)
+    bauHourlyRate: 75, // BAU hourly rate
+    bauPerDayHours: 8, // BAU per day hours
     bauResources: 1,
-    bauWeeklyRate: 2826.92, // 147000 / 52 weeks
+    bauWeeks: 52, // BAU duration in weeks (1 year default)
     resourceBand: 'G7-G10 (Offshore)',
     dealDuration: 12,
     dealDurationUnit: 'Months'
@@ -435,8 +437,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'Total from detailed breakdown',
         quantity: 1,
         unit: 'NA',
-        unitCost: (0.25 + 0.5 + 0.2 + 0.1 + 0.05) * config.bauWeeklyRate * 52,
-        totalCost: (0.25 + 0.5 + 0.2 + 0.1 + 0.05) * config.bauWeeklyRate * 52,
+        unitCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources,
+        totalCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources,
         vendor: '$',
         notes: 'See BAU tab for details'
       }
@@ -525,8 +527,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO - IMS - Workplace Engineering Track Specialist',
         quantity: 0.25,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * 52,
-        totalCost: 0.25 * config.bauWeeklyRate * 52,
+        unitCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
+        totalCost: 0.25 * config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
         vendor: 'G7-G10',
         notes: 'Ongoing architecture support',
         duration: config.dealDuration,
@@ -539,8 +541,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO - IMS - Workplace Engineering Track Specialist',
         quantity: 0.5,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * 52,
-        totalCost: 0.5 * config.bauWeeklyRate * 52,
+        unitCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
+        totalCost: 0.5 * config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
         vendor: 'G7-G10',
         notes: 'System monitoring and support',
         duration: config.dealDuration,
@@ -553,8 +555,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO - IMS - Workplace Engineering Track Specialist',
         quantity: 0.2,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * 52,
-        totalCost: 0.2 * config.bauWeeklyRate * 52,
+        unitCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
+        totalCost: 0.2 * config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
         vendor: 'G7-G10',
         notes: 'Regular maintenance and updates',
         duration: config.dealDuration,
@@ -567,8 +569,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO-IMS-ESMI Specialist',
         quantity: 0.1,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * 52,
-        totalCost: 0.1 * config.bauWeeklyRate * 52,
+        unitCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
+        totalCost: 0.1 * config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
         vendor: 'G7-G10',
         notes: 'ITSM service management',
         duration: config.dealDuration,
@@ -581,8 +583,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO - IMS - Project Coordination',
         quantity: 0.05,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * 52,
-        totalCost: 0.05 * config.bauWeeklyRate * 52,
+        unitCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
+        totalCost: 0.05 * config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks,
         vendor: 'G7-G10',
         notes: 'Ongoing project coordination',
         duration: config.dealDuration,
@@ -874,10 +876,35 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <TabsContent value="bau" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
+                      <Label htmlFor="bau-hourly-rate">BAU Hourly Rate ($)</Label>
+                      <Input
+                        id="bau-hourly-rate"
+                        type="number"
+                        step="0.01"
+                        value={config.bauHourlyRate}
+                        onChange={(e) => setConfig({...config, bauHourlyRate: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="bau-per-day-hours">BAU Per Day Hours</Label>
+                      <Input
+                        id="bau-per-day-hours"
+                        type="number"
+                        step="0.5"
+                        value={config.bauPerDayHours}
+                        onChange={(e) => setConfig({...config, bauPerDayHours: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
                       <Label htmlFor="bau-resources">BAU Resources</Label>
                       <Input
                         id="bau-resources"
                         type="number"
+                        step="0.1"
                         value={config.bauResources}
                         onChange={(e) => setConfig({...config, bauResources: Number(e.target.value)})}
                         className="mt-1"
@@ -885,17 +912,18 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     </div>
                     
                     <div>
-                      <Label htmlFor="bau-weekly-rate">BAU Weekly Rate ($)</Label>
+                      <Label htmlFor="bau-weeks">BAU Weeks</Label>
                       <Input
-                        id="bau-weekly-rate"
+                        id="bau-weeks"
                         type="number"
-                        step="0.01"
-                        value={config.bauWeeklyRate}
-                        onChange={(e) => setConfig({...config, bauWeeklyRate: Number(e.target.value)})}
+                        value={config.bauWeeks}
+                        onChange={(e) => setConfig({...config, bauWeeks: Number(e.target.value)})}
                         className="mt-1"
                       />
                     </div>
-                    
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <div>
                       <Label htmlFor="deal-duration">Deal Duration</Label>
                       <Input
@@ -927,9 +955,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   
                   <div className="mt-4 p-3 bg-blue-50 rounded border">
                     <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> BAU Annual: ${(config.bauResources * config.bauWeeklyRate * 52).toLocaleString()} | 
-                      Deal Duration: {config.dealDuration} {config.dealDurationUnit} | 
-                      Resources: {config.bauResources}
+                      <strong>Preview:</strong> BAU: ${(config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources).toLocaleString()} | 
+                      Duration: {config.bauWeeks} Weeks | 
+                      Deal Duration: {config.dealDuration} {config.dealDurationUnit}
                     </p>
                   </div>
                 </TabsContent>
