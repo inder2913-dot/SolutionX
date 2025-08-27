@@ -979,16 +979,47 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       return updatedItem;
     });
+
+    // Update existing License items with current configuration - FORCE UPDATE values
+    const updatedLicenseItems = licenseItems.map(item => {
+      const updatedItem = { ...item };
+      
+      // Update License Unit Cost items
+      if (item.category === 'License Unit Cost' || item.item?.includes('License Unit Cost')) {
+        updatedItem.quantity = config.licenseDeviceCount;
+        updatedItem.unitCost = config.licenseUnitCost;
+        updatedItem.totalCost = config.licenseDeviceCount * config.licenseUnitCost;
+      }
+      
+      // Update AI License Unit Cost items
+      if (item.category === 'AI License Unit Cost' || item.item?.includes('AI License Unit Cost')) {
+        updatedItem.quantity = config.aiLicenseDeviceCount;
+        updatedItem.unitCost = config.aiLicenseUnitCost;
+        updatedItem.totalCost = config.aiLicenseDeviceCount * config.aiLicenseUnitCost;
+      }
+      
+      // Update Assist Module Pack items
+      if (item.category === 'Assist Module Pack' || item.item?.includes('Assist Module Pack')) {
+        updatedItem.quantity = config.assistModuleQuantity;
+        updatedItem.unitCost = config.assistModuleUnitCost;
+        updatedItem.totalCost = config.assistModuleQuantity * config.assistModuleUnitCost;
+      }
+      
+      return updatedItem;
+    });
+
+    // Apply updated license items to state
+    setLicenseItems(updatedLicenseItems);
     
     // Save immediately with the ACTUAL updated values INCLUDING current config settings
     const bomData = {
       id: bomId,
       name: bomName,
       description: bomDescription,
-      items: [...updatedConsultingItems, ...updatedBauItems, ...licenseItems, ...bomItems],
+      items: [...updatedConsultingItems, ...updatedBauItems, ...updatedLicenseItems, ...bomItems],
       consultingItems: updatedConsultingItems,
       bauItems: updatedBauItems,  
-      licenseItems,
+      licenseItems: updatedLicenseItems,
       config,
       selectedSolution,
       nexthinkConfig,
