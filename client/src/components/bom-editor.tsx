@@ -319,6 +319,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       if (bom.locationSettings) {
         setLocationSettings(bom.locationSettings);
       }
+      
+      // Restore manually overridden items if saved
+      if (bom.manuallyOverriddenItems) {
+        setManuallyOverriddenItems(new Set(bom.manuallyOverriddenItems));
+      }
     }
   }, [bom]);
 
@@ -856,7 +861,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       items: allItems,
       totalItems: allItems.length,
       currency: selectedCurrency,
-      locationSettings: locationSettings
+      locationSettings: locationSettings,
+      manuallyOverriddenItems: Array.from(manuallyOverriddenItems)
     };
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
