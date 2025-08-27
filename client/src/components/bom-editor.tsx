@@ -217,6 +217,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const [bomDescription, setBomDescription] = useState('');
   const [selectedCurrency, setSelectedCurrency] = useState(CURRENCIES[0]); // Default to USD
   
+  // Helper function to format currency
+  const formatCurrency = (amount: number) => {
+    return `${selectedCurrency.symbol}${amount.toLocaleString()}`;
+  };
+  
   // Configuration state
   const [config, setConfig] = useState({
     licenseUnitCost: 10,
@@ -828,7 +833,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <TabsContent value="license" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                      <Label htmlFor="license-cost">License Unit Cost ($)</Label>
+                      <Label htmlFor="license-cost">License Unit Cost ({selectedCurrency.symbol})</Label>
                       <Input
                         id="license-cost"
                         type="number"
@@ -840,7 +845,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     </div>
                     
                     <div>
-                      <Label htmlFor="ai-license-cost">AI License Unit Cost ($)</Label>
+                      <Label htmlFor="ai-license-cost">AI License Unit Cost ({selectedCurrency.symbol})</Label>
                       <Input
                         id="ai-license-cost"
                         type="number"
@@ -865,8 +870,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   
                   <div className="mt-4 p-3 bg-blue-50 rounded border">
                     <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> License: ${(config.deviceCount * config.licenseUnitCost).toLocaleString()} | 
-                      AI: ${(config.deviceCount * config.aiLicenseUnitCost).toLocaleString()}
+                      <strong>Preview:</strong> License: {formatCurrency(config.deviceCount * config.licenseUnitCost)} | 
+                      AI: {formatCurrency(config.deviceCount * config.aiLicenseUnitCost)}
                     </p>
                   </div>
                 </TabsContent>
@@ -874,7 +879,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <TabsContent value="consulting" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
-                      <Label htmlFor="consulting-hourly-rate">Consulting Hourly Rate ($)</Label>
+                      <Label htmlFor="consulting-hourly-rate">Consulting Hourly Rate ({selectedCurrency.symbol})</Label>
                       <Input
                         id="consulting-hourly-rate"
                         type="number"
@@ -945,7 +950,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   
                   <div className="mt-4 p-3 bg-blue-50 rounded border">
                     <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> Consulting: ${(config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks * config.consultingResources).toLocaleString()} | 
+                      <strong>Preview:</strong> Consulting: {formatCurrency(config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks * config.consultingResources)} | 
                       Duration: {config.consultingWeeks} Weeks | 
                       Band: {config.resourceBand}
                     </p>
@@ -955,7 +960,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <TabsContent value="bau" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
-                      <Label htmlFor="bau-hourly-rate">BAU Hourly Rate ($)</Label>
+                      <Label htmlFor="bau-hourly-rate">BAU Hourly Rate ({selectedCurrency.symbol})</Label>
                       <Input
                         id="bau-hourly-rate"
                         type="number"
@@ -1026,7 +1031,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   
                   <div className="mt-4 p-3 bg-blue-50 rounded border">
                     <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> BAU: ${(config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources).toLocaleString()} | 
+                      <strong>Preview:</strong> BAU: {formatCurrency(config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources)} | 
                       Duration: {config.bauWeeks} Weeks | 
                       Band: {config.bauResourceBand}
                     </p>
@@ -1069,7 +1074,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <tr key={item.id} className="border-t">
                             <td className="p-2 text-xs">{item.category}</td>
                             <td className="p-2 text-xs font-medium">
-                              ${(item.totalCost || 0).toLocaleString()}
+                              {formatCurrency(item.totalCost || 0)}
                             </td>
                             <td className="p-2 text-xs">{item.notes}</td>
                           </tr>
@@ -1081,9 +1086,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       Overall Items: {bomItems.length} | 
-                      Total Cost: ${(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
+                      Total Cost: {formatCurrency(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0))}
                       <div className="text-xs mt-1 text-green-600">
-                        Includes License Total: ${licenseTotal.toLocaleString()} | Consulting Total: ${consultingTotal.toLocaleString()} | BAU Total: ${bauTotal.toLocaleString()}
+                        Includes License Total: {formatCurrency(licenseTotal)} | Consulting Total: {formatCurrency(consultingTotal)} | BAU Total: {formatCurrency(bauTotal)}
                       </div>
                     </div>
                   </div>
@@ -1161,7 +1166,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                ${(item.totalCost || 0).toLocaleString()}
+                                {formatCurrency(item.totalCost || 0)}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -1191,7 +1196,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       License Items: {licenseItems.length} | 
-                      Total Cost: ${licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+                      Total Cost: {formatCurrency(licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0))}
                     </div>
                     <Button 
                       onClick={() => handleSave(false)}
@@ -1290,7 +1295,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                ${((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)).toLocaleString()}
+                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1))}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -1351,7 +1356,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       Consulting Items: {consultingItems.length} | 
-                      Total Cost: ${consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0).toLocaleString()}
+                      Total Cost: {formatCurrency(consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0))}
                     </div>
                     <Button 
                       onClick={() => handleSave(false)}
@@ -1450,7 +1455,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                ${((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)).toLocaleString()}
+                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1))}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -1511,7 +1516,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       BAU Items: {bauItems.length} | 
-                      Total Cost: ${bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0).toLocaleString()}
+                      Total Cost: {formatCurrency(bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0))}
                     </div>
                     <Button 
                       onClick={() => handleSave(false)}
@@ -1529,10 +1534,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
               <div className="flex items-center justify-between pt-6 border-t mt-6 bg-muted/20 p-4 rounded">
                 <div className="text-sm font-medium">
                   <strong>TCO 5 yrs:</strong> All Items: {bomItems.length + consultingItems.length + bauItems.length + licenseItems.length} | 
-                  Total Cost: ${(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
+                  Total Cost: {formatCurrency(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
                               consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0) +
                               bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0) +
-                              licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
+                              licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0))}
                 </div>
               </div>
             </CardContent>
