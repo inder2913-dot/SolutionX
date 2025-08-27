@@ -336,10 +336,21 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   }, [bom]);
 
   // Auto-apply configuration whenever config changes - but only if items don't exist yet
+  // AND we're not loading from a database BOM that already has items
   useEffect(() => {
     if (bom && consultingItems.length === 0 && bauItems.length === 0 && licenseItems.length === 0) { 
-      // Only auto-generate when no items exist yet (first time loading)
-      generateItemsFromConfig();
+      // Check if BOM has existing items in database - if so, don't auto-generate
+      const allItems = bom.items || [];
+      const hasExistingItems = allItems.some((item: any) => 
+        item.id?.startsWith('consulting-') || 
+        item.id?.startsWith('bau-') || 
+        item.id?.startsWith('license-')
+      );
+      
+      if (!hasExistingItems) {
+        // Only auto-generate when no items exist yet (first time loading)
+        generateItemsFromConfig();
+      }
     }
   }, [config, bom]);
 

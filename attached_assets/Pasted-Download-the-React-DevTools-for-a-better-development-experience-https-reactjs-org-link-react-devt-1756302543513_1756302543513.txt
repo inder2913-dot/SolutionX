@@ -1,0 +1,26 @@
+Download the React DevTools for a better development experience: https://reactjs.org/link/react-devtools
+bom-editor.tsx:363 Initial population effect running with:
+bom-editor.tsx:364 - BOM exists: false
+bom-editor.tsx:365 - BOM fully loaded: false
+bom-editor.tsx:366 - LocationSettings: {offshore: {…}, onsite: {…}}
+bom-editor.tsx:367 - ManuallyOverriddenItems: []
+bom-editor.tsx:325 Restoring manually overridden items: ['consulting-3']
+bom-editor.tsx:330 Raw allItems from database: (16) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:331 Consulting items loaded from database: (5) [{…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:333 Raw consulting item 3: {id: 'consulting-3', item: 'SCCM & APF SME', unit: 'FTE', notes: 'Deployment phase', vendor: 'G7-G10', …}
+bom-editor.tsx:334 consulting-3 country field specifically: Bahrain
+bom-editor.tsx:363 Initial population effect running with:
+bom-editor.tsx:364 - BOM exists: true
+bom-editor.tsx:365 - BOM fully loaded: true
+bom-editor.tsx:366 - LocationSettings: {onsite: {…}, offshore: {…}}
+bom-editor.tsx:367 - ManuallyOverriddenItems: ['consulting-3']
+bom-editor.tsx:372 Processing consulting items for initial population: (5) [{…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:375 Item consulting-1: shouldUpdate=true, location=Offshore, country=, overridden=false
+bom-editor.tsx:383 Updated consulting-1 country from '' to 'Argentina'
+bom-editor.tsx:375 Item consulting-2: shouldUpdate=true, location=Offshore, country=, overridden=false
+bom-editor.tsx:383 Updated consulting-2 country from '' to 'Argentina'
+bom-editor.tsx:375 Item consulting-3: shouldUpdate=false, location=Onsite, country=, overridden=true
+bom-editor.tsx:375 Item consulting-4: shouldUpdate=true, location=Offshore, country=, overridden=false
+bom-editor.tsx:383 Updated consulting-4 country from '' to 'Argentina'
+bom-editor.tsx:375 Item consulting-5: shouldUpdate=true, location=Onsite, country=, overridden=false
+bom-editor.tsx:383 Updated consulting-5 country from '' to 'Bolivia'
