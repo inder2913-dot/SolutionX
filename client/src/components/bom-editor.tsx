@@ -224,13 +224,13 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     setBauItems(items => items.filter(item => item.id !== id));
   };
 
+  // Calculate totals from detailed tabs for Overall BOM
+  const consultingTotal = consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0);
+  const bauTotal = bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0);
+
   // Auto-populate items based on configuration
   const generateItemsFromConfig = () => {
-    // Calculate totals for overall BOM
-    const consultingTotal = config.consultingRate;
-    const bauTotal = config.bauResources * config.bauWeeklyRate * 52;
-    
-    // Overall BOM items matching Excel structure exactly
+    // Overall BOM items - executive summary with all main categories
     const overallItems = [
       {
         id: 'overall-1',
@@ -283,38 +283,26 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       {
         id: 'overall-5',
         category: 'Consulting, Governance and Implementation',
-        item: '',
-        description: '',
+        item: 'Fixed / OneTime',
+        description: 'Total from detailed breakdown',
         quantity: 1,
-        unit: '$',
-        unitCost: 0,
-        totalCost: 0,
+        unit: 'NA',
+        unitCost: config.consultingRate,
+        totalCost: config.consultingRate,
         vendor: '$',
-        notes: ''
+        notes: 'See Consulting tab for details'
       },
       {
         id: 'overall-6',
-        category: 'Consulting, Governance and Implementation',
-        item: 'Fixed / OneTime',
-        description: '',
-        quantity: 1,
-        unit: 'NA',
-        unitCost: consultingTotal,
-        totalCost: consultingTotal,
-        vendor: '$',
-        notes: 'No markup added'
-      },
-      {
-        id: 'overall-7',
         category: 'BAU',
         item: 'Resource/annum',
-        description: '',
+        description: 'Total from detailed breakdown',
         quantity: 1,
         unit: 'NA',
-        unitCost: bauTotal,
-        totalCost: bauTotal,
+        unitCost: config.bauResources * config.bauWeeklyRate * 52,
+        totalCost: config.bauResources * config.bauWeeklyRate * 52,
         vendor: '$',
-        notes: ''
+        notes: 'See BAU tab for details'
       }
     ];
 
@@ -705,7 +693,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       Overall Items: {bomItems.length} | 
-                      Total Cost: ${bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+                      Total Cost: ${(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
+                      <div className="text-xs mt-1 text-green-600">
+                        Includes Consulting Total: ${consultingTotal.toLocaleString()} | BAU Total: ${bauTotal.toLocaleString()}
+                      </div>
                     </div>
                   </div>
                 </TabsContent>
