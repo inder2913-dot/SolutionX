@@ -1858,12 +1858,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         {licenseItems.map((item) => (
                           <tr key={item.id} className="border-t">
                             <td className="p-2 text-xs">
-                              <Combobox
+                              <Input
                                 value={item.category || ''}
-                                onChange={(value) => updateLicenseItem(item.id, 'category', value)}
-                                options={CATEGORIES}
+                                onChange={(e) => updateLicenseItem(item.id, 'category', e.target.value)}
                                 placeholder="Category"
-                                className="min-w-[100px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
                             <td className="p-2 text-xs">
@@ -1999,12 +1998,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         {consultingItems.map((item) => (
                           <tr key={item.id} className="border-t">
                             <td className="p-2 text-xs">
-                              <Combobox
+                              <Input
                                 value={item.category || ''}
-                                onChange={(value) => updateConsultingItem(item.id, 'category', value)}
-                                options={CATEGORIES}
+                                onChange={(e) => updateConsultingItem(item.id, 'category', e.target.value)}
                                 placeholder="Category"
-                                className="min-w-[100px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
                             <td className="p-2 text-xs">
@@ -2216,12 +2214,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         {bauItems.map((item) => (
                           <tr key={item.id} className="border-t">
                             <td className="p-2 text-xs">
-                              <Combobox
+                              <Input
                                 value={item.category || ''}
-                                onChange={(value) => updateBauItem(item.id, 'category', value)}
-                                options={CATEGORIES}
+                                onChange={(e) => updateBauItem(item.id, 'category', e.target.value)}
                                 placeholder="Category"
-                                className="min-w-[100px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
                             <td className="p-2 text-xs">
