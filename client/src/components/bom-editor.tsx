@@ -284,12 +284,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     offshore: {
       country: '',
       wagesPerHour: 35,
-      workingHoursPerDay: 8
+      workingHoursPerDay: undefined
     },
     onsite: {
       country: '',
       wagesPerHour: 150,
-      workingHoursPerDay: 8
+      workingHoursPerDay: undefined
     }
   });
   
@@ -297,12 +297,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     offshore: {
       country: '',
       wagesPerHour: 35,
-      workingHoursPerDay: 8
+      workingHoursPerDay: undefined
     },
     onsite: {
       country: '',
       wagesPerHour: 150,
-      workingHoursPerDay: 8
+      workingHoursPerDay: undefined
     }
   });
   
@@ -629,7 +629,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       description: '',
       quantity: 1,
       wagesPerHour: 75,
-      workingHoursPerDay: 8,
+      workingHoursPerDay: undefined,
       workingDaysPerWeek: 5,
       totalCost: 0,
       vendor: '',
@@ -650,7 +650,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       description: '',
       quantity: 1,
       wagesPerHour: 75,
-      workingHoursPerDay: 8,
+      workingHoursPerDay: undefined,
       workingDaysPerWeek: 5,
       totalCost: 0,
       vendor: '',
@@ -969,8 +969,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   };
 
   // Calculate totals from detailed tabs for Overall BOM
-  const consultingTotal = consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0);
-  const bauTotal = bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0);
+  const consultingTotal = consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 0) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0);
+  const bauTotal = bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 0) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0);
   const licenseTotal = licenseItems.reduce((sum, item) => sum + (item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToYears(item.duration || 12, item.durationUnit || 'Months')), 0);
 
   // Auto-populate items based on configuration
@@ -2793,7 +2793,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               <Input
                                 type="number"
                                 step="0.5"
-                                value={item.workingHoursPerDay || 8}
+                                value={item.workingHoursPerDay || ''}
                                 onChange={(e) => updateConsultingItem(item.id, 'workingHoursPerDay', Number(e.target.value))}
                                 className="min-w-[90px] text-xs"
                               />
@@ -2851,7 +2851,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1))}
+                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 0) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1))}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -2912,7 +2912,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       Consulting Items: {consultingItems.length} | 
-                      Total Cost: {formatCurrency(consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0))}
+                      Total Cost: {formatCurrency(consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 0) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0))}
                     </div>
                     <Button 
                       onClick={() => handleSave(false, false)}
@@ -3009,7 +3009,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               <Input
                                 type="number"
                                 step="0.5"
-                                value={item.workingHoursPerDay || 8}
+                                value={item.workingHoursPerDay || ''}
                                 onChange={(e) => updateBauItem(item.id, 'workingHoursPerDay', Number(e.target.value))}
                                 className="min-w-[90px] text-xs"
                               />
@@ -3067,7 +3067,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1))}
+                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 0) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1))}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -3128,7 +3128,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       BAU Items: {bauItems.length} | 
-                      Total Cost: {formatCurrency(bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0))}
+                      Total Cost: {formatCurrency(bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 0) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0))}
                     </div>
                     <Button 
                       onClick={() => handleSave(false, false)}
