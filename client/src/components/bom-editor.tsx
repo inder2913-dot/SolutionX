@@ -317,8 +317,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       // Restore location settings if saved
       if (bom.locationSettings) {
+        console.log('Loading BOM locationSettings:', bom.locationSettings);
         setLocationSettings(bom.locationSettings);
       }
+      console.log('Current locationSettings after BOM load:', locationSettings);
     }
   }, [bom]);
 
