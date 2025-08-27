@@ -1636,8 +1636,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       <thead className="bg-muted/50">
                         <tr>
                           <th className="p-2 text-left text-xs font-medium">Category</th>
-                          <th className="p-2 text-left text-xs font-medium">Component</th>
-                          <th className="p-2 text-left text-xs font-medium">Description</th>
                           <th className="p-2 text-left text-xs font-medium">Quantity</th>
                           <th className="p-2 text-left text-xs font-medium">Unit Cost</th>
                           <th className="p-2 text-left text-xs font-medium">Duration</th>
@@ -1658,24 +1656,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                                 options={CATEGORIES}
                                 placeholder="Category"
                                 className="min-w-[100px]"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Combobox
-                                value={item.item || ''}
-                                onChange={(value) => updateLicenseItem(item.id, 'item', value)}
-                                options={COMPONENTS}
-                                placeholder="Component"
-                                className="min-w-[120px]"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Combobox
-                                value={item.description || ''}
-                                onChange={(value) => updateLicenseItem(item.id, 'description', value)}
-                                options={DESCRIPTIONS}
-                                placeholder="Description"
-                                className="min-w-[150px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
