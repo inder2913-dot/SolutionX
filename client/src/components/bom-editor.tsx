@@ -954,7 +954,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       return updatedItem;
     });
     
-    // Save immediately with the ACTUAL updated values
+    // Save immediately with the ACTUAL updated values INCLUDING current config settings
     const bomData = {
       id: bomId,
       name: bomName,
@@ -967,8 +967,31 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       selectedSolution,
       nexthinkConfig,
       currency: selectedCurrency,
-      consultingLocationSettings,
-      bauLocationSettings,
+      // Use current configuration settings (not old React state)
+      consultingLocationSettings: {
+        offshore: {
+          country: consultingLocationSettings.offshore.country,
+          wagesPerHour: consultingLocationSettings.offshore.wagesPerHour,
+          workingHoursPerDay: consultingLocationSettings.offshore.workingHoursPerDay
+        },
+        onsite: {
+          country: consultingLocationSettings.onsite.country,
+          wagesPerHour: consultingLocationSettings.onsite.wagesPerHour,
+          workingHoursPerDay: consultingLocationSettings.onsite.workingHoursPerDay
+        }
+      },
+      bauLocationSettings: {
+        offshore: {
+          country: bauLocationSettings.offshore.country,
+          wagesPerHour: bauLocationSettings.offshore.wagesPerHour,
+          workingHoursPerDay: bauLocationSettings.offshore.workingHoursPerDay
+        },
+        onsite: {
+          country: bauLocationSettings.onsite.country,
+          wagesPerHour: bauLocationSettings.onsite.wagesPerHour,
+          workingHoursPerDay: bauLocationSettings.onsite.workingHoursPerDay
+        }
+      },
       manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
       manuallyOverriddenWages: Array.from(manuallyOverriddenWages)
     };
