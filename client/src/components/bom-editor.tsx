@@ -2055,109 +2055,104 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsList>
                 
                 <TabsContent value="license" className="mt-6">
-                  <div className="space-y-4">
+                  {/* First three SKUs in horizontal layout - matching Systrack format */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                     
-                    <div className="space-y-4">
-                      <div className="border rounded-lg p-4">
-                        <Input
-                          value={nexthinkConfig.workplaceExperienceLabel}
-                          onChange={(e) => setNexthinkConfig({...nexthinkConfig, workplaceExperienceLabel: e.target.value})}
-                          className="text-sm font-medium mb-3"
-                        />
-                        <div className="grid grid-cols-1 gap-3">
-                          <div>
-                            <label className="text-xs text-muted-foreground">Volume</label>
-                            <Input
-                              type="number"
-                              value={nexthinkConfig.workplaceExperienceVolume}
-                              onChange={(e) => setNexthinkConfig({...nexthinkConfig, workplaceExperienceVolume: Number(e.target.value)})}
-                              className="mt-1"
-                            />
-                          </div>
-                          <div>
-                            <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
-                            <Input
-                              type="number"
-                              step="0.01"
-                              value={nexthinkConfig.workplaceExperienceUnitPrice}
-                              onChange={(e) => setNexthinkConfig({...nexthinkConfig, workplaceExperienceUnitPrice: Number(e.target.value)})}
-                              className="mt-1"
-                            />
-                          </div>
+                    <div className="border rounded-lg p-4">
+                      <Input
+                        value={nexthinkConfig.workplaceExperienceLabel}
+                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, workplaceExperienceLabel: e.target.value})}
+                        className="text-sm font-medium mb-3"
+                      />
+                      <div className="space-y-3">
+                        <div>
+                          <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={nexthinkConfig.workplaceExperienceUnitPrice}
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, workplaceExperienceUnitPrice: Number(e.target.value)})}
+                            className="mt-1"
+                          />
                         </div>
-                        <div className="mt-2 text-xs text-muted-foreground">
+                        <div>
+                          <label className="text-xs text-muted-foreground">Volume</label>
+                          <Input
+                            type="number"
+                            value={nexthinkConfig.workplaceExperienceVolume}
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, workplaceExperienceVolume: Number(e.target.value)})}
+                            className="mt-1"
+                          />
+                        </div>
+                        <div className="text-xs text-muted-foreground">
                           Total: {formatCurrency(nexthinkConfig.workplaceExperienceVolume * nexthinkConfig.workplaceExperienceUnitPrice)}
                         </div>
                       </div>
                     </div>
                     
-                    <div className="space-y-4">
-                      <div className="border rounded-lg p-4">
-                        <Input
-                          value={nexthinkConfig.employeeEngagementLabel}
-                          onChange={(e) => setNexthinkConfig({...nexthinkConfig, employeeEngagementLabel: e.target.value})}
-                          className="text-sm font-medium mb-3"
-                        />
-                        <div className="grid grid-cols-1 gap-3">
-                          <div>
-                            <label className="text-xs text-muted-foreground">Volume</label>
-                            <Input
-                              type="number"
-                              value={nexthinkConfig.employeeEngagementVolume}
-                              onChange={(e) => setNexthinkConfig({...nexthinkConfig, employeeEngagementVolume: Number(e.target.value)})}
-                              className="mt-1"
-                              disabled
-                            />
-                          </div>
-                          <div>
-                            <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
-                            <Input
-                              type="number"
-                              step="0.01"
-                              value={nexthinkConfig.employeeEngagementUnitPrice}
-                              onChange={(e) => setNexthinkConfig({...nexthinkConfig, employeeEngagementUnitPrice: Number(e.target.value)})}
-                              className="mt-1"
-                              disabled
-                            />
-                          </div>
+                    <div className="border rounded-lg p-4">
+                      <Input
+                        value={nexthinkConfig.employeeEngagementLabel}
+                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, employeeEngagementLabel: e.target.value})}
+                        className="text-sm font-medium mb-3"
+                      />
+                      <div className="space-y-3">
+                        <div>
+                          <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={nexthinkConfig.employeeEngagementUnitPrice}
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, employeeEngagementUnitPrice: Number(e.target.value)})}
+                            className="mt-1"
+                            disabled
+                          />
                         </div>
-                        <div className="mt-2 text-xs text-muted-foreground">
+                        <div>
+                          <label className="text-xs text-muted-foreground">Volume</label>
+                          <Input
+                            type="number"
+                            value={nexthinkConfig.employeeEngagementVolume}
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, employeeEngagementVolume: Number(e.target.value)})}
+                            className="mt-1"
+                            disabled
+                          />
+                        </div>
+                        <div className="text-xs text-muted-foreground">
                           Total: {formatCurrency(nexthinkConfig.employeeEngagementVolume * nexthinkConfig.employeeEngagementUnitPrice)}
                         </div>
                       </div>
                     </div>
                     
-                    <div className="space-y-4">
-                      <div className="border rounded-lg p-4">
-                        <Input
-                          value={nexthinkConfig.endpointAmplifyLabel}
-                          onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointAmplifyLabel: e.target.value})}
-                          className="text-sm font-medium mb-3"
-                        />
-                        <div className="grid grid-cols-1 gap-3">
-                          <div>
-                            <label className="text-xs text-muted-foreground">Volume</label>
-                            <Input
-                              type="number"
-                              value={nexthinkConfig.endpointAmplifyVolume}
-                              onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointAmplifyVolume: Number(e.target.value)})}
-                              className="mt-1"
-                              disabled
-                            />
-                          </div>
-                          <div>
-                            <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
-                            <Input
-                              type="number"
-                              step="0.01"
-                              value={nexthinkConfig.endpointAmplifyUnitPrice}
-                              onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointAmplifyUnitPrice: Number(e.target.value)})}
-                              className="mt-1"
-                              disabled
-                            />
-                          </div>
+                    <div className="border rounded-lg p-4">
+                      <Input
+                        value={nexthinkConfig.endpointAmplifyLabel}
+                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointAmplifyLabel: e.target.value})}
+                        className="text-sm font-medium mb-3"
+                      />
+                      <div className="space-y-3">
+                        <div>
+                          <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={nexthinkConfig.endpointAmplifyUnitPrice}
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointAmplifyUnitPrice: Number(e.target.value)})}
+                            className="mt-1"
+                            disabled
+                          />
                         </div>
-                        <div className="mt-2 text-xs text-muted-foreground">
+                        <div>
+                          <label className="text-xs text-muted-foreground">Volume</label>
+                          <Input
+                            type="number"
+                            value={nexthinkConfig.endpointAmplifyVolume}
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointAmplifyVolume: Number(e.target.value)})}
+                            className="mt-1"
+                            disabled
+                          />
+                        </div>
+                        <div className="text-xs text-muted-foreground">
                           Total: {formatCurrency(nexthinkConfig.endpointAmplifyVolume * nexthinkConfig.endpointAmplifyUnitPrice)}
                         </div>
                       </div>
