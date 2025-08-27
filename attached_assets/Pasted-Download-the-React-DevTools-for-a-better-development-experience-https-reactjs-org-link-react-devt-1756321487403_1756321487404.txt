@@ -1,0 +1,126 @@
+Download the React DevTools for a better development experience: https://reactjs.org/link/react-devtools
+chunk-RPCDYKBN.js?v=4e4b051d:521 Warning: A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://reactjs.org/link/controlled-components
+    at input
+    at _c (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/src/components/ui/input.tsx:20:11)
+    at div
+    at div
+    at div
+    at div
+    at div
+    at https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-AXMZZQ2X.js?v=4e4b051d:42:13
+    at Presence (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-2J4VDR5J.js?v=4e4b051d:24:11)
+    at https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tabs.js?v=4e4b051d:171:13
+    at _c5 (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/src/components/ui/tabs.tsx:72:12)
+    at div
+    at https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-AXMZZQ2X.js?v=4e4b051d:42:13
+    at Provider (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5SZQWSWC.js?v=4e4b051d:48:15)
+    at https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tabs.js?v=4e4b051d:49:7
+    at div
+    at _c9 (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/src/components/ui/card.tsx:114:12)
+    at div
+    at _c (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/src/components/ui/card.tsx:20:11)
+    at div
+    at div
+    at div
+    at BomEditor (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/src/components/bom-editor.tsx?t=1756321436115:402:37)
+    at BomEditorPage (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/src/pages/bom-editor.tsx?t=1756321436115:23:22)
+    at Route (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=4e4b051d:323:16)
+    at Switch (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=4e4b051d:379:17)
+    at Router
+    at Provider (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5SZQWSWC.js?v=4e4b051d:48:15)
+    at TooltipProvider (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=4e4b051d:58:5)
+    at QueryClientProvider (https://a9ff9d48-b67a-4ba5-9e4a-9773424e6a39-00-2k03q4725n2to.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js?v=4e4b051d:2805:3)
+    at App
+printWarning @ chunk-RPCDYKBN.js?v=4e4b051d:521
+error @ chunk-RPCDYKBN.js?v=4e4b051d:505
+updateWrapper @ chunk-RPCDYKBN.js?v=4e4b051d:1968
+updateProperties @ chunk-RPCDYKBN.js?v=4e4b051d:7762
+commitUpdate @ chunk-RPCDYKBN.js?v=4e4b051d:8419
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17763
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17896
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17737
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17896
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17896
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17896
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17699
+recursivelyTraverseMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17685
+commitMutationEffectsOnFiber @ chunk-RPCDYKBN.js?v=4e4b051d:17794
+commitMutationEffects @ chunk-RPCDYKBN.js?v=4e4b051d:17663
+commitRootImpl @ chunk-RPCDYKBN.js?v=4e4b051d:19347
+commitRoot @ chunk-RPCDYKBN.js?v=4e4b051d:19277
+performSyncWorkOnRoot @ chunk-RPCDYKBN.js?v=4e4b051d:18895
+flushSyncCallbacks @ chunk-RPCDYKBN.js?v=4e4b051d:9119
+flushSync @ chunk-RPCDYKBN.js?v=4e4b051d:18959
+finishEventHandler @ chunk-RPCDYKBN.js?v=4e4b051d:3569
+batchedUpdates @ chunk-RPCDYKBN.js?v=4e4b051d:3582
+dispatchEventForPluginEventSystem @ chunk-RPCDYKBN.js?v=4e4b051d:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-RPCDYKBN.js?v=4e4b051d:5478
+dispatchEvent @ chunk-RPCDYKBN.js?v=4e4b051d:5472
+dispatchDiscreteEvent @ chunk-RPCDYKBN.js?v=4e4b051d:5449Understand this error
+bom-editor.tsx:825 🔧 APPLYING TDx CONFIGURATION:
+bom-editor.tsx:826 📊 Consulting offshore hours: undefined type: undefined
+bom-editor.tsx:827 📊 Consulting onsite hours: 3 type: number
+bom-editor.tsx:828 📊 Current consulting items before: (5) [{…}, {…}, {…}, {…}, {…}]
+3dd86c399-7e25-4acc-8643-d5cd05edec38:1 Uncaught (in promise) Error: A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received

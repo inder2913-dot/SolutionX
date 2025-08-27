@@ -776,7 +776,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay || 0;
       }
       
       // Apply onsite settings to onsite items
@@ -785,7 +785,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.onsite.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
-        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay || 0;
       }
       
       return updatedItem;
@@ -801,7 +801,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay;
+        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay || 0;
       }
       
       // Apply onsite settings to onsite items
@@ -810,7 +810,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.onsite.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
-        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay;
+        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay || 0;
       }
       
       return updatedItem;
@@ -822,10 +822,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to update existing BOM items
   const applyTDxConfiguration = () => {
-    console.log('🔧 APPLYING TDx CONFIGURATION:');
-    console.log('📊 Consulting offshore hours:', consultingLocationSettings.offshore.workingHoursPerDay, 'type:', typeof consultingLocationSettings.offshore.workingHoursPerDay);
-    console.log('📊 Consulting onsite hours:', consultingLocationSettings.onsite.workingHoursPerDay, 'type:', typeof consultingLocationSettings.onsite.workingHoursPerDay);
-    console.log('📊 Current consulting items before:', consultingItems.map(item => ({id: item.id, location: item.location, currentHours: item.workingHoursPerDay})));
     // Update existing Consulting items with location settings
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
@@ -836,7 +832,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay || 0;
       }
       
       // Apply onsite settings to onsite items
@@ -845,7 +841,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.onsite.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
-        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay || 0;
       }
       
       return updatedItem;
@@ -861,7 +857,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay;
+        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay || 0;
       }
       
       // Apply onsite settings to onsite items
@@ -870,7 +866,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.onsite.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
-        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay;
+        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay || 0;
       }
       
       return updatedItem;
