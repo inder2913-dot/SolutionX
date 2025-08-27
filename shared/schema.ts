@@ -37,6 +37,8 @@ export const boms = pgTable("boms", {
   totalItems: integer("total_items").notNull().default(0),
   currency: jsonb("currency").default('{"code":"USD","symbol":"$","name":"US Dollar"}'),
   locationSettings: jsonb("locationSettings").default('{"offshore":{"country":"","wagesPerHour":35},"onsite":{"country":"","wagesPerHour":150}}'),
+  consultingLocationSettings: jsonb("consulting_location_settings").default('{"offshore":{"country":"","wagesPerHour":35,"workingHoursPerDay":8},"onsite":{"country":"","wagesPerHour":150,"workingHoursPerDay":8}}'),
+  bauLocationSettings: jsonb("bau_location_settings").default('{"offshore":{"country":"","wagesPerHour":35,"workingHoursPerDay":8},"onsite":{"country":"","wagesPerHour":150,"workingHoursPerDay":8}}'),
   manuallyOverriddenItems: jsonb("manually_overridden_items").default('[]'),
   manuallyOverriddenWages: jsonb("manually_overridden_wages").default('[]'),
   config: jsonb("config").default('{"licenseUnitCost":10,"aiLicenseUnitCost":3,"deviceCount":4800,"licenseDeviceCount":4800,"aiLicenseDeviceCount":4800,"consultingWeeks":12,"consultingHourlyRate":150,"consultingPerDayHours":8,"consultingResources":2.4,"bauHourlyRate":75,"bauPerDayHours":8,"bauResources":1,"bauWeeks":52,"resourceBand":"G7-G10 (Offshore)","bauResourceBand":"G7-G10 (Offshore)","dealDuration":12,"dealDurationUnit":"Months","licenseLabel":"License Unit Cost","aiLicenseLabel":"AI License Unit Cost","deviceCountLabel":"Device Count","assistModuleLabel":"Assist Module Pack","assistModuleUnitCost":5,"assistModuleQuantity":100}'),
