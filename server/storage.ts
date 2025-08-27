@@ -133,6 +133,29 @@ export class MemStorage implements IStorage {
     this.boms.set(bom1.id, bom1);
     this.boms.set(bom2.id, bom2);
 
+    // Create sample deals
+    const deal1: Deal = {
+      id: "deal-1",
+      dealName: "Microsoft Azure Migration",
+      clientName: "Microsoft Corporation",
+      clientLocation: "Redmond, WA, USA",
+      industry: "Technology",
+      scope: "Cloud Migration",
+      userBase: 10000,
+      deviceBase: 12000,
+      headquarters: "One Microsoft Way, Redmond",
+      totalSites: 50,
+      dedicatedSites: 30,
+      dispatchSites: 15,
+      remoteSites: 5,
+      ownerId: sampleUser.id,
+      status: "active",
+      createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 days ago
+      updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+    };
+
+    this.deals.set(deal1.id, deal1);
+
     // Create sample solutions
     const solution1: Solution = {
       id: "solution-1",
