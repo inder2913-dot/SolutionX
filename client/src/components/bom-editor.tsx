@@ -317,6 +317,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       // Restore location settings if saved
       if (bom.locationSettings) {
+        console.log('Loading locationSettings from BOM:', bom.locationSettings);
         setLocationSettings(bom.locationSettings);
       }
     }
@@ -840,6 +841,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       currency: selectedCurrency,
       locationSettings: locationSettings
     };
+    console.log('Saving BOM with locationSettings:', locationSettings);
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
 
@@ -1048,6 +1050,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
                   <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                    console.log('Setting offshore country to:', value);
                     setLocationSettings(prev => ({
                       ...prev,
                       offshore: { ...prev.offshore, country: value }
@@ -1087,6 +1090,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <div className="flex items-center gap-2">
                   <Label className="text-sm font-medium whitespace-nowrap text-green-600">Onsite:</Label>
                   <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                    console.log('Setting onsite country to:', value);
                     setLocationSettings(prev => ({
                       ...prev,
                       onsite: { ...prev.onsite, country: value }
