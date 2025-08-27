@@ -1279,13 +1279,16 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
-                                type="number"
-                                step="0.01"
-                                value={item.wagesPerHour || 75}
-                                onChange={(e) => updateConsultingItem(item.id, 'wagesPerHour', Number(e.target.value))}
-                                className="min-w-[90px] text-xs"
-                              />
+                              <div className="flex items-center gap-1">
+                                <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                                <Input
+                                  type="number"
+                                  step="0.01"
+                                  value={item.wagesPerHour || 75}
+                                  onChange={(e) => updateConsultingItem(item.id, 'wagesPerHour', Number(e.target.value))}
+                                  className="min-w-[80px] text-xs"
+                                />
+                              </div>
                             </td>
                             <td className="p-2 text-xs">
                               <Input
@@ -1439,13 +1442,16 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
-                                type="number"
-                                step="0.01"
-                                value={item.wagesPerHour || 75}
-                                onChange={(e) => updateBauItem(item.id, 'wagesPerHour', Number(e.target.value))}
-                                className="min-w-[90px] text-xs"
-                              />
+                              <div className="flex items-center gap-1">
+                                <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                                <Input
+                                  type="number"
+                                  step="0.01"
+                                  value={item.wagesPerHour || 75}
+                                  onChange={(e) => updateBauItem(item.id, 'wagesPerHour', Number(e.target.value))}
+                                  className="min-w-[80px] text-xs"
+                                />
+                              </div>
                             </td>
                             <td className="p-2 text-xs">
                               <Input
