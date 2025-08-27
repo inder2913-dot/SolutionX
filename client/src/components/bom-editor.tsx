@@ -203,6 +203,13 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     }
   }, [bom]);
 
+  // Auto-apply configuration whenever config changes
+  useEffect(() => {
+    if (bom) { // Only auto-apply after BOM is loaded
+      generateItemsFromConfig();
+    }
+  }, [config, bom]);
+
   const updateBomMutation = useMutation({
     mutationFn: async ({ bomData, asNewVersion }: { bomData: any; asNewVersion: boolean }) => {
       if (asNewVersion) {
@@ -727,12 +734,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           {/* Configuration Section */}
           <Card>
             <CardHeader>
-              <div className="flex items-center justify-between">
-                <CardTitle>TDx Configuration</CardTitle>
-                <Button onClick={generateItemsFromConfig} variant="outline" size="sm">
-                  Apply Configuration
-                </Button>
-              </div>
+              <CardTitle>TDx Configuration</CardTitle>
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="license" className="w-full">
