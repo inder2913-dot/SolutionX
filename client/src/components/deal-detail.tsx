@@ -4,6 +4,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Trash2, Plus, Save, X } from "lucide-react";
 import { 
   ArrowLeft, 
   Building2, 
@@ -58,6 +64,9 @@ const getCategoryIcon = (category: string) => {
 };
 
 export default function DealDetail({ dealId, onBack }: DealDetailProps) {
+  const [editingBom, setEditingBom] = useState<any>(null);
+  const [showBomEditor, setShowBomEditor] = useState(false);
+
   const { data: deal } = useQuery({
     queryKey: ["/api/deals", dealId],
     queryFn: () => fetch(`/api/deals/${dealId}`).then(res => res.json()),
@@ -270,7 +279,17 @@ export default function DealDetail({ dealId, onBack }: DealDetailProps) {
                 {items.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {items.map((item: any) => (
-                      <Card key={item.id} className="hover-lift" data-testid={`item-${item.id}`}>
+                      <Card 
+                        key={item.id} 
+                        className="hover-lift cursor-pointer" 
+                        data-testid={`item-${item.id}`}
+                        onClick={() => {
+                          if (category === 'BOMs') {
+                            setEditingBom(item);
+                            setShowBomEditor(true);
+                          }
+                        }}
+                      >
                         <CardHeader className="pb-3">
                           <div className="flex items-start justify-between">
                             <div className="flex items-center space-x-3">
@@ -335,6 +354,252 @@ export default function DealDetail({ dealId, onBack }: DealDetailProps) {
           </Tabs>
         </CardContent>
       </Card>
+
+      {/* BOM Editor Modal */}
+      <Dialog open={showBomEditor} onOpenChange={setShowBomEditor}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Package className="w-5 h-5" />
+              Edit BOM: {editingBom?.name}
+            </DialogTitle>
+          </DialogHeader>
+          
+          {editingBom && (
+            <BomEditor 
+              bom={editingBom} 
+              onSave={(updatedBom) => {
+                // Handle saving the updated BOM
+                setShowBomEditor(false);
+                setEditingBom(null);
+                // Refresh the BOMs data
+                window.location.reload();
+              }}
+              onCancel={() => {
+                setShowBomEditor(false);
+                setEditingBom(null);
+              }}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+// BOM Editor Component
+function BomEditor({ bom, onSave, onCancel }: { 
+  bom: any; 
+  onSave: (bom: any) => void; 
+  onCancel: () => void; 
+}) {
+  const [bomItems, setBomItems] = useState<any[]>(bom.items || []);
+  const [bomName, setBomName] = useState(bom.name || '');
+  const [bomDescription, setBomDescription] = useState(bom.description || '');
+
+  const addItem = () => {
+    const newItem = {
+      id: Date.now().toString(),
+      category: '',
+      item: '',
+      description: '',
+      quantity: 1,
+      unit: '',
+      unitCost: 0,
+      totalCost: 0,
+      vendor: '',
+      notes: ''
+    };
+    setBomItems([...bomItems, newItem]);
+  };
+
+  const updateItem = (id: string, field: string, value: any) => {
+    setBomItems(items => items.map(item => {
+      if (item.id === id) {
+        const updatedItem = { ...item, [field]: value };
+        // Auto-calculate total cost
+        if (field === 'quantity' || field === 'unitCost') {
+          updatedItem.totalCost = updatedItem.quantity * updatedItem.unitCost;
+        }
+        return updatedItem;
+      }
+      return item;
+    }));
+  };
+
+  const deleteItem = (id: string) => {
+    setBomItems(items => items.filter(item => item.id !== id));
+  };
+
+  const handleSave = () => {
+    const updatedBom = {
+      ...bom,
+      name: bomName,
+      description: bomDescription,
+      items: bomItems,
+      totalItems: bomItems.length
+    };
+    onSave(updatedBom);
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* BOM Basic Info */}
+      <div className="grid grid-cols-1 gap-4">
+        <div>
+          <Label htmlFor="bom-name">BOM Name</Label>
+          <Input
+            id="bom-name"
+            value={bomName}
+            onChange={(e) => setBomName(e.target.value)}
+            placeholder="Enter BOM name"
+          />
+        </div>
+        <div>
+          <Label htmlFor="bom-description">Description</Label>
+          <Textarea
+            id="bom-description"
+            value={bomDescription}
+            onChange={(e) => setBomDescription(e.target.value)}
+            placeholder="Enter BOM description"
+            rows={2}
+          />
+        </div>
+      </div>
+
+      {/* BOM Items Table */}
+      <div className="border rounded-lg overflow-hidden">
+        <div className="bg-muted p-4 flex items-center justify-between">
+          <h3 className="font-semibold">BOM Items ({bomItems.length})</h3>
+          <Button onClick={addItem} size="sm">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Item
+          </Button>
+        </div>
+        
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="bg-muted/50">
+              <tr>
+                <th className="p-3 text-left text-sm font-medium">Category</th>
+                <th className="p-3 text-left text-sm font-medium">Component</th>
+                <th className="p-3 text-left text-sm font-medium">Description</th>
+                <th className="p-3 text-left text-sm font-medium">Quantity</th>
+                <th className="p-3 text-left text-sm font-medium">Unit</th>
+                <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
+                <th className="p-3 text-left text-sm font-medium">Total Cost</th>
+                <th className="p-3 text-left text-sm font-medium">Vendor</th>
+                <th className="p-3 text-left text-sm font-medium">Notes</th>
+                <th className="p-3 text-left text-sm font-medium">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bomItems.map((item, index) => (
+                <tr key={item.id} className="border-t">
+                  <td className="p-3">
+                    <Input
+                      value={item.category || ''}
+                      onChange={(e) => updateItem(item.id, 'category', e.target.value)}
+                      placeholder="Category"
+                      className="min-w-[120px]"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <Input
+                      value={item.item || ''}
+                      onChange={(e) => updateItem(item.id, 'item', e.target.value)}
+                      placeholder="Component"
+                      className="min-w-[150px]"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <Input
+                      value={item.description || ''}
+                      onChange={(e) => updateItem(item.id, 'description', e.target.value)}
+                      placeholder="Description"
+                      className="min-w-[200px]"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <Input
+                      type="number"
+                      value={item.quantity || 0}
+                      onChange={(e) => updateItem(item.id, 'quantity', Number(e.target.value))}
+                      className="min-w-[80px]"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <Input
+                      value={item.unit || ''}
+                      onChange={(e) => updateItem(item.id, 'unit', e.target.value)}
+                      placeholder="Unit"
+                      className="min-w-[80px]"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={item.unitCost || 0}
+                      onChange={(e) => updateItem(item.id, 'unitCost', Number(e.target.value))}
+                      className="min-w-[100px]"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <div className="min-w-[100px] font-medium">
+                      ${(item.totalCost || 0).toLocaleString()}
+                    </div>
+                  </td>
+                  <td className="p-3">
+                    <Input
+                      value={item.vendor || ''}
+                      onChange={(e) => updateItem(item.id, 'vendor', e.target.value)}
+                      placeholder="Vendor"
+                      className="min-w-[100px]"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <Input
+                      value={item.notes || ''}
+                      onChange={(e) => updateItem(item.id, 'notes', e.target.value)}
+                      placeholder="Notes"
+                      className="min-w-[120px]"
+                    />
+                  </td>
+                  <td className="p-3">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => deleteItem(item.id)}
+                      className="text-destructive hover:text-destructive"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div className="flex items-center justify-between pt-4 border-t">
+        <div className="text-sm text-muted-foreground">
+          Total Items: {bomItems.length} | 
+          Total Cost: ${bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={onCancel}>
+            <X className="w-4 h-4 mr-2" />
+            Cancel
+          </Button>
+          <Button onClick={handleSave}>
+            <Save className="w-4 h-4 mr-2" />
+            Save BOM
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }
