@@ -1719,23 +1719,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full">
+                    <table className="w-full text-sm">
                       <thead className="bg-muted/50">
                         <tr>
-                          <th className="p-3 text-left text-sm font-medium">Category</th>
-                          <th className="p-3 text-left text-sm font-medium">Component</th>
-                          <th className="p-3 text-left text-sm font-medium">Description</th>
-                          <th className="p-3 text-left text-sm font-medium">FTE</th>
-                          <th className="p-3 text-left text-sm font-medium">Wages/Per Hour</th>
-                          <th className="p-3 text-left text-sm font-medium">Working Hours/Day</th>
-                          <th className="p-3 text-left text-sm font-medium">Location</th>
-                          <th className="p-3 text-left text-sm font-medium">Country</th>
-                          <th className="p-3 text-left text-sm font-medium">Total Cost</th>
-                          <th className="p-3 text-left text-sm font-medium">Vendor</th>
-                          <th className="p-3 text-left text-sm font-medium">Duration</th>
-                          <th className="p-3 text-left text-sm font-medium">Duration Unit</th>
-                          <th className="p-3 text-left text-sm font-medium">Notes</th>
-                          <th className="p-3 text-left text-sm font-medium">Actions</th>
+                          <th className="p-2 text-left text-xs font-medium w-32">Category</th>
+                          <th className="p-2 text-left text-xs font-medium w-28">Component</th>
+                          <th className="p-2 text-left text-xs font-medium w-40">Description</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">FTE</th>
+                          <th className="p-2 text-left text-xs font-medium w-20">Wages/Per Hour</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">Working Hours/Day</th>
+                          <th className="p-2 text-left text-xs font-medium w-20">Location</th>
+                          <th className="p-2 text-left text-xs font-medium w-24">Country</th>
+                          <th className="p-2 text-left text-xs font-medium w-24">Total Cost</th>
+                          <th className="p-2 text-left text-xs font-medium w-20">Vendor</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">Duration</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">Duration Unit</th>
+                          <th className="p-2 text-left text-xs font-medium w-32">Notes</th>
+                          <th className="p-2 text-left text-xs font-medium w-20">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1918,23 +1918,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full">
+                    <table className="w-full text-sm">
                       <thead className="bg-muted/50">
                         <tr>
-                          <th className="p-3 text-left text-sm font-medium">Category</th>
-                          <th className="p-3 text-left text-sm font-medium">Component</th>
-                          <th className="p-3 text-left text-sm font-medium">Description</th>
-                          <th className="p-3 text-left text-sm font-medium">FTE</th>
-                          <th className="p-3 text-left text-sm font-medium">Wages/Per Hour</th>
-                          <th className="p-3 text-left text-sm font-medium">Working Hours/Day</th>
-                          <th className="p-3 text-left text-sm font-medium">Location</th>
-                          <th className="p-3 text-left text-sm font-medium">Country</th>
-                          <th className="p-3 text-left text-sm font-medium">Total Cost</th>
-                          <th className="p-3 text-left text-sm font-medium">Vendor</th>
-                          <th className="p-3 text-left text-sm font-medium">Duration</th>
-                          <th className="p-3 text-left text-sm font-medium">Duration Unit</th>
-                          <th className="p-3 text-left text-sm font-medium">Notes</th>
-                          <th className="p-3 text-left text-sm font-medium">Actions</th>
+                          <th className="p-2 text-left text-xs font-medium w-32">Category</th>
+                          <th className="p-2 text-left text-xs font-medium w-28">Component</th>
+                          <th className="p-2 text-left text-xs font-medium w-40">Description</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">FTE</th>
+                          <th className="p-2 text-left text-xs font-medium w-20">Wages/Per Hour</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">Working Hours/Day</th>
+                          <th className="p-2 text-left text-xs font-medium w-20">Location</th>
+                          <th className="p-2 text-left text-xs font-medium w-24">Country</th>
+                          <th className="p-2 text-left text-xs font-medium w-24">Total Cost</th>
+                          <th className="p-2 text-left text-xs font-medium w-20">Vendor</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">Duration</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">Duration Unit</th>
+                          <th className="p-2 text-left text-xs font-medium w-32">Notes</th>
+                          <th className="p-2 text-left text-xs font-medium w-20">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
