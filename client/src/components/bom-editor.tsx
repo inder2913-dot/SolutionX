@@ -2215,15 +2215,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsContent>
               </Tabs>
 
-              <div className="flex items-center justify-between pt-6 border-t mt-6 bg-muted/20 p-4 rounded">
-                <div className="text-sm font-medium">
-                  <strong>TCO 5 yrs:</strong> All Items: {bomItems.length + consultingItems.length + bauItems.length + licenseItems.length} | 
-                  Total Cost: {formatCurrency(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
-                              consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0) +
-                              bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0) +
-                              licenseItems.reduce((sum, item) => sum + (item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToYears(item.duration || 12, item.durationUnit || 'Months')), 0))}
-                </div>
-              </div>
             </CardContent>
           </Card>
         </div>
