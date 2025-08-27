@@ -1768,7 +1768,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
-                            placeholder="8"
+                            placeholder=""
                           />
                         </div>
                       </div>
@@ -1823,7 +1823,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
-                            placeholder="8"
+                            placeholder=""
                           />
                         </div>
                       </div>
@@ -1882,7 +1882,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
-                            placeholder="8"
+                            placeholder=""
                           />
                         </div>
                       </div>
@@ -1937,7 +1937,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               onsite: { ...bauLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
-                            placeholder="8"
+                            placeholder=""
                           />
                         </div>
                       </div>
@@ -2323,7 +2323,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
-                            placeholder="8"
+                            placeholder=""
                           />
                         </div>
                       </div>
@@ -2378,7 +2378,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               onsite: { ...bauLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
-                            placeholder="8"
+                            placeholder=""
                           />
                         </div>
                       </div>
@@ -2437,7 +2437,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
-                            placeholder="8"
+                            placeholder=""
                           />
                         </div>
                       </div>
@@ -2492,7 +2492,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               onsite: { ...bauLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
-                            placeholder="8"
+                            placeholder=""
                           />
                         </div>
                       </div>
