@@ -370,10 +370,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       // Restore TDx configuration if saved
       if (bom.config) {
-        console.log('Restoring config from database:', bom.config);
         setConfig(bom.config);
       } else {
-        console.log('No config found in BOM, using defaults');
+        // Use defaults if no config found
       }
       
     }
@@ -1200,8 +1199,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       manuallyOverriddenWages: Array.from(manuallyOverriddenWages),
       config: config
     };
-    console.log('Saving config:', config);
-    console.log('Full bomData:', bomData);
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
 
