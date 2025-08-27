@@ -26,7 +26,7 @@ export default function NavigationTabs({ activeTab, onTabChange }: NavigationTab
 
   return (
     <nav className="bg-card border-b border-border" data-testid="navigation-tabs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="px-4 sm:px-6 lg:px-8">
         <div className="flex space-x-1 py-3">
           {tabs.map(({ id, label, icon: Icon }) => (
             <button
