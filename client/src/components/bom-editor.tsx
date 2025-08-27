@@ -279,8 +279,21 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const [bomDescription, setBomDescription] = useState('');
   const [selectedCurrency, setSelectedCurrency] = useState(CURRENCIES[0]); // Default to USD
   
-  // Location settings state
-  const [locationSettings, setLocationSettings] = useState({
+  // Separate location settings for consulting and BAU
+  const [consultingLocationSettings, setConsultingLocationSettings] = useState({
+    offshore: {
+      country: '',
+      wagesPerHour: 35,
+      workingHoursPerDay: 8
+    },
+    onsite: {
+      country: '',
+      wagesPerHour: 150,
+      workingHoursPerDay: 8
+    }
+  });
+  
+  const [bauLocationSettings, setBauLocationSettings] = useState({
     offshore: {
       country: '',
       wagesPerHour: 35,
@@ -809,17 +822,17 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
     // Generate Consulting items based on location settings
     const nexthinkConsultingItems = [];
-    if (locationSettings.offshore.country) {
+    if (consultingLocationSettings.offshore.country) {
       nexthinkConsultingItems.push({
         id: `consulting-nexthink-offshore-${Date.now()}`,
         category: "Consulting - Implementation",
         item: "Nexthink Implementation (Offshore)",
         description: '',
         location: "Offshore",
-        country: locationSettings.offshore.country,
+        country: consultingLocationSettings.offshore.country,
         quantity: 1,
-        wagesPerHour: locationSettings.offshore.wagesPerHour,
-        workingHoursPerDay: locationSettings.offshore.workingHoursPerDay || 8,
+        wagesPerHour: consultingLocationSettings.offshore.wagesPerHour,
+        workingHoursPerDay: consultingLocationSettings.offshore.workingHoursPerDay || 8,
         workingDaysPerWeek: 5,
         duration: 16,
         durationUnit: "Weeks" as const,
@@ -827,17 +840,17 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       });
     }
     
-    if (locationSettings.onsite.country) {
+    if (consultingLocationSettings.onsite.country) {
       nexthinkConsultingItems.push({
         id: `consulting-nexthink-onsite-${Date.now() + 1}`,
         category: "Consulting - Implementation",
         item: "Nexthink Implementation (Onsite)",
         description: '',
         location: "Onsite",
-        country: locationSettings.onsite.country,
+        country: consultingLocationSettings.onsite.country,
         quantity: 1,
-        wagesPerHour: locationSettings.onsite.wagesPerHour,
-        workingHoursPerDay: locationSettings.onsite.workingHoursPerDay || 8,
+        wagesPerHour: consultingLocationSettings.onsite.wagesPerHour,
+        workingHoursPerDay: consultingLocationSettings.onsite.workingHoursPerDay || 8,
         workingDaysPerWeek: 5,
         duration: 10,
         durationUnit: "Weeks" as const,
@@ -845,21 +858,21 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       });
     }
     
-    setConsultingItems(nexthinkConsultingItems);
+    setConsultingItems(prev => [...prev, ...nexthinkConsultingItems]);
 
     // Generate BAU items based on location settings
     const nexthinkBauItems = [];
-    if (locationSettings.offshore.country) {
+    if (bauLocationSettings.offshore.country) {
       nexthinkBauItems.push({
         id: `bau-nexthink-offshore-${Date.now()}`,
         category: "BAU - Support",
         item: "Nexthink Ongoing Support (Offshore)",
         description: '',
         location: "Offshore",
-        country: locationSettings.offshore.country,
+        country: bauLocationSettings.offshore.country,
         quantity: 1,
-        wagesPerHour: locationSettings.offshore.wagesPerHour,
-        workingHoursPerDay: locationSettings.offshore.workingHoursPerDay || 8,
+        wagesPerHour: bauLocationSettings.offshore.wagesPerHour,
+        workingHoursPerDay: bauLocationSettings.offshore.workingHoursPerDay || 8,
         workingDaysPerWeek: 5,
         duration: 12,
         durationUnit: "Months" as const,
@@ -867,17 +880,17 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       });
     }
     
-    if (locationSettings.onsite.country) {
+    if (bauLocationSettings.onsite.country) {
       nexthinkBauItems.push({
         id: `bau-nexthink-onsite-${Date.now() + 1}`,
         category: "BAU - Support",
         item: "Nexthink Ongoing Support (Onsite)",
         description: '',
         location: "Onsite",
-        country: locationSettings.onsite.country,
+        country: bauLocationSettings.onsite.country,
         quantity: 1,
-        wagesPerHour: locationSettings.onsite.wagesPerHour,
-        workingHoursPerDay: locationSettings.onsite.workingHoursPerDay || 8,
+        wagesPerHour: bauLocationSettings.onsite.wagesPerHour,
+        workingHoursPerDay: bauLocationSettings.onsite.workingHoursPerDay || 8,
         workingDaysPerWeek: 5,
         duration: 12,
         durationUnit: "Months" as const,
@@ -885,7 +898,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       });
     }
     
-    setBauItems(nexthinkBauItems);
+    setBauItems(prev => [...prev, ...nexthinkBauItems]);
   };
 
   // Apply TDx Configuration to populate BOM items
@@ -940,17 +953,17 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
     // Generate Consulting items based on location settings
     const systrackConsultingItems = [];
-    if (locationSettings.offshore.country) {
+    if (consultingLocationSettings.offshore.country) {
       systrackConsultingItems.push({
         id: `consulting-systrack-offshore-${Date.now()}`,
         category: "Consulting - Implementation",
         item: "Systrack Implementation (Offshore)",
         description: '',
         location: "Offshore",
-        country: locationSettings.offshore.country,
+        country: consultingLocationSettings.offshore.country,
         quantity: 1,
-        wagesPerHour: locationSettings.offshore.wagesPerHour,
-        workingHoursPerDay: locationSettings.offshore.workingHoursPerDay || 8,
+        wagesPerHour: consultingLocationSettings.offshore.wagesPerHour,
+        workingHoursPerDay: consultingLocationSettings.offshore.workingHoursPerDay || 8,
         workingDaysPerWeek: 5,
         duration: 12,
         durationUnit: "Weeks" as const,
@@ -958,17 +971,17 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       });
     }
     
-    if (locationSettings.onsite.country) {
+    if (consultingLocationSettings.onsite.country) {
       systrackConsultingItems.push({
         id: `consulting-systrack-onsite-${Date.now() + 1}`,
         category: "Consulting - Implementation",
         item: "Systrack Implementation (Onsite)",
         description: '',
         location: "Onsite",
-        country: locationSettings.onsite.country,
+        country: consultingLocationSettings.onsite.country,
         quantity: 1,
-        wagesPerHour: locationSettings.onsite.wagesPerHour,
-        workingHoursPerDay: locationSettings.onsite.workingHoursPerDay || 8,
+        wagesPerHour: consultingLocationSettings.onsite.wagesPerHour,
+        workingHoursPerDay: consultingLocationSettings.onsite.workingHoursPerDay || 8,
         workingDaysPerWeek: 5,
         duration: 8,
         durationUnit: "Weeks" as const,
@@ -976,21 +989,21 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       });
     }
     
-    setConsultingItems(systrackConsultingItems);
+    setConsultingItems(prev => [...prev, ...systrackConsultingItems]);
 
     // Generate BAU items based on location settings
     const systrackBauItems = [];
-    if (locationSettings.offshore.country) {
+    if (bauLocationSettings.offshore.country) {
       systrackBauItems.push({
         id: `bau-systrack-offshore-${Date.now()}`,
         category: "BAU - Support",
         item: "Systrack Ongoing Support (Offshore)",
         description: '',
         location: "Offshore",
-        country: locationSettings.offshore.country,
+        country: bauLocationSettings.offshore.country,
         quantity: 1,
-        wagesPerHour: locationSettings.offshore.wagesPerHour,
-        workingHoursPerDay: locationSettings.offshore.workingHoursPerDay || 8,
+        wagesPerHour: bauLocationSettings.offshore.wagesPerHour,
+        workingHoursPerDay: bauLocationSettings.offshore.workingHoursPerDay || 8,
         workingDaysPerWeek: 5,
         duration: 12,
         durationUnit: "Months" as const,
@@ -998,17 +1011,17 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       });
     }
     
-    if (locationSettings.onsite.country) {
+    if (bauLocationSettings.onsite.country) {
       systrackBauItems.push({
         id: `bau-systrack-onsite-${Date.now() + 1}`,
         category: "BAU - Support",
         item: "Systrack Ongoing Support (Onsite)",
         description: '',
         location: "Onsite",
-        country: locationSettings.onsite.country,
+        country: bauLocationSettings.onsite.country,
         quantity: 1,
-        wagesPerHour: locationSettings.onsite.wagesPerHour,
-        workingHoursPerDay: locationSettings.onsite.workingHoursPerDay || 8,
+        wagesPerHour: bauLocationSettings.onsite.wagesPerHour,
+        workingHoursPerDay: bauLocationSettings.onsite.workingHoursPerDay || 8,
         workingDaysPerWeek: 5,
         duration: 12,
         durationUnit: "Months" as const,
@@ -1016,7 +1029,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       });
     }
     
-    setBauItems(systrackBauItems);
+    setBauItems(prev => [...prev, ...systrackBauItems]);
   };
 
   const updateOverallItem = (id: string, field: string, value: any) => {
@@ -1867,10 +1880,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       <div className="space-y-4">
                         <div>
                           <Label className="text-sm font-medium text-blue-700">Country</Label>
-                          <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                            handleLocationSettingsChange({
-                              ...locationSettings,
-                              offshore: { ...locationSettings.offshore, country: value }
+                          <Select value={consultingLocationSettings.offshore.country} onValueChange={(value) => {
+                            setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              offshore: { ...consultingLocationSettings.offshore, country: value }
                             });
                           }}>
                             <SelectTrigger className="mt-1">
