@@ -885,12 +885,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   };
 
   const applyConfigurationWithCurrentState = () => {
-    // DEBUG: Log current configuration values
-    console.log("🔍 APPLY CONFIG DEBUG:", {
-      offshore: consultingLocationSettings.offshore,
-      onsite: consultingLocationSettings.onsite
-    });
-    
     // Update existing Consulting items with location settings - FORCE UPDATE values
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
@@ -1966,10 +1960,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.01"
-                            value={bauLocationSettings.onsite.wagesPerHour}
-                            onChange={(e) => setBauLocationSettings({
-                              ...bauLocationSettings,
-                              onsite: { ...bauLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            value={consultingLocationSettings.onsite.wagesPerHour}
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              onsite: { ...consultingLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="150"
@@ -1980,10 +1974,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => setBauLocationSettings({
-                              ...bauLocationSettings,
-                              onsite: { ...bauLocationSettings.onsite, workingHoursPerDay: e.target.value }
+                            value={consultingLocationSettings.onsite.workingHoursPerDay}
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: e.target.value }
                             })}
                             className="mt-1"
                             placeholder=""
