@@ -657,7 +657,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     value={config.resourceBand} 
                     onValueChange={(value) => setConfig({...config, resourceBand: value})}
                   >
-                    <SelectTrigger className="mt-1">
+                    <SelectTrigger className="mt-1 text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -734,7 +734,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     value={config.dealDurationUnit} 
                     onValueChange={(value) => setConfig({...config, dealDurationUnit: value})}
                   >
-                    <SelectTrigger className="mt-1">
+                    <SelectTrigger className="mt-1 text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -782,95 +782,95 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   </div>
                   
                   <div className="overflow-x-auto">
-                    <table className="w-full">
+                    <table className="w-full text-xs">
                       <thead className="bg-muted/50">
                         <tr>
-                          <th className="p-3 text-left text-sm font-medium">Category</th>
-                          <th className="p-3 text-left text-sm font-medium">Component</th>
-                          <th className="p-3 text-left text-sm font-medium">Description</th>
-                          <th className="p-3 text-left text-sm font-medium">Quantity</th>
-                          <th className="p-3 text-left text-sm font-medium">Unit</th>
-                          <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
-                          <th className="p-3 text-left text-sm font-medium">Total Cost</th>
-                          <th className="p-3 text-left text-sm font-medium">Vendor</th>
-                          <th className="p-3 text-left text-sm font-medium">Notes</th>
-                          <th className="p-3 text-left text-sm font-medium">Actions</th>
+                          <th className="p-2 text-left text-xs font-medium">Category</th>
+                          <th className="p-2 text-left text-xs font-medium">Component</th>
+                          <th className="p-2 text-left text-xs font-medium">Description</th>
+                          <th className="p-2 text-left text-xs font-medium">Quantity</th>
+                          <th className="p-2 text-left text-xs font-medium">Unit</th>
+                          <th className="p-2 text-left text-xs font-medium">Unit Cost</th>
+                          <th className="p-2 text-left text-xs font-medium">Total Cost</th>
+                          <th className="p-2 text-left text-xs font-medium">Vendor</th>
+                          <th className="p-2 text-left text-xs font-medium">Notes</th>
+                          <th className="p-2 text-left text-xs font-medium">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
                         {bomItems.map((item) => (
                           <tr key={item.id} className="border-t">
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.category || ''}
                                 onChange={(e) => updateOverallItem(item.id, 'category', e.target.value)}
                                 placeholder="Category"
-                                className="min-w-[120px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.item || ''}
                                 onChange={(e) => updateOverallItem(item.id, 'item', e.target.value)}
                                 placeholder="Component"
-                                className="min-w-[150px]"
+                                className="min-w-[120px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.description || ''}
                                 onChange={(e) => updateOverallItem(item.id, 'description', e.target.value)}
                                 placeholder="Description"
-                                className="min-w-[200px]"
+                                className="min-w-[150px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 value={item.quantity || 0}
                                 onChange={(e) => updateOverallItem(item.id, 'quantity', Number(e.target.value))}
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.unit || ''}
                                 onChange={(e) => updateOverallItem(item.id, 'unit', e.target.value)}
                                 placeholder="Unit"
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 step="0.01"
                                 value={item.unitCost || 0}
                                 onChange={(e) => updateOverallItem(item.id, 'unitCost', Number(e.target.value))}
-                                className="min-w-[100px]"
+                                className="min-w-[90px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
-                              <div className="min-w-[100px] font-medium">
+                            <td className="p-2 text-xs">
+                              <div className="min-w-[100px] font-medium text-xs">
                                 ${(item.totalCost || 0).toLocaleString()}
                               </div>
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.vendor || ''}
                                 onChange={(e) => updateOverallItem(item.id, 'vendor', e.target.value)}
                                 placeholder="Vendor"
-                                className="min-w-[100px]"
+                                className="min-w-[90px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.notes || ''}
                                 onChange={(e) => updateOverallItem(item.id, 'notes', e.target.value)}
                                 placeholder="Notes"
-                                className="min-w-[120px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Button
                                 variant="ghost"
                                 size="sm"
@@ -907,95 +907,95 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full">
+                    <table className="w-full text-xs">
                       <thead className="bg-muted/50">
                         <tr>
-                          <th className="p-3 text-left text-sm font-medium">Category</th>
-                          <th className="p-3 text-left text-sm font-medium">Component</th>
-                          <th className="p-3 text-left text-sm font-medium">Description</th>
-                          <th className="p-3 text-left text-sm font-medium">Quantity</th>
-                          <th className="p-3 text-left text-sm font-medium">Unit</th>
-                          <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
-                          <th className="p-3 text-left text-sm font-medium">Total Cost</th>
-                          <th className="p-3 text-left text-sm font-medium">Vendor</th>
-                          <th className="p-3 text-left text-sm font-medium">Notes</th>
-                          <th className="p-3 text-left text-sm font-medium">Actions</th>
+                          <th className="p-2 text-left text-xs font-medium">Category</th>
+                          <th className="p-2 text-left text-xs font-medium">Component</th>
+                          <th className="p-2 text-left text-xs font-medium">Description</th>
+                          <th className="p-2 text-left text-xs font-medium">Quantity</th>
+                          <th className="p-2 text-left text-xs font-medium">Unit</th>
+                          <th className="p-2 text-left text-xs font-medium">Unit Cost</th>
+                          <th className="p-2 text-left text-xs font-medium">Total Cost</th>
+                          <th className="p-2 text-left text-xs font-medium">Vendor</th>
+                          <th className="p-2 text-left text-xs font-medium">Notes</th>
+                          <th className="p-2 text-left text-xs font-medium">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
                         {licenseItems.map((item) => (
                           <tr key={item.id} className="border-t">
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.category || ''}
                                 onChange={(e) => updateLicenseItem(item.id, 'category', e.target.value)}
                                 placeholder="Category"
-                                className="min-w-[120px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.item || ''}
                                 onChange={(e) => updateLicenseItem(item.id, 'item', e.target.value)}
                                 placeholder="Component"
-                                className="min-w-[150px]"
+                                className="min-w-[120px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.description || ''}
                                 onChange={(e) => updateLicenseItem(item.id, 'description', e.target.value)}
                                 placeholder="Description"
-                                className="min-w-[200px]"
+                                className="min-w-[150px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 value={item.quantity || 0}
                                 onChange={(e) => updateLicenseItem(item.id, 'quantity', Number(e.target.value))}
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.unit || ''}
                                 onChange={(e) => updateLicenseItem(item.id, 'unit', e.target.value)}
                                 placeholder="Unit"
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 step="0.01"
                                 value={item.unitCost || 0}
                                 onChange={(e) => updateLicenseItem(item.id, 'unitCost', Number(e.target.value))}
-                                className="min-w-[100px]"
+                                className="min-w-[90px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
-                              <div className="min-w-[100px] font-medium">
+                            <td className="p-2 text-xs">
+                              <div className="min-w-[100px] font-medium text-xs">
                                 ${(item.totalCost || 0).toLocaleString()}
                               </div>
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.vendor || ''}
                                 onChange={(e) => updateLicenseItem(item.id, 'vendor', e.target.value)}
                                 placeholder="Vendor"
-                                className="min-w-[100px]"
+                                className="min-w-[90px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.notes || ''}
                                 onChange={(e) => updateLicenseItem(item.id, 'notes', e.target.value)}
                                 placeholder="Notes"
-                                className="min-w-[120px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Button
                                 variant="ghost"
                                 size="sm"
@@ -1049,82 +1049,82 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       <tbody>
                         {consultingItems.map((item) => (
                           <tr key={item.id} className="border-t">
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.category || ''}
                                 onChange={(e) => updateConsultingItem(item.id, 'category', e.target.value)}
                                 placeholder="Category"
-                                className="min-w-[120px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.item || ''}
                                 onChange={(e) => updateConsultingItem(item.id, 'item', e.target.value)}
                                 placeholder="Component"
-                                className="min-w-[150px]"
+                                className="min-w-[120px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.description || ''}
                                 onChange={(e) => updateConsultingItem(item.id, 'description', e.target.value)}
                                 placeholder="Description"
-                                className="min-w-[200px]"
+                                className="min-w-[150px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 value={item.quantity || 0}
                                 onChange={(e) => updateConsultingItem(item.id, 'quantity', Number(e.target.value))}
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.unit || ''}
                                 onChange={(e) => updateConsultingItem(item.id, 'unit', e.target.value)}
                                 placeholder="Unit"
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 step="0.01"
                                 value={item.unitCost || 0}
                                 onChange={(e) => updateConsultingItem(item.id, 'unitCost', Number(e.target.value))}
-                                className="min-w-[100px]"
+                                className="min-w-[90px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
-                              <div className="min-w-[100px] font-medium">
+                            <td className="p-2 text-xs">
+                              <div className="min-w-[100px] font-medium text-xs">
                                 ${(item.totalCost || 0).toLocaleString()}
                               </div>
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.vendor || ''}
                                 onChange={(e) => updateConsultingItem(item.id, 'vendor', e.target.value)}
                                 placeholder="Vendor"
-                                className="min-w-[100px]"
+                                className="min-w-[90px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 value={item.duration || 0}
                                 onChange={(e) => updateConsultingItem(item.id, 'duration', Number(e.target.value))}
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Select
                                 value={item.durationUnit || 'Weeks'}
                                 onValueChange={(value) => updateConsultingItem(item.id, 'durationUnit', value)}
                               >
-                                <SelectTrigger className="min-w-[80px]">
+                                <SelectTrigger className="min-w-[70px] text-xs">
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -1134,15 +1134,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                                 </SelectContent>
                               </Select>
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.notes || ''}
                                 onChange={(e) => updateConsultingItem(item.id, 'notes', e.target.value)}
                                 placeholder="Notes"
-                                className="min-w-[120px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Button
                                 variant="ghost"
                                 size="sm"
@@ -1196,82 +1196,82 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       <tbody>
                         {bauItems.map((item) => (
                           <tr key={item.id} className="border-t">
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.category || ''}
                                 onChange={(e) => updateBauItem(item.id, 'category', e.target.value)}
                                 placeholder="Category"
-                                className="min-w-[120px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.item || ''}
                                 onChange={(e) => updateBauItem(item.id, 'item', e.target.value)}
                                 placeholder="Component"
-                                className="min-w-[150px]"
+                                className="min-w-[120px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.description || ''}
                                 onChange={(e) => updateBauItem(item.id, 'description', e.target.value)}
                                 placeholder="Description"
-                                className="min-w-[200px]"
+                                className="min-w-[150px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 value={item.quantity || 0}
                                 onChange={(e) => updateBauItem(item.id, 'quantity', Number(e.target.value))}
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.unit || ''}
                                 onChange={(e) => updateBauItem(item.id, 'unit', e.target.value)}
                                 placeholder="Unit"
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 step="0.01"
                                 value={item.unitCost || 0}
                                 onChange={(e) => updateBauItem(item.id, 'unitCost', Number(e.target.value))}
-                                className="min-w-[100px]"
+                                className="min-w-[90px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
-                              <div className="min-w-[100px] font-medium">
+                            <td className="p-2 text-xs">
+                              <div className="min-w-[100px] font-medium text-xs">
                                 ${(item.totalCost || 0).toLocaleString()}
                               </div>
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.vendor || ''}
                                 onChange={(e) => updateBauItem(item.id, 'vendor', e.target.value)}
                                 placeholder="Vendor"
-                                className="min-w-[100px]"
+                                className="min-w-[90px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 type="number"
                                 value={item.duration || 0}
                                 onChange={(e) => updateBauItem(item.id, 'duration', Number(e.target.value))}
-                                className="min-w-[80px]"
+                                className="min-w-[70px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Select
                                 value={item.durationUnit || 'Months'}
                                 onValueChange={(value) => updateBauItem(item.id, 'durationUnit', value)}
                               >
-                                <SelectTrigger className="min-w-[80px]">
+                                <SelectTrigger className="min-w-[70px] text-xs">
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -1281,15 +1281,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                                 </SelectContent>
                               </Select>
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Input
                                 value={item.notes || ''}
                                 onChange={(e) => updateBauItem(item.id, 'notes', e.target.value)}
                                 placeholder="Notes"
-                                className="min-w-[120px]"
+                                className="min-w-[100px] text-xs"
                               />
                             </td>
-                            <td className="p-3">
+                            <td className="p-2 text-xs">
                               <Button
                                 variant="ghost"
                                 size="sm"
