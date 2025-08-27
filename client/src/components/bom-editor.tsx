@@ -659,7 +659,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       // Update the first 3 license items with configuration data
       // Find first available item for License Unit Cost
-      if (config.licenseUnitCost > 0 && config.deviceCount > 0 && updatedItems.length >= 1) {
+      if (updatedItems.length >= 1) {
         updatedItems[0] = {
           ...updatedItems[0],
           category: config.licenseLabel,
@@ -671,7 +671,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       }
       
       // Find second available item for AI License Unit Cost
-      if (config.aiLicenseUnitCost > 0 && config.deviceCount > 0 && updatedItems.length >= 2) {
+      if (updatedItems.length >= 2) {
         updatedItems[1] = {
           ...updatedItems[1],
           category: config.aiLicenseLabel,
@@ -683,7 +683,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       }
       
       // Find third available item for Assist Module Pack
-      if (config.assistModuleUnitCost > 0 && config.assistModuleQuantity > 0 && updatedItems.length >= 3) {
+      if (updatedItems.length >= 3) {
         updatedItems[2] = {
           ...updatedItems[2],
           category: config.assistModuleLabel,
