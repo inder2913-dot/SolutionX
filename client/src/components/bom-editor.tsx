@@ -909,36 +909,79 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       return updatedItem;
     }));
 
-    // Configuration applied - wait for state updates then save
-    setTimeout(() => {
-      const bomData = {
-        id: bomId,
-        name: bomName,
-        description: bomDescription,
-        items: [...consultingItems, ...bauItems, ...licenseItems, ...bomItems],
-        consultingItems,
-        bauItems,
-        licenseItems,
-        config,
-        selectedSolution,
-        nexthinkConfig,
-        currency: selectedCurrency,
-        consultingLocationSettings,
-        bauLocationSettings,
-        manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
-        manuallyOverriddenWages: Array.from(manuallyOverriddenWages)
-      };
+    // Capture the updated arrays from the state setters above
+    const updatedConsultingItems = consultingItems.map(item => {
+      const updatedItem = { ...item };
       
-      // Save to database with updated items
-      updateBomMutation.mutate({ bomData, asNewVersion: false }, {
-        onSuccess: () => {
-          toast({
-            title: "Configuration Applied & Saved",
-            description: "Working hours configuration has been applied and saved successfully!",
-          });
+      if (item.location === 'Offshore') {
+        if (consultingLocationSettings.offshore.country) {
+          updatedItem.country = consultingLocationSettings.offshore.country;
         }
-      });
-    }, 100); // Small delay to ensure React state updates complete
+        updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
+        updatedItem.workingHoursPerDay = Number(consultingLocationSettings.offshore.workingHoursPerDay) || 0;
+      }
+      
+      if (item.location === 'Onsite') {
+        if (consultingLocationSettings.onsite.country) {
+          updatedItem.country = consultingLocationSettings.onsite.country;
+        }
+        updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
+        updatedItem.workingHoursPerDay = Number(consultingLocationSettings.onsite.workingHoursPerDay) || 0;
+      }
+      
+      return updatedItem;
+    });
+
+    const updatedBauItems = bauItems.map(item => {
+      const updatedItem = { ...item };
+      
+      if (item.location === 'Offshore') {
+        if (bauLocationSettings.offshore.country) {
+          updatedItem.country = bauLocationSettings.offshore.country;
+        }
+        updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
+        updatedItem.workingHoursPerDay = Number(bauLocationSettings.offshore.workingHoursPerDay) || 0;
+      }
+      
+      if (item.location === 'Onsite') {
+        if (bauLocationSettings.onsite.country) {
+          updatedItem.country = bauLocationSettings.onsite.country;
+        }
+        updatedItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
+        updatedItem.workingHoursPerDay = Number(bauLocationSettings.onsite.workingHoursPerDay) || 0;
+      }
+      
+      return updatedItem;
+    });
+    
+    // Save immediately with the ACTUAL updated values
+    const bomData = {
+      id: bomId,
+      name: bomName,
+      description: bomDescription,
+      items: [...updatedConsultingItems, ...updatedBauItems, ...licenseItems, ...bomItems],
+      consultingItems: updatedConsultingItems,
+      bauItems: updatedBauItems,  
+      licenseItems,
+      config,
+      selectedSolution,
+      nexthinkConfig,
+      currency: selectedCurrency,
+      consultingLocationSettings,
+      bauLocationSettings,
+      manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
+      manuallyOverriddenWages: Array.from(manuallyOverriddenWages)
+    };
+    
+    // Save to database with updated items and configuration
+    updateBomMutation.mutate({ bomData, asNewVersion: false }, {
+      onSuccess: () => {
+        toast({
+          title: "Configuration Applied & Saved",
+          description: "Working hours configuration has been applied and saved successfully!",
+        });
+      }
+    });
   };
 
   const updateOverallItem = (id: string, field: string, value: any) => {
