@@ -563,6 +563,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       quantity: 1,
       wagesPerHour: 75,
       workingHoursPerDay: 8,
+      workingDaysPerWeek: 5,
       totalCost: 0,
       vendor: '',
       notes: '',
@@ -583,6 +584,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       quantity: 1,
       wagesPerHour: 75,
       workingHoursPerDay: 8,
+      workingDaysPerWeek: 5,
       totalCost: 0,
       vendor: '',
       notes: '',
@@ -768,6 +770,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Offshore',
         country: locationSettings.offshore.country,
         workingHoursPerDay: config.consultingPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       },
       {
@@ -786,6 +789,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Offshore',
         country: locationSettings.offshore.country,
         workingHoursPerDay: config.consultingPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       },
       {
@@ -804,6 +808,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Onsite',
         country: locationSettings.onsite.country,
         workingHoursPerDay: config.consultingPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       },
       {
@@ -822,6 +827,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Offshore',
         country: locationSettings.offshore.country,
         workingHoursPerDay: config.consultingPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       },
       {
@@ -840,6 +846,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Onsite',
         country: locationSettings.onsite.country,
         workingHoursPerDay: config.consultingPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       }
     ];
@@ -862,6 +869,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Offshore',
         country: locationSettings.offshore.country,
         workingHoursPerDay: config.bauPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       },
       {
@@ -880,6 +888,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Offshore',
         country: locationSettings.offshore.country,
         workingHoursPerDay: config.bauPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       },
       {
@@ -898,6 +907,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Onsite',
         country: locationSettings.onsite.country,
         workingHoursPerDay: config.bauPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       },
       {
@@ -916,6 +926,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Offshore',
         country: locationSettings.offshore.country,
         workingHoursPerDay: config.bauPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       },
       {
@@ -934,6 +945,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         location: 'Onsite',
         country: locationSettings.onsite.country,
         workingHoursPerDay: config.bauPerDayHours,
+        workingDaysPerWeek: 5,
         totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       }
     ];
@@ -1013,6 +1025,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       'Unit Cost': item.unitCost ? `${selectedCurrency.symbol}${item.unitCost}` : '',
       'Total Cost': item.totalCost ? `${selectedCurrency.symbol}${item.totalCost}` : '',
       'Working Hours/Day': item.workingHoursPerDay || '',
+      'Working Days/Week': item.workingDaysPerWeek || '',
       'Total Working Hours': item.totalWorkingHours || '',
       Duration: item.duration || '',
       Location: item.location || '',
@@ -1728,6 +1741,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-2 text-left text-xs font-medium w-16">FTE</th>
                           <th className="p-2 text-left text-xs font-medium w-20">Wages/Per Hour</th>
                           <th className="p-2 text-left text-xs font-medium w-16">Working Hours/Day</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">Working Days/Week</th>
                           <th className="p-2 text-left text-xs font-medium w-20">Location</th>
                           <th className="p-2 text-left text-xs font-medium w-24">Country</th>
                           <th className="p-2 text-left text-xs font-medium w-24">Total Cost</th>
@@ -1799,6 +1813,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <Select
+                                value={item.workingDaysPerWeek?.toString() || '5'}
+                                onValueChange={(value) => updateConsultingItem(item.id, 'workingDaysPerWeek', Number(value))}
+                              >
+                                <SelectTrigger className="min-w-[70px] text-xs">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {[0, 1, 2, 3, 4, 5, 6, 7].map((days) => (
+                                    <SelectItem key={days} value={days.toString()}>
+                                      {days}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            </td>
+                            <td className="p-2 text-xs">
+                              <Select
                                 value={item.location || ''}
                                 onValueChange={(value) => updateConsultingItem(item.id, 'location', value)}
                               >
@@ -1833,7 +1864,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1))}
+                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * (item.duration || 12) * (item.quantity || 1))}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -1894,7 +1925,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       Consulting Items: {consultingItems.length} | 
-                      Total Cost: {formatCurrency(consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0))}
+                      Total Cost: {formatCurrency(consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * (item.duration || 12) * (item.quantity || 1)), 0))}
                     </div>
                     <Button 
                       onClick={() => handleSave(false, false)}
@@ -1927,6 +1958,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-2 text-left text-xs font-medium w-16">FTE</th>
                           <th className="p-2 text-left text-xs font-medium w-20">Wages/Per Hour</th>
                           <th className="p-2 text-left text-xs font-medium w-16">Working Hours/Day</th>
+                          <th className="p-2 text-left text-xs font-medium w-16">Working Days/Week</th>
                           <th className="p-2 text-left text-xs font-medium w-20">Location</th>
                           <th className="p-2 text-left text-xs font-medium w-24">Country</th>
                           <th className="p-2 text-left text-xs font-medium w-24">Total Cost</th>
@@ -1998,6 +2030,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <Select
+                                value={item.workingDaysPerWeek?.toString() || '5'}
+                                onValueChange={(value) => updateBauItem(item.id, 'workingDaysPerWeek', Number(value))}
+                              >
+                                <SelectTrigger className="min-w-[70px] text-xs">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {[0, 1, 2, 3, 4, 5, 6, 7].map((days) => (
+                                    <SelectItem key={days} value={days.toString()}>
+                                      {days}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            </td>
+                            <td className="p-2 text-xs">
+                              <Select
                                 value={item.location || ''}
                                 onValueChange={(value) => updateBauItem(item.id, 'location', value)}
                               >
@@ -2032,7 +2081,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1))}
+                                {formatCurrency((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * (item.duration || 12) * (item.quantity || 1))}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -2093,7 +2142,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       BAU Items: {bauItems.length} | 
-                      Total Cost: {formatCurrency(bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0))}
+                      Total Cost: {formatCurrency(bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * (item.duration || 12) * (item.quantity || 1)), 0))}
                     </div>
                     <Button 
                       onClick={() => handleSave(false, false)}
@@ -2112,8 +2161,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <div className="text-sm font-medium">
                   <strong>TCO 5 yrs:</strong> All Items: {bomItems.length + consultingItems.length + bauItems.length + licenseItems.length} | 
                   Total Cost: {formatCurrency(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
-                              consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0) +
-                              bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0) +
+                              consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * (item.duration || 12) * (item.quantity || 1)), 0) +
+                              bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * (item.duration || 12) * (item.quantity || 1)), 0) +
                               licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0))}
                 </div>
               </div>
