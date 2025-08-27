@@ -328,6 +328,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       // Debug: Log the state of consulting items after loading
       console.log('Consulting items loaded from database:', consulting.map(item => ({ id: item.id, location: item.location, country: item.country })));
+      console.log('Raw consulting item 3:', consulting.find(item => item.id === 'consulting-3'));
     }
   }, [bom]);
 
