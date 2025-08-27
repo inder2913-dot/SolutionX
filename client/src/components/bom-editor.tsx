@@ -69,6 +69,63 @@ const DESCRIPTIONS = [
   'ITO - IMS - Project Coordination'
 ];
 
+const CURRENCIES = [
+  { code: 'USD', symbol: '$', name: 'US Dollar' },
+  { code: 'EUR', symbol: '€', name: 'Euro' },
+  { code: 'GBP', symbol: '£', name: 'British Pound' },
+  { code: 'JPY', symbol: '¥', name: 'Japanese Yen' },
+  { code: 'CAD', symbol: 'C$', name: 'Canadian Dollar' },
+  { code: 'AUD', symbol: 'A$', name: 'Australian Dollar' },
+  { code: 'CHF', symbol: 'Fr.', name: 'Swiss Franc' },
+  { code: 'CNY', symbol: '¥', name: 'Chinese Yuan' },
+  { code: 'INR', symbol: '₹', name: 'Indian Rupee' },
+  { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar' },
+  { code: 'HKD', symbol: 'HK$', name: 'Hong Kong Dollar' },
+  { code: 'NOK', symbol: 'kr', name: 'Norwegian Krone' },
+  { code: 'SEK', symbol: 'kr', name: 'Swedish Krona' },
+  { code: 'DKK', symbol: 'kr', name: 'Danish Krone' },
+  { code: 'PLN', symbol: 'zł', name: 'Polish Zloty' },
+  { code: 'CZK', symbol: 'Kč', name: 'Czech Koruna' },
+  { code: 'HUF', symbol: 'Ft', name: 'Hungarian Forint' },
+  { code: 'RON', symbol: 'lei', name: 'Romanian Leu' },
+  { code: 'BGN', symbol: 'лв', name: 'Bulgarian Lev' },
+  { code: 'HRK', symbol: 'kn', name: 'Croatian Kuna' },
+  { code: 'RSD', symbol: 'дин', name: 'Serbian Dinar' },
+  { code: 'TRY', symbol: '₺', name: 'Turkish Lira' },
+  { code: 'RUB', symbol: '₽', name: 'Russian Ruble' },
+  { code: 'UAH', symbol: '₴', name: 'Ukrainian Hryvnia' },
+  { code: 'BRL', symbol: 'R$', name: 'Brazilian Real' },
+  { code: 'MXN', symbol: '$', name: 'Mexican Peso' },
+  { code: 'ARS', symbol: '$', name: 'Argentine Peso' },
+  { code: 'CLP', symbol: '$', name: 'Chilean Peso' },
+  { code: 'COP', symbol: '$', name: 'Colombian Peso' },
+  { code: 'PEN', symbol: 'S/', name: 'Peruvian Sol' },
+  { code: 'ZAR', symbol: 'R', name: 'South African Rand' },
+  { code: 'EGP', symbol: '£', name: 'Egyptian Pound' },
+  { code: 'NGN', symbol: '₦', name: 'Nigerian Naira' },
+  { code: 'GHS', symbol: '₵', name: 'Ghanaian Cedi' },
+  { code: 'KES', symbol: 'KSh', name: 'Kenyan Shilling' },
+  { code: 'MAD', symbol: 'د.م.', name: 'Moroccan Dirham' },
+  { code: 'TND', symbol: 'د.ت', name: 'Tunisian Dinar' },
+  { code: 'AED', symbol: 'د.إ', name: 'UAE Dirham' },
+  { code: 'SAR', symbol: '﷼', name: 'Saudi Riyal' },
+  { code: 'QAR', symbol: '﷼', name: 'Qatari Riyal' },
+  { code: 'BHD', symbol: '.د.ب', name: 'Bahraini Dinar' },
+  { code: 'OMR', symbol: '﷼', name: 'Omani Rial' },
+  { code: 'KWD', symbol: 'د.ك', name: 'Kuwaiti Dinar' },
+  { code: 'JOD', symbol: 'د.ا', name: 'Jordanian Dinar' },
+  { code: 'LBP', symbol: '£', name: 'Lebanese Pound' },
+  { code: 'ILS', symbol: '₪', name: 'Israeli Shekel' },
+  { code: 'KRW', symbol: '₩', name: 'South Korean Won' },
+  { code: 'THB', symbol: '฿', name: 'Thai Baht' },
+  { code: 'MYR', symbol: 'RM', name: 'Malaysian Ringgit' },
+  { code: 'IDR', symbol: 'Rp', name: 'Indonesian Rupiah' },
+  { code: 'PHP', symbol: '₱', name: 'Philippine Peso' },
+  { code: 'VND', symbol: '₫', name: 'Vietnamese Dong' },
+  { code: 'TWD', symbol: 'NT$', name: 'Taiwan Dollar' },
+  { code: 'NZD', symbol: 'NZ$', name: 'New Zealand Dollar' }
+];
+
 interface ComboboxProps {
   value: string;
   onChange: (value: string) => void;
@@ -158,6 +215,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const [licenseItems, setLicenseItems] = useState<any[]>([]);
   const [bomName, setBomName] = useState('');
   const [bomDescription, setBomDescription] = useState('');
+  const [selectedCurrency, setSelectedCurrency] = useState(CURRENCIES[0]); // Default to USD
   
   // Configuration state
   const [config, setConfig] = useState({
@@ -314,10 +372,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       item: '',
       description: '',
       quantity: 1,
-      unit: '',
       unitCost: 0,
       totalCost: 0,
-      vendor: '',
       notes: ''
     };
     setLicenseItems([...licenseItems, newItem]);
@@ -678,24 +734,46 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
               </div>
             </div>
             
-            <div className="flex gap-2">
-              <Button 
-                variant="outline" 
-                onClick={() => handleSave(false)}
-                disabled={updateBomMutation.isPending}
-                data-testid="button-save-current"
-              >
-                <Save className="w-4 h-4 mr-2" />
-                Save v{bom.version}
-              </Button>
-              <Button 
-                onClick={() => handleSave(true)}
-                disabled={updateBomMutation.isPending}
-                data-testid="button-save-new-version"
-              >
-                <GitBranch className="w-4 h-4 mr-2" />
-                Save as v{getNextVersion(bom.version)}
-              </Button>
+            <div className="flex items-center gap-4">
+              {/* Currency Selector */}
+              <div className="flex items-center gap-2">
+                <Label htmlFor="currency-select" className="text-sm font-medium whitespace-nowrap">Currency:</Label>
+                <Select value={selectedCurrency.code} onValueChange={(value) => {
+                  const currency = CURRENCIES.find(c => c.code === value);
+                  if (currency) setSelectedCurrency(currency);
+                }}>
+                  <SelectTrigger id="currency-select" className="w-40">
+                    <SelectValue>{selectedCurrency.symbol} {selectedCurrency.code}</SelectValue>
+                  </SelectTrigger>
+                  <SelectContent className="max-h-64 overflow-y-auto">
+                    {CURRENCIES.map((currency) => (
+                      <SelectItem key={currency.code} value={currency.code}>
+                        {currency.symbol} {currency.code} - {currency.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div className="flex gap-2">
+                <Button 
+                  variant="outline" 
+                  onClick={() => handleSave(false)}
+                  disabled={updateBomMutation.isPending}
+                  data-testid="button-save-current"
+                >
+                  <Save className="w-4 h-4 mr-2" />
+                  Save v{bom.version}
+                </Button>
+                <Button 
+                  onClick={() => handleSave(true)}
+                  disabled={updateBomMutation.isPending}
+                  data-testid="button-save-new-version"
+                >
+                  <GitBranch className="w-4 h-4 mr-2" />
+                  Save as v{getNextVersion(bom.version)}
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -1028,10 +1106,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-2 text-left text-xs font-medium">Component</th>
                           <th className="p-2 text-left text-xs font-medium">Description</th>
                           <th className="p-2 text-left text-xs font-medium">Quantity</th>
-                          <th className="p-2 text-left text-xs font-medium">Unit</th>
                           <th className="p-2 text-left text-xs font-medium">Unit Cost</th>
                           <th className="p-2 text-left text-xs font-medium">Total Cost</th>
-                          <th className="p-2 text-left text-xs font-medium">Vendor</th>
                           <th className="p-2 text-left text-xs font-medium">Notes</th>
                           <th className="p-2 text-left text-xs font-medium">Actions</th>
                         </tr>
@@ -1076,14 +1152,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <Input
-                                value={item.unit || ''}
-                                onChange={(e) => updateLicenseItem(item.id, 'unit', e.target.value)}
-                                placeholder="Unit"
-                                className="min-w-[70px] text-xs"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Input
                                 type="number"
                                 step="0.01"
                                 value={item.unitCost || 0}
@@ -1095,14 +1163,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               <div className="min-w-[100px] font-medium text-xs">
                                 ${(item.totalCost || 0).toLocaleString()}
                               </div>
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Input
-                                value={item.vendor || ''}
-                                onChange={(e) => updateLicenseItem(item.id, 'vendor', e.target.value)}
-                                placeholder="Vendor"
-                                className="min-w-[90px] text-xs"
-                              />
                             </td>
                             <td className="p-2 text-xs">
                               <Input
