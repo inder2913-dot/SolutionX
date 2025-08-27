@@ -205,6 +205,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/deals/:id/boms", async (req, res) => {
+    try {
+      const boms = await storage.getBomsByDeal(req.params.id);
+      res.json(boms);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch deal BOMs" });
+    }
+  });
+
+  app.get("/api/deals/:id/solutions", async (req, res) => {
+    try {
+      const solutions = await storage.getSolutionsByDeal(req.params.id);
+      res.json(solutions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch deal solutions" });
+    }
+  });
+
   // Stats endpoint for dashboard
   app.get("/api/stats", async (req, res) => {
     try {

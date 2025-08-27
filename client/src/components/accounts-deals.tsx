@@ -20,11 +20,13 @@ import {
   Monitor,
   Home,
   Cloud,
-  Wifi
+  Wifi,
+  ArrowRight
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { insertDealSchema } from "@shared/schema";
 import { z } from "zod";
+import DealDetail from "./deal-detail";
 
 const createDealSchema = insertDealSchema.extend({
   dealName: z.string().min(1, "Deal name is required"),
@@ -42,6 +44,7 @@ type CreateDealFormData = z.infer<typeof createDealSchema>;
 
 export default function AccountsDeals() {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [selectedDealId, setSelectedDealId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<CreateDealFormData>>({
     userBase: 0,
     deviceBase: 0,
@@ -55,7 +58,7 @@ export default function AccountsDeals() {
 
   const { data: deals = [] } = useQuery({
     queryKey: ["/api/deals"],
-  });
+  }) as { data: any[] };
 
   const createDeal = useMutation({
     mutationFn: async (data: CreateDealFormData) => {
@@ -139,6 +142,16 @@ export default function AccountsDeals() {
     "Data & Analytics",
     "Other"
   ];
+
+  // Show deal detail view if a deal is selected
+  if (selectedDealId) {
+    return (
+      <DealDetail 
+        dealId={selectedDealId} 
+        onBack={() => setSelectedDealId(null)} 
+      />
+    );
+  }
 
   return (
     <div className="space-y-6" data-testid="accounts-deals-main">
@@ -383,7 +396,12 @@ export default function AccountsDeals() {
       {/* Deals Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="deals-grid">
         {deals.map((deal: any) => (
-          <Card key={deal.id} className="hover-lift" data-testid={`deal-${deal.id}`}>
+          <Card 
+            key={deal.id} 
+            className="hover-lift cursor-pointer transition-all duration-200 hover:shadow-lg" 
+            onClick={() => setSelectedDealId(deal.id)}
+            data-testid={`deal-${deal.id}`}
+          >
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div className="flex items-center space-x-3">
@@ -395,9 +413,12 @@ export default function AccountsDeals() {
                     <p className="text-sm text-muted-foreground">{deal.clientName}</p>
                   </div>
                 </div>
-                <Badge variant={deal.status === "active" ? "default" : "secondary"}>
-                  {deal.status}
-                </Badge>
+                <div className="flex items-center gap-2">
+                  <Badge variant={deal.status === "active" ? "default" : "secondary"}>
+                    {deal.status}
+                  </Badge>
+                  <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                </div>
               </div>
             </CardHeader>
             <CardContent>

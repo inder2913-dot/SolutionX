@@ -18,6 +18,7 @@ export interface IStorage {
   getBoms(): Promise<Bom[]>;
   getBom(id: string): Promise<Bom | undefined>;
   getBomsByProject(projectId: string): Promise<Bom[]>;
+  getBomsByDeal(dealId: string): Promise<Bom[]>;
   createBom(bom: InsertBom): Promise<Bom>;
   updateBom(id: string, bom: Partial<Bom>): Promise<Bom | undefined>;
   deleteBom(id: string): Promise<boolean>;
@@ -26,6 +27,7 @@ export interface IStorage {
   getSolutions(): Promise<Solution[]>;
   getSolution(id: string): Promise<Solution | undefined>;
   getSolutionsByCategory(category: string): Promise<Solution[]>;
+  getSolutionsByDeal(dealId: string): Promise<Solution[]>;
   createSolution(solution: InsertSolution): Promise<Solution>;
   updateSolution(id: string, solution: Partial<Solution>): Promise<Solution | undefined>;
   deleteSolution(id: string): Promise<boolean>;
@@ -94,46 +96,7 @@ export class MemStorage implements IStorage {
     this.projects.set(project1.id, project1);
     this.projects.set(project2.id, project2);
 
-    // Create sample BOMs
-    const bom1: Bom = {
-      id: "bom-1",
-      name: "Cloud Migration BOM v2.1",
-      description: "AWS Infrastructure",
-      projectId: project1.id,
-      ownerId: sampleUser.id,
-      status: "approved",
-      version: "2.1",
-      items: [
-        { name: "EC2 Instances", quantity: 10, cost: 5000 },
-        { name: "RDS Database", quantity: 2, cost: 2000 },
-        { name: "Load Balancer", quantity: 1, cost: 500 },
-      ],
-      totalItems: 24,
-      createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
-      updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000),
-    };
-
-    const bom2: Bom = {
-      id: "bom-2",
-      name: "AI Analytics Platform BOM",
-      description: "Machine Learning Components",
-      projectId: project2.id,
-      ownerId: sampleUser.id,
-      status: "in_review",
-      version: "1.0",
-      items: [
-        { name: "GPU Instances", quantity: 5, cost: 8000 },
-        { name: "Data Storage", quantity: 1, cost: 1500 },
-      ],
-      totalItems: 18,
-      createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
-      updatedAt: new Date(Date.now() - 24 * 60 * 60 * 1000),
-    };
-
-    this.boms.set(bom1.id, bom1);
-    this.boms.set(bom2.id, bom2);
-
-    // Create sample deals
+    // Create sample deals first
     const deal1: Deal = {
       id: "deal-1",
       dealName: "Microsoft Azure Migration",
@@ -156,12 +119,54 @@ export class MemStorage implements IStorage {
 
     this.deals.set(deal1.id, deal1);
 
+    // Create sample BOMs
+    const bom1: Bom = {
+      id: "bom-1",
+      name: "Cloud Migration BOM v2.1",
+      description: "AWS Infrastructure",
+      projectId: project1.id,
+      dealId: deal1.id,
+      ownerId: sampleUser.id,
+      status: "approved",
+      version: "2.1",
+      items: [
+        { name: "EC2 Instances", quantity: 10, cost: 5000 },
+        { name: "RDS Database", quantity: 2, cost: 2000 },
+        { name: "Load Balancer", quantity: 1, cost: 500 },
+      ],
+      totalItems: 24,
+      createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+      updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000),
+    };
+
+    const bom2: Bom = {
+      id: "bom-2",
+      name: "AI Analytics Platform BOM",
+      description: "Machine Learning Components",
+      projectId: project2.id,
+      dealId: null,
+      ownerId: sampleUser.id,
+      status: "in_review",
+      version: "1.0",
+      items: [
+        { name: "GPU Instances", quantity: 5, cost: 8000 },
+        { name: "Data Storage", quantity: 1, cost: 1500 },
+      ],
+      totalItems: 18,
+      createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
+      updatedAt: new Date(Date.now() - 24 * 60 * 60 * 1000),
+    };
+
+    this.boms.set(bom1.id, bom1);
+    this.boms.set(bom2.id, bom2);
+
     // Create sample solutions
     const solution1: Solution = {
       id: "solution-1",
       name: "Cloud Migration Framework",
       description: "Comprehensive framework for enterprise cloud migration with automated tools and best practices.",
-      category: "Cloud Solutions",
+      category: "Solution Deck",
+      dealId: deal1.id,
       ownerId: sampleUser.id,
       status: "active",
       content: { framework: "AWS", tools: ["Terraform", "Ansible"] },
@@ -174,7 +179,8 @@ export class MemStorage implements IStorage {
       id: "solution-2",
       name: "AI Analytics Platform",
       description: "Real-time analytics platform powered by machine learning for predictive insights.",
-      category: "AI & Analytics",
+      category: "PRESTO",
+      dealId: null,
       ownerId: sampleUser.id,
       status: "in_progress",
       content: { platform: "Azure ML", models: ["regression", "classification"] },
@@ -270,6 +276,12 @@ export class MemStorage implements IStorage {
       .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
   }
 
+  async getBomsByDeal(dealId: string): Promise<Bom[]> {
+    return Array.from(this.boms.values())
+      .filter(bom => bom.dealId === dealId)
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+  }
+
   async createBom(insertBom: InsertBom): Promise<Bom> {
     const id = randomUUID();
     const now = new Date();
@@ -277,6 +289,7 @@ export class MemStorage implements IStorage {
       ...insertBom, 
       id,
       description: insertBom.description || null,
+      dealId: insertBom.dealId ?? null,
       status: insertBom.status || "draft",
       version: insertBom.version || "1.0",
       items: insertBom.items || [],
@@ -322,6 +335,12 @@ export class MemStorage implements IStorage {
       .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
   }
 
+  async getSolutionsByDeal(dealId: string): Promise<Solution[]> {
+    return Array.from(this.solutions.values())
+      .filter(solution => solution.dealId === dealId)
+      .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime());
+  }
+
   async createSolution(insertSolution: InsertSolution): Promise<Solution> {
     const id = randomUUID();
     const now = new Date();
@@ -329,6 +348,7 @@ export class MemStorage implements IStorage {
       ...insertSolution, 
       id,
       description: insertSolution.description || null,
+      dealId: insertSolution.dealId ?? null,
       status: insertSolution.status || "draft",
       content: insertSolution.content || {},
       tags: insertSolution.tags || [],
