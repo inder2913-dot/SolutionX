@@ -51,6 +51,26 @@ export const solutions = pgTable("solutions", {
   updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
 });
 
+export const deals = pgTable("deals", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  dealName: text("deal_name").notNull(),
+  clientName: text("client_name").notNull(),
+  clientLocation: text("client_location").notNull(),
+  industry: text("industry").notNull(),
+  scope: text("scope").notNull(),
+  userBase: integer("user_base").notNull(),
+  deviceBase: integer("device_base").notNull(),
+  headquarters: text("headquarters").notNull(),
+  totalSites: integer("total_sites").notNull(),
+  dedicatedSites: integer("dedicated_sites"),
+  dispatchSites: integer("dispatch_sites"),
+  remoteSites: integer("remote_sites"),
+  ownerId: varchar("owner_id").references(() => users.id).notNull(),
+  status: text("status").notNull().default("active"),
+  createdAt: timestamp("created_at").default(sql`now()`).notNull(),
+  updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
+});
+
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
   createdAt: true,
@@ -74,6 +94,12 @@ export const insertSolutionSchema = createInsertSchema(solutions).omit({
   updatedAt: true,
 });
 
+export const insertDealSchema = createInsertSchema(deals).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertProject = z.infer<typeof insertProjectSchema>;
@@ -82,3 +108,5 @@ export type InsertBom = z.infer<typeof insertBomSchema>;
 export type Bom = typeof boms.$inferSelect;
 export type InsertSolution = z.infer<typeof insertSolutionSchema>;
 export type Solution = typeof solutions.$inferSelect;
+export type InsertDeal = z.infer<typeof insertDealSchema>;
+export type Deal = typeof deals.$inferSelect;

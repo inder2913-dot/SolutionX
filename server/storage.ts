@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Project, type InsertProject, type Bom, type InsertBom, type Solution, type InsertSolution } from "@shared/schema";
+import { type User, type InsertUser, type Project, type InsertProject, type Bom, type InsertBom, type Solution, type InsertSolution, type Deal, type InsertDeal } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -29,6 +29,13 @@ export interface IStorage {
   createSolution(solution: InsertSolution): Promise<Solution>;
   updateSolution(id: string, solution: Partial<Solution>): Promise<Solution | undefined>;
   deleteSolution(id: string): Promise<boolean>;
+  
+  // Deal operations
+  getDeals(): Promise<Deal[]>;
+  getDeal(id: string): Promise<Deal | undefined>;
+  createDeal(deal: InsertDeal): Promise<Deal>;
+  updateDeal(id: string, deal: Partial<Deal>): Promise<Deal | undefined>;
+  deleteDeal(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -36,12 +43,14 @@ export class MemStorage implements IStorage {
   private projects: Map<string, Project>;
   private boms: Map<string, Bom>;
   private solutions: Map<string, Solution>;
+  private deals: Map<string, Deal>;
 
   constructor() {
     this.users = new Map();
     this.projects = new Map();
     this.boms = new Map();
     this.solutions = new Map();
+    this.deals = new Map();
     
     // Initialize with sample data
     this.initializeSampleData();
@@ -322,6 +331,51 @@ export class MemStorage implements IStorage {
 
   async deleteSolution(id: string): Promise<boolean> {
     return this.solutions.delete(id);
+  }
+
+  // Deal operations
+  async getDeals(): Promise<Deal[]> {
+    return Array.from(this.deals.values()).sort((a, b) => 
+      b.updatedAt.getTime() - a.updatedAt.getTime()
+    );
+  }
+
+  async getDeal(id: string): Promise<Deal | undefined> {
+    return this.deals.get(id);
+  }
+
+  async createDeal(insertDeal: InsertDeal): Promise<Deal> {
+    const id = randomUUID();
+    const now = new Date();
+    const deal: Deal = { 
+      ...insertDeal, 
+      id,
+      dedicatedSites: insertDeal.dedicatedSites || null,
+      dispatchSites: insertDeal.dispatchSites || null,
+      remoteSites: insertDeal.remoteSites || null,
+      status: insertDeal.status || "active",
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.deals.set(id, deal);
+    return deal;
+  }
+
+  async updateDeal(id: string, updates: Partial<Deal>): Promise<Deal | undefined> {
+    const deal = this.deals.get(id);
+    if (!deal) return undefined;
+    
+    const updatedDeal = { 
+      ...deal, 
+      ...updates, 
+      updatedAt: new Date() 
+    };
+    this.deals.set(id, updatedDeal);
+    return updatedDeal;
+  }
+
+  async deleteDeal(id: string): Promise<boolean> {
+    return this.deals.delete(id);
   }
 }
 

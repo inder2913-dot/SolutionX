@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertBomSchema, insertProjectSchema, insertSolutionSchema } from "@shared/schema";
+import { insertBomSchema, insertProjectSchema, insertSolutionSchema, insertDealSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Projects routes
@@ -170,6 +170,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Solution deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete solution" });
+    }
+  });
+
+  // Deals routes
+  app.get("/api/deals", async (req, res) => {
+    try {
+      const deals = await storage.getDeals();
+      res.json(deals);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch deals" });
+    }
+  });
+
+  app.post("/api/deals", async (req, res) => {
+    try {
+      const validatedDeal = insertDealSchema.parse(req.body);
+      const deal = await storage.createDeal(validatedDeal);
+      res.status(201).json(deal);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid deal data" });
+    }
+  });
+
+  app.get("/api/deals/:id", async (req, res) => {
+    try {
+      const deal = await storage.getDeal(req.params.id);
+      if (!deal) {
+        return res.status(404).json({ message: "Deal not found" });
+      }
+      res.json(deal);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch deal" });
     }
   });
 
