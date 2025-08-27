@@ -2076,7 +2076,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-muted-foreground">Volume</label>
+                          <label className="text-xs text-muted-foreground">Device Count</label>
                           <Input
                             type="number"
                             value={nexthinkConfig.workplaceExperienceVolume}
@@ -2105,17 +2105,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             value={nexthinkConfig.employeeEngagementUnitPrice}
                             onChange={(e) => setNexthinkConfig({...nexthinkConfig, employeeEngagementUnitPrice: Number(e.target.value)})}
                             className="mt-1"
-                            disabled
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-muted-foreground">Volume</label>
+                          <label className="text-xs text-muted-foreground">Device Count</label>
                           <Input
                             type="number"
                             value={nexthinkConfig.employeeEngagementVolume}
                             onChange={(e) => setNexthinkConfig({...nexthinkConfig, employeeEngagementVolume: Number(e.target.value)})}
                             className="mt-1"
-                            disabled
                           />
                         </div>
                         <div className="text-xs text-muted-foreground">
@@ -2139,17 +2137,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             value={nexthinkConfig.endpointAmplifyUnitPrice}
                             onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointAmplifyUnitPrice: Number(e.target.value)})}
                             className="mt-1"
-                            disabled
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-muted-foreground">Volume</label>
+                          <label className="text-xs text-muted-foreground">Device Count</label>
                           <Input
                             type="number"
                             value={nexthinkConfig.endpointAmplifyVolume}
                             onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointAmplifyVolume: Number(e.target.value)})}
                             className="mt-1"
-                            disabled
                           />
                         </div>
                         <div className="text-xs text-muted-foreground">
@@ -2171,7 +2167,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         />
                         <div className="grid grid-cols-1 gap-3">
                           <div>
-                            <label className="text-xs text-muted-foreground">Volume</label>
+                            <label className="text-xs text-muted-foreground">Device Count</label>
                             <Input
                               type="number"
                               value={nexthinkConfig.endpointExperienceCentralVolume}
@@ -2205,7 +2201,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         />
                         <div className="grid grid-cols-1 gap-3">
                           <div>
-                            <label className="text-xs text-muted-foreground">Volume</label>
+                            <label className="text-xs text-muted-foreground">Device Count</label>
                             <Input
                               type="number"
                               value={nexthinkConfig.collaborationExperienceVolume}
@@ -2243,7 +2239,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         />
                         <div className="grid grid-cols-1 gap-3">
                           <div>
-                            <label className="text-xs text-muted-foreground">Volume</label>
+                            <label className="text-xs text-muted-foreground">Device Count</label>
                             <Input
                               type="number"
                               value={nexthinkConfig.applicationExperienceVolume}
@@ -2277,7 +2273,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         />
                         <div className="grid grid-cols-1 gap-3">
                           <div>
-                            <label className="text-xs text-muted-foreground">Volume</label>
+                            <label className="text-xs text-muted-foreground">Device Count</label>
                             <Input
                               type="number"
                               value={nexthinkConfig.flowVolume}
