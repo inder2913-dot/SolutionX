@@ -1552,57 +1552,77 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsList>
 
                 <TabsContent value="license" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                      <Input
-                        value={config.licenseLabel}
-                        onChange={(e) => setConfig({...config, licenseLabel: e.target.value})}
-                        placeholder="License Unit Cost"
-                        className="text-sm font-medium mb-2"
-                      />
-                      <Input
-                        id="license-cost"
-                        type="number"
-                        step="0.01"
-                        value={config.licenseUnitCost}
-                        onChange={(e) => setConfig({...config, licenseUnitCost: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                      <span className="text-xs text-muted-foreground mt-1 block">{selectedCurrency.symbol}</span>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="border rounded-lg p-4">
+                        <Input
+                          value={config.licenseLabel}
+                          onChange={(e) => setConfig({...config, licenseLabel: e.target.value})}
+                          placeholder="License Unit Cost"
+                          className="text-sm font-medium mb-3"
+                        />
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
+                            <Input
+                              id="license-cost"
+                              type="number"
+                              step="0.01"
+                              value={config.licenseUnitCost}
+                              onChange={(e) => setConfig({...config, licenseUnitCost: Number(e.target.value)})}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs text-muted-foreground">Device Count</label>
+                            <Input
+                              type="number"
+                              value={config.deviceCount}
+                              onChange={(e) => setConfig({...config, deviceCount: Number(e.target.value)})}
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+                        <div className="mt-2 text-xs text-muted-foreground">
+                          Total: {formatCurrency(config.deviceCount * config.licenseUnitCost)}
+                        </div>
+                      </div>
                     </div>
                     
-                    <div>
-                      <Input
-                        value={config.aiLicenseLabel}
-                        onChange={(e) => setConfig({...config, aiLicenseLabel: e.target.value})}
-                        placeholder="AI License Unit Cost"
-                        className="text-sm font-medium mb-2"
-                      />
-                      <Input
-                        id="ai-license-cost"
-                        type="number"
-                        step="0.01"
-                        value={config.aiLicenseUnitCost}
-                        onChange={(e) => setConfig({...config, aiLicenseUnitCost: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                      <span className="text-xs text-muted-foreground mt-1 block">{selectedCurrency.symbol}</span>
-                    </div>
-                    
-                    <div>
-                      <Input
-                        value={config.deviceCountLabel}
-                        onChange={(e) => setConfig({...config, deviceCountLabel: e.target.value})}
-                        placeholder="Device Count"
-                        className="text-sm font-medium mb-2"
-                      />
-                      <Input
-                        id="device-count"
-                        type="number"
-                        value={config.deviceCount}
-                        onChange={(e) => setConfig({...config, deviceCount: Number(e.target.value)})}
-                        className="mt-1"
-                      />
+                    <div className="space-y-4">
+                      <div className="border rounded-lg p-4">
+                        <Input
+                          value={config.aiLicenseLabel}
+                          onChange={(e) => setConfig({...config, aiLicenseLabel: e.target.value})}
+                          placeholder="AI License Unit Cost"
+                          className="text-sm font-medium mb-3"
+                        />
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="text-xs text-muted-foreground">Unit Cost ({selectedCurrency.symbol})</label>
+                            <Input
+                              id="ai-license-cost"
+                              type="number"
+                              step="0.01"
+                              value={config.aiLicenseUnitCost}
+                              onChange={(e) => setConfig({...config, aiLicenseUnitCost: Number(e.target.value)})}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs text-muted-foreground">Device Count</label>
+                            <Input
+                              type="number"
+                              value={config.deviceCount}
+                              onChange={(e) => setConfig({...config, deviceCount: Number(e.target.value)})}
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+                        <div className="mt-2 text-xs text-muted-foreground">
+                          Total: {formatCurrency(config.deviceCount * config.aiLicenseUnitCost)}
+                        </div>
+                      </div>
                     </div>
                   </div>
                   
