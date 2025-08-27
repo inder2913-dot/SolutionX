@@ -443,12 +443,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         setSelectedCurrency(bom.currency);
       }
       if (bom.consultingLocationSettings) {
-        console.log('🔴 DATABASE LOADING - Raw values from DB:', {
-          offshore: bom.consultingLocationSettings.offshore?.workingHoursPerDay,
-          onsite: bom.consultingLocationSettings.onsite?.workingHoursPerDay
-        });
-        
-        const normalizedSettings = {
+        setConsultingLocationSettings({
           offshore: {
             country: bom.consultingLocationSettings.offshore?.country || '',
             wagesPerHour: bom.consultingLocationSettings.offshore?.wagesPerHour || 35,
@@ -459,14 +454,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
             wagesPerHour: bom.consultingLocationSettings.onsite?.wagesPerHour || 150,
             workingHoursPerDay: bom.consultingLocationSettings.onsite?.workingHoursPerDay || ''
           }
-        };
-        
-        console.log('🟢 DATABASE LOADING - Normalized values:', {
-          offshore: normalizedSettings.offshore.workingHoursPerDay,
-          onsite: normalizedSettings.onsite.workingHoursPerDay
         });
-        
-        setConsultingLocationSettings(normalizedSettings);
       }
       if (bom.bauLocationSettings) {
         setBauLocationSettings({
@@ -871,10 +859,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to update existing BOM items
   const applyTDxConfiguration = () => {
-    console.log('🟢 BEFORE Apply - Config values:', {
-      offshore: consultingLocationSettings.offshore.workingHoursPerDay,
-      onsite: consultingLocationSettings.onsite.workingHoursPerDay
-    });
     // Update existing Consulting items with location settings
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
@@ -925,10 +909,33 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       return updatedItem;
     }));
 
-    // Configuration applied - save manually to persist changes
-    toast({
-      title: "Configuration Applied",
-      description: "Working hours updated in BOM items. Click Save to persist changes.",
+    // Configuration applied - automatically save to persist changes
+    const bomData = {
+      id: bomId,
+      name: bomName,
+      description: bomDescription,
+      items: [...consultingItems, ...bauItems, ...licenseItems, ...bomItems],
+      consultingItems,
+      bauItems,
+      licenseItems,
+      config,
+      selectedSolution,
+      nexthinkConfig,
+      currency: selectedCurrency,
+      consultingLocationSettings,
+      bauLocationSettings,
+      manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
+      manuallyOverriddenWages: Array.from(manuallyOverriddenWages)
+    };
+    
+    // Automatically save to database
+    updateBomMutation.mutate({ bomData, asNewVersion: false }, {
+      onSuccess: () => {
+        toast({
+          title: "Configuration Applied & Saved",
+          description: "Working hours configuration has been applied and saved successfully!",
+        });
+      }
     });
   };
 
@@ -1819,13 +1826,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={consultingLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => {
-                              console.log('🔵 OFFSHORE INPUT changed to:', e.target.value);
-                              setConsultingLocationSettings({
-                                ...consultingLocationSettings,
-                                offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: e.target.value }
-                              });
-                            }}
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: e.target.value }
+                            })}
                             className="mt-1"
                             placeholder=""
                           />
@@ -1877,13 +1881,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={consultingLocationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => {
-                              console.log('🟣 ONSITE INPUT changed to:', e.target.value);
-                              setConsultingLocationSettings({
-                                ...consultingLocationSettings,
-                                onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: e.target.value }
-                              });
-                            }}
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: e.target.value }
+                            })}
                             className="mt-1"
                             placeholder=""
                           />
