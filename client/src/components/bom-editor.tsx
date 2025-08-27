@@ -503,7 +503,13 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const updateConsultingItem = (id: string, field: string, value: any) => {
     // Mark item as manually overridden if country is being changed
     if (field === 'country') {
-      setManuallyOverriddenItems(prev => new Set(prev).add(id));
+      console.log('Marking consulting item as manually overridden:', id);
+      setManuallyOverriddenItems(prev => {
+        const newSet = new Set(prev);
+        newSet.add(id);
+        console.log('Updated manuallyOverriddenItems:', Array.from(newSet));
+        return newSet;
+      });
     }
     
     setConsultingItems(items => items.map(item => {
@@ -530,7 +536,13 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const updateBauItem = (id: string, field: string, value: any) => {
     // Mark item as manually overridden if country is being changed
     if (field === 'country') {
-      setManuallyOverriddenItems(prev => new Set(prev).add(id));
+      console.log('Marking BAU item as manually overridden:', id);
+      setManuallyOverriddenItems(prev => {
+        const newSet = new Set(prev);
+        newSet.add(id);
+        console.log('Updated manuallyOverriddenItems for BAU:', Array.from(newSet));
+        return newSet;
+      });
     }
     
     setBauItems(items => items.map(item => {
@@ -864,6 +876,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       locationSettings: locationSettings,
       manuallyOverriddenItems: Array.from(manuallyOverriddenItems)
     };
+    console.log('Saving BOM with manuallyOverriddenItems:', Array.from(manuallyOverriddenItems));
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
 
