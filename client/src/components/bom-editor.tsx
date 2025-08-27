@@ -171,6 +171,20 @@ const convertDurationToWeeks = (duration: number, durationUnit: string): number 
   }
 };
 
+// Helper function to convert duration to years for license cost calculations
+const convertDurationToYears = (duration: number, durationUnit: string): number => {
+  switch (durationUnit) {
+    case 'Weeks':
+      return duration / 52; // Convert weeks to years
+    case 'Months':
+      return duration / 12; // Convert months to years
+    case 'Years':
+      return duration; // Already in years
+    default:
+      return duration; // Default to years if unit is not recognized
+  }
+};
+
 interface ComboboxProps {
   value: string;
   onChange: (value: string) => void;
@@ -1637,7 +1651,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <tr>
                           <th className="p-2 text-left text-xs font-medium">Category</th>
                           <th className="p-2 text-left text-xs font-medium">Quantity</th>
-                          <th className="p-2 text-left text-xs font-medium">Unit Cost</th>
+                          <th className="p-2 text-left text-xs font-medium">Cost/Year</th>
                           <th className="p-2 text-left text-xs font-medium">Duration</th>
                           <th className="p-2 text-left text-xs font-medium">Duration Unit</th>
                           <th className="p-2 text-left text-xs font-medium">One-Time</th>
@@ -1713,7 +1727,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                {formatCurrency(item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Months'))}
+                                {formatCurrency(item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToYears(item.duration || 12, item.durationUnit || 'Months'))}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -1743,7 +1757,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       License Items: {licenseItems.length} | 
-                      Total Cost: {formatCurrency(licenseItems.reduce((sum, item) => sum + (item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Months')), 0))}
+                      Total Cost: {formatCurrency(licenseItems.reduce((sum, item) => sum + (item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToYears(item.duration || 12, item.durationUnit || 'Months')), 0))}
                     </div>
                     <Button 
                       onClick={() => handleSave(false, false)}
@@ -2198,7 +2212,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   Total Cost: {formatCurrency(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
                               consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0) +
                               bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0) +
-                              licenseItems.reduce((sum, item) => sum + (item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Months')), 0))}
+                              licenseItems.reduce((sum, item) => sum + (item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToYears(item.duration || 12, item.durationUnit || 'Months')), 0))}
                 </div>
               </div>
             </CardContent>
