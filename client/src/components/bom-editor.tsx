@@ -825,10 +825,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to update existing BOM items
   const applyTDxConfiguration = () => {
-    console.log('DEBUG: Configuration values:', {
-      offshore: consultingLocationSettings.offshore.workingHoursPerDay,
-      onsite: consultingLocationSettings.onsite.workingHoursPerDay
-    });
     // Update existing Consulting items with location settings
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
@@ -1773,9 +1769,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={consultingLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => setBauLocationSettings({
-                              ...bauLocationSettings,
-                              offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder=""
