@@ -734,9 +734,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   };
 
   // Calculate totals from detailed tabs for Overall BOM
-  const consultingTotal = consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0);
-  const bauTotal = bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0);
-  const licenseTotal = licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0);
+  const consultingTotal = consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0);
+  const bauTotal = bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.workingDaysPerWeek || 5) * convertDurationToWeeks(item.duration || 12, item.durationUnit || 'Weeks') * (item.quantity || 1)), 0);
+  const licenseTotal = licenseItems.reduce((sum, item) => sum + (item.isOneTime ? (item.quantity || 1) * (item.unitCost || 0) : (item.quantity || 1) * (item.unitCost || 0) * convertDurationToYears(item.duration || 12, item.durationUnit || 'Months')), 0);
 
   // Auto-populate items based on configuration
   const generateItemsFromConfig = () => {
@@ -1612,26 +1612,35 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         </tr>
                       </thead>
                       <tbody>
-                        {bomItems.map((item) => (
-                          <tr key={item.id} className="border-t">
-                            <td className="p-2 text-xs">{item.category}</td>
-                            <td className="p-2 text-xs font-medium">
-                              {formatCurrency(item.totalCost || 0)}
-                            </td>
-                            <td className="p-2 text-xs">{item.notes}</td>
-                          </tr>
-                        ))}
+                        <tr className="border-t">
+                          <td className="p-2 text-xs">License Cost</td>
+                          <td className="p-2 text-xs font-medium">
+                            {formatCurrency(licenseTotal)}
+                          </td>
+                          <td className="p-2 text-xs">See License cost tab for details</td>
+                        </tr>
+                        <tr className="border-t">
+                          <td className="p-2 text-xs">Consulting, Governance and Implementation</td>
+                          <td className="p-2 text-xs font-medium">
+                            {formatCurrency(consultingTotal)}
+                          </td>
+                          <td className="p-2 text-xs">See Consulting tab for details</td>
+                        </tr>
+                        <tr className="border-t">
+                          <td className="p-2 text-xs">BAU</td>
+                          <td className="p-2 text-xs font-medium">
+                            {formatCurrency(bauTotal)}
+                          </td>
+                          <td className="p-2 text-xs">See BAU tab for details</td>
+                        </tr>
                       </tbody>
                     </table>
                   </div>
 
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
-                      Overall Items: {bomItems.length} | 
-                      Total Cost: {formatCurrency(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0))}
-                      <div className="text-xs mt-1 text-green-600">
-                        Includes License Total: {formatCurrency(licenseTotal)} | Consulting Total: {formatCurrency(consultingTotal)} | BAU Total: {formatCurrency(bauTotal)}
-                      </div>
+                      Overall Items: {licenseItems.length + consultingItems.length + bauItems.length} | 
+                      Total Cost: {formatCurrency(licenseTotal + consultingTotal + bauTotal)}
                     </div>
                   </div>
                 </TabsContent>
