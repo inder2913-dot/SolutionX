@@ -506,10 +506,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           const shouldUpdate = item.location && !item.country && !manuallyOverriddenItems.has(item.id);
           if (shouldUpdate) {
             const newItem = { ...item };
-            if (item.location === 'Offshore' && locationSettings.offshore.country) {
-              newItem.country = locationSettings.offshore.country;
-            } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
-              newItem.country = locationSettings.onsite.country;
+            if (item.location === 'Offshore' && consultingLocationSettings.offshore.country) {
+              newItem.country = consultingLocationSettings.offshore.country;
+            } else if (item.location === 'Onsite' && consultingLocationSettings.onsite.country) {
+              newItem.country = consultingLocationSettings.onsite.country;
             }
             return newItem;
           }
@@ -521,10 +521,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       setConsultingItems(items => items.map(item => {
         if (item.location && !item.wagesPerHour && !manuallyOverriddenWages.has(item.id)) {
           const newItem = { ...item };
-          if (item.location === 'Offshore' && locationSettings.offshore.wagesPerHour) {
-            newItem.wagesPerHour = locationSettings.offshore.wagesPerHour;
-          } else if (item.location === 'Onsite' && locationSettings.onsite.wagesPerHour) {
-            newItem.wagesPerHour = locationSettings.onsite.wagesPerHour;
+          if (item.location === 'Offshore' && consultingLocationSettings.offshore.wagesPerHour) {
+            newItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
+          } else if (item.location === 'Onsite' && consultingLocationSettings.onsite.wagesPerHour) {
+            newItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
           }
           return newItem;
         }
@@ -534,10 +534,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       setBauItems(items => items.map(item => {
         if (item.location && !item.country && !manuallyOverriddenItems.has(item.id)) {
           const newItem = { ...item };
-          if (item.location === 'Offshore' && locationSettings.offshore.country) {
-            newItem.country = locationSettings.offshore.country;
-          } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
-            newItem.country = locationSettings.onsite.country;
+          if (item.location === 'Offshore' && bauLocationSettings.offshore.country) {
+            newItem.country = bauLocationSettings.offshore.country;
+          } else if (item.location === 'Onsite' && bauLocationSettings.onsite.country) {
+            newItem.country = bauLocationSettings.onsite.country;
           }
           return newItem;
         }
@@ -547,10 +547,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       setBauItems(items => items.map(item => {
         if (item.location && !item.wagesPerHour && !manuallyOverriddenWages.has(item.id)) {
           const newItem = { ...item };
-          if (item.location === 'Offshore' && locationSettings.offshore.wagesPerHour) {
-            newItem.wagesPerHour = locationSettings.offshore.wagesPerHour;
-          } else if (item.location === 'Onsite' && locationSettings.onsite.wagesPerHour) {
-            newItem.wagesPerHour = locationSettings.onsite.wagesPerHour;
+          if (item.location === 'Offshore' && bauLocationSettings.offshore.wagesPerHour) {
+            newItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
+          } else if (item.location === 'Onsite' && bauLocationSettings.onsite.wagesPerHour) {
+            newItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
           }
           return newItem;
         }
@@ -1373,7 +1373,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       items: allItems,
       totalItems: allItems.length,
       currency: selectedCurrency,
-      locationSettings: locationSettings,
+      consultingLocationSettings: consultingLocationSettings,
+      bauLocationSettings: bauLocationSettings,
       manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
       manuallyOverriddenWages: Array.from(manuallyOverriddenWages),
       // Save separate item arrays to preserve structure
@@ -1850,7 +1851,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.01"
                             value={locationSettings.offshore.wagesPerHour}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
                             })}
@@ -1864,7 +1865,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={locationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
@@ -1882,7 +1883,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-green-700">Country</Label>
                           <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                            handleLocationSettingsChange({
+                            setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, country: value }
                             });
@@ -1905,7 +1906,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.01"
                             value={locationSettings.onsite.wagesPerHour}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
                             })}
@@ -1919,7 +1920,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={locationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
@@ -1941,7 +1942,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-blue-700">Country</Label>
                           <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                            handleLocationSettingsChange({
+                            setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, country: value }
                             });
@@ -1964,7 +1965,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.01"
                             value={locationSettings.offshore.wagesPerHour}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
                             })}
@@ -1978,7 +1979,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={locationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
@@ -1996,7 +1997,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-green-700">Country</Label>
                           <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                            handleLocationSettingsChange({
+                            setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, country: value }
                             });
@@ -2019,7 +2020,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.01"
                             value={locationSettings.onsite.wagesPerHour}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
                             })}
@@ -2033,7 +2034,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={locationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
@@ -2382,7 +2383,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-blue-700">Country</Label>
                           <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                            handleLocationSettingsChange({
+                            setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, country: value }
                             });
@@ -2405,7 +2406,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.01"
                             value={locationSettings.offshore.wagesPerHour}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
                             })}
@@ -2419,7 +2420,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={locationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
@@ -2437,7 +2438,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-green-700">Country</Label>
                           <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                            handleLocationSettingsChange({
+                            setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, country: value }
                             });
@@ -2460,7 +2461,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.01"
                             value={locationSettings.onsite.wagesPerHour}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
                             })}
@@ -2474,7 +2475,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={locationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
@@ -2496,7 +2497,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-blue-700">Country</Label>
                           <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                            handleLocationSettingsChange({
+                            setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, country: value }
                             });
@@ -2519,7 +2520,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.01"
                             value={locationSettings.offshore.wagesPerHour}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
                             })}
@@ -2533,7 +2534,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={locationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
@@ -2551,7 +2552,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-green-700">Country</Label>
                           <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                            handleLocationSettingsChange({
+                            setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, country: value }
                             });
@@ -2574,7 +2575,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.01"
                             value={locationSettings.onsite.wagesPerHour}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
                             })}
@@ -2588,7 +2589,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             type="number"
                             step="0.5"
                             value={locationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => handleLocationSettingsChange({
+                            onChange={(e) => setConsultingLocationSettings({
                               ...locationSettings,
                               onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
