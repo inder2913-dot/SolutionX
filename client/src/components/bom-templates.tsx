@@ -571,9 +571,9 @@ export default function BOMTemplates() {
                 const bomData = {
                   name: `${selectedTemplate.name} - BOM`,
                   description: `Generated from ${selectedTemplate.name} template with TDx configuration`,
-                  projectId: "project-1",
+                  projectId: "c7abad65-b7ac-4982-969a-123216ab8c35",
                   dealId: dealName,
-                  ownerId: "user-1",
+                  ownerId: "03028991-ba1b-4856-9376-803a1372921f",
                   status: "draft",
                   version: "1.0",
                   items: tdxData.map(row => ({

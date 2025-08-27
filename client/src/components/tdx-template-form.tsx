@@ -70,7 +70,7 @@ export default function TdxTemplateForm({ dealId, onSave, onCancel }: TdxTemplat
       licenseType: "None",
       unitCost: 8000,
       totalCost: 16000,
-      notes: ""
+      notes: "Notes"
     },
     {
       id: "2", 
@@ -84,7 +84,7 @@ export default function TdxTemplateForm({ dealId, onSave, onCancel }: TdxTemplat
       licenseType: "Development License",
       unitCost: 7500,
       totalCost: 120000,
-      notes: ""
+      notes: "Notes"
     }
   ]);
 
@@ -103,7 +103,7 @@ export default function TdxTemplateForm({ dealId, onSave, onCancel }: TdxTemplat
       licenseType: "None",
       unitCost: 0,
       totalCost: 0,
-      notes: ""
+      notes: "Notes"
     };
     setRows([...rows, newRow]);
   };
