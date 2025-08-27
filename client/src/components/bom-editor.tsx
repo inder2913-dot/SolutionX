@@ -806,6 +806,86 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       return updatedItems;
     });
+
+    // Generate Consulting items based on location settings
+    const nexthinkConsultingItems = [];
+    if (locationSettings.offshore.country) {
+      nexthinkConsultingItems.push({
+        id: `consulting-nexthink-offshore-${Date.now()}`,
+        category: "Consulting - Implementation",
+        item: "Nexthink Implementation (Offshore)",
+        description: '',
+        location: "Offshore",
+        country: locationSettings.offshore.country,
+        quantity: 1,
+        wagesPerHour: locationSettings.offshore.wagesPerHour,
+        workingHoursPerDay: locationSettings.offshore.workingHoursPerDay || 8,
+        workingDaysPerWeek: 5,
+        duration: 16,
+        durationUnit: "Weeks" as const,
+        notes: 'Implementation and setup services'
+      });
+    }
+    
+    if (locationSettings.onsite.country) {
+      nexthinkConsultingItems.push({
+        id: `consulting-nexthink-onsite-${Date.now() + 1}`,
+        category: "Consulting - Implementation",
+        item: "Nexthink Implementation (Onsite)",
+        description: '',
+        location: "Onsite",
+        country: locationSettings.onsite.country,
+        quantity: 1,
+        wagesPerHour: locationSettings.onsite.wagesPerHour,
+        workingHoursPerDay: locationSettings.onsite.workingHoursPerDay || 8,
+        workingDaysPerWeek: 5,
+        duration: 10,
+        durationUnit: "Weeks" as const,
+        notes: 'On-site implementation and training'
+      });
+    }
+    
+    setConsultingItems(nexthinkConsultingItems);
+
+    // Generate BAU items based on location settings
+    const nexthinkBauItems = [];
+    if (locationSettings.offshore.country) {
+      nexthinkBauItems.push({
+        id: `bau-nexthink-offshore-${Date.now()}`,
+        category: "BAU - Support",
+        item: "Nexthink Ongoing Support (Offshore)",
+        description: '',
+        location: "Offshore",
+        country: locationSettings.offshore.country,
+        quantity: 1,
+        wagesPerHour: locationSettings.offshore.wagesPerHour,
+        workingHoursPerDay: locationSettings.offshore.workingHoursPerDay || 8,
+        workingDaysPerWeek: 5,
+        duration: 12,
+        durationUnit: "Months" as const,
+        notes: 'Ongoing maintenance and support'
+      });
+    }
+    
+    if (locationSettings.onsite.country) {
+      nexthinkBauItems.push({
+        id: `bau-nexthink-onsite-${Date.now() + 1}`,
+        category: "BAU - Support",
+        item: "Nexthink Ongoing Support (Onsite)",
+        description: '',
+        location: "Onsite",
+        country: locationSettings.onsite.country,
+        quantity: 1,
+        wagesPerHour: locationSettings.onsite.wagesPerHour,
+        workingHoursPerDay: locationSettings.onsite.workingHoursPerDay || 8,
+        workingDaysPerWeek: 5,
+        duration: 12,
+        durationUnit: "Months" as const,
+        notes: 'On-site support and maintenance'
+      });
+    }
+    
+    setBauItems(nexthinkBauItems);
   };
 
   // Apply TDx Configuration to populate BOM items
@@ -857,6 +937,86 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     ];
     
     setLicenseItems(systrackLicenseItems);
+
+    // Generate Consulting items based on location settings
+    const systrackConsultingItems = [];
+    if (locationSettings.offshore.country) {
+      systrackConsultingItems.push({
+        id: `consulting-systrack-offshore-${Date.now()}`,
+        category: "Consulting - Implementation",
+        item: "Systrack Implementation (Offshore)",
+        description: '',
+        location: "Offshore",
+        country: locationSettings.offshore.country,
+        quantity: 1,
+        wagesPerHour: locationSettings.offshore.wagesPerHour,
+        workingHoursPerDay: locationSettings.offshore.workingHoursPerDay || 8,
+        workingDaysPerWeek: 5,
+        duration: 12,
+        durationUnit: "Weeks" as const,
+        notes: 'Implementation and setup services'
+      });
+    }
+    
+    if (locationSettings.onsite.country) {
+      systrackConsultingItems.push({
+        id: `consulting-systrack-onsite-${Date.now() + 1}`,
+        category: "Consulting - Implementation",
+        item: "Systrack Implementation (Onsite)",
+        description: '',
+        location: "Onsite",
+        country: locationSettings.onsite.country,
+        quantity: 1,
+        wagesPerHour: locationSettings.onsite.wagesPerHour,
+        workingHoursPerDay: locationSettings.onsite.workingHoursPerDay || 8,
+        workingDaysPerWeek: 5,
+        duration: 8,
+        durationUnit: "Weeks" as const,
+        notes: 'On-site implementation and training'
+      });
+    }
+    
+    setConsultingItems(systrackConsultingItems);
+
+    // Generate BAU items based on location settings
+    const systrackBauItems = [];
+    if (locationSettings.offshore.country) {
+      systrackBauItems.push({
+        id: `bau-systrack-offshore-${Date.now()}`,
+        category: "BAU - Support",
+        item: "Systrack Ongoing Support (Offshore)",
+        description: '',
+        location: "Offshore",
+        country: locationSettings.offshore.country,
+        quantity: 1,
+        wagesPerHour: locationSettings.offshore.wagesPerHour,
+        workingHoursPerDay: locationSettings.offshore.workingHoursPerDay || 8,
+        workingDaysPerWeek: 5,
+        duration: 12,
+        durationUnit: "Months" as const,
+        notes: 'Ongoing maintenance and support'
+      });
+    }
+    
+    if (locationSettings.onsite.country) {
+      systrackBauItems.push({
+        id: `bau-systrack-onsite-${Date.now() + 1}`,
+        category: "BAU - Support",
+        item: "Systrack Ongoing Support (Onsite)",
+        description: '',
+        location: "Onsite",
+        country: locationSettings.onsite.country,
+        quantity: 1,
+        wagesPerHour: locationSettings.onsite.wagesPerHour,
+        workingHoursPerDay: locationSettings.onsite.workingHoursPerDay || 8,
+        workingDaysPerWeek: 5,
+        duration: 12,
+        durationUnit: "Months" as const,
+        notes: 'On-site support and maintenance'
+      });
+    }
+    
+    setBauItems(systrackBauItems);
   };
 
   const updateOverallItem = (id: string, field: string, value: any) => {
