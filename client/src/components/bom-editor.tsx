@@ -776,7 +776,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay || 8;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay ?? 8;
       }
       
       // Apply onsite settings to onsite items
@@ -785,7 +785,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.onsite.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
-        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay || 8;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay ?? 8;
       }
       
       return updatedItem;
@@ -801,7 +801,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay || 8;
+        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay ?? 8;
       }
       
       // Apply onsite settings to onsite items
@@ -810,7 +810,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.onsite.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
-        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay || 8;
+        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay ?? 8;
       }
       
       return updatedItem;
@@ -829,7 +829,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay || 8;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay ?? 8;
       }
       
       // Apply onsite settings to onsite items
@@ -838,7 +838,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.onsite.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
-        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay || 8;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay ?? 8;
       }
       
       return updatedItem;
@@ -854,7 +854,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay || 8;
+        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay ?? 8;
       }
       
       // Apply onsite settings to onsite items
@@ -863,7 +863,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = bauLocationSettings.onsite.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
-        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay || 8;
+        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay ?? 8;
       }
       
       return updatedItem;
