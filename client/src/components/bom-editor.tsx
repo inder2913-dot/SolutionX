@@ -1156,13 +1156,17 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
-                                type="number"
-                                step="0.01"
-                                value={item.unitCost || 0}
-                                onChange={(e) => updateLicenseItem(item.id, 'unitCost', Number(e.target.value))}
-                                className="min-w-[90px] text-xs"
-                              />
+                              <div className="flex items-center gap-1">
+                                <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                                <Input
+                                  type="number"
+                                  step="0.01"
+                                  value={item.unitCost || 0}
+                                  onChange={(e) => updateLicenseItem(item.id, 'unitCost', Number(e.target.value))}
+                                  className="min-w-[80px] text-xs"
+                                />
+                                <span className="text-xs text-muted-foreground">{selectedCurrency.code}</span>
+                              </div>
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
