@@ -385,6 +385,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   // Initialize form data when BOM loads
   useEffect(() => {
     if (bom) {
+      console.log('Full BOM data received:', bom);
       // First restore configuration before items
       if (bom.config) {
         setConfig(bom.config);
@@ -445,10 +446,14 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       if (bom.consultingLocationSettings) {
         console.log('Loading consulting settings:', bom.consultingLocationSettings);
         setConsultingLocationSettings(bom.consultingLocationSettings);
+      } else {
+        console.log('No consultingLocationSettings found in BOM');
       }
       if (bom.bauLocationSettings) {
         console.log('Loading BAU settings:', bom.bauLocationSettings);
         setBauLocationSettings(bom.bauLocationSettings);
+      } else {
+        console.log('No bauLocationSettings found in BOM');
       }
       // For backward compatibility with old BOMs
       if (bom.locationSettings) {
@@ -1287,6 +1292,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         nexthinkConfig
       }
     };
+    console.log('Saving BOM with consulting settings:', consultingLocationSettings);
+    console.log('Saving BOM with BAU settings:', bauLocationSettings);
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
 
