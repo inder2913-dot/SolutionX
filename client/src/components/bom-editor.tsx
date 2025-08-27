@@ -309,6 +309,16 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       setLicenseItems(license);
       setBomName(bom.name || '');
       setBomDescription(bom.description || '');
+      
+      // Restore currency settings if saved
+      if (bom.currency) {
+        setSelectedCurrency(bom.currency);
+      }
+      
+      // Restore location settings if saved
+      if (bom.locationSettings) {
+        setLocationSettings(bom.locationSettings);
+      }
     }
   }, [bom]);
 
@@ -757,7 +767,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       name: bomName,
       description: bomDescription,
       items: allItems,
-      totalItems: allItems.length
+      totalItems: allItems.length,
+      currency: selectedCurrency,
+      locationSettings: locationSettings
     };
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
@@ -927,10 +939,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   variant="outline" 
                   onClick={() => handleSave(false, false)}
                   disabled={updateBomMutation.isPending}
-                  data-testid="button-only-save"
+                  data-testid="button-save"
                 >
                   <Save className="w-4 h-4 mr-2" />
-                  Only Save
+                  Save
                 </Button>
                 
                 <DropdownMenu>
