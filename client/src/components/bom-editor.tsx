@@ -339,12 +339,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   // Track which items have been manually overridden
   const [manuallyOverriddenItems, setManuallyOverriddenItems] = useState<Set<string>>(new Set());
 
-  // Initial population when BOM loads - only fill empty countries, preserve database values
+  // Initial population when BOM loads - only fill empty countries, preserve database values and manual overrides
   useEffect(() => {
     if (bom && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
-      // Only populate items that have location but no country (don't override existing values)
+      // Only populate items that have location but no country AND aren't manually overridden
       setConsultingItems(items => items.map(item => {
-        if (item.location && !item.country) {
+        if (item.location && !item.country && !manuallyOverriddenItems.has(item.id)) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
@@ -353,11 +353,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           }
           return newItem;
         }
-        return item; // Keep existing country values
+        return item; // Keep existing country values and manual overrides
       }));
       
       setBauItems(items => items.map(item => {
-        if (item.location && !item.country) {
+        if (item.location && !item.country && !manuallyOverriddenItems.has(item.id)) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
@@ -366,10 +366,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           }
           return newItem;
         }
-        return item; // Keep existing country values
+        return item; // Keep existing country values and manual overrides
       }));
     }
-  }, [bom, locationSettings]); // Only run when BOM or location settings first load
+  }, [bom, locationSettings, manuallyOverriddenItems]); // Include manuallyOverriddenItems in dependencies
 
   // Handle user changes to global location settings
   const handleLocationSettingsChange = (newSettings: any) => {
