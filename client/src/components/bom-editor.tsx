@@ -297,6 +297,19 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   };
   
   // Configuration state
+  const [selectedSolution, setSelectedSolution] = useState('Systrack');
+  const [nexthinkConfig, setNexthinkConfig] = useState({
+    workplaceExperienceVolume: 4000,
+    workplaceExperienceUnitPrice: 15.00,
+    endpointExperienceCentralVolume: 4000,
+    endpointExperienceCentralUnitPrice: 3.15,
+    collaborationExperienceVolume: 4000,
+    collaborationExperienceUnitPrice: 2.10,
+    applicationExperienceVolume: 4000,
+    applicationExperienceUnitPrice: 2.50,
+    flowVolume: 4000,
+    flowUnitPrice: 6.00
+  });
   const [config, setConfig] = useState({
     licenseUnitCost: 10,
     aiLicenseUnitCost: 3,
@@ -658,6 +671,77 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       isOneTime: false
     };
     setLicenseItems([...licenseItems, newItem]);
+  };
+
+  // Apply Nexthink Configuration to populate BOM items
+  const applyNexthinkConfiguration = () => {
+    // Create/Update License items based on Nexthink configuration
+    const nexthinkItems = [
+      {
+        category: 'MSP Workplace Experience Bundle - Nexthink Infinity subscription - Base',
+        item: 'MSP Workplace Experience Bundle - Nexthink Infinity subscription - Base',
+        quantity: nexthinkConfig.workplaceExperienceVolume,
+        unitCost: nexthinkConfig.workplaceExperienceUnitPrice,
+        notes: 'Nexthink Base Bundle'
+      },
+      {
+        category: 'MSP Endpoint Experience Central - Nexthink Infinity Subscription',
+        item: 'MSP Endpoint Experience Central - Nexthink Infinity Subscription',
+        quantity: nexthinkConfig.endpointExperienceCentralVolume,
+        unitCost: nexthinkConfig.endpointExperienceCentralUnitPrice,
+        notes: 'Nexthink Add-on Product'
+      },
+      {
+        category: 'MSP Collaboration Experience - Nexthink Infinity Subscription',
+        item: 'MSP Collaboration Experience - Nexthink Infinity Subscription',
+        quantity: nexthinkConfig.collaborationExperienceVolume,
+        unitCost: nexthinkConfig.collaborationExperienceUnitPrice,
+        notes: 'Nexthink Add-on Product'
+      },
+      {
+        category: 'MSP Application Experience - Nexthink Infinity subscription',
+        item: 'MSP Application Experience - Nexthink Infinity subscription',
+        quantity: nexthinkConfig.applicationExperienceVolume,
+        unitCost: nexthinkConfig.applicationExperienceUnitPrice,
+        notes: 'Nexthink Add-on Product'
+      },
+      {
+        category: 'MSP Flow - Nexthink Infinity subscription',
+        item: 'MSP Flow - Nexthink Infinity subscription',
+        quantity: nexthinkConfig.flowVolume,
+        unitCost: nexthinkConfig.flowUnitPrice,
+        notes: 'Nexthink Add-on Product'
+      }
+    ];
+
+    // Replace/Update license items with Nexthink items
+    const updatedLicenseItems = [...licenseItems];
+    
+    nexthinkItems.forEach((nexthinkItem, index) => {
+      if (updatedLicenseItems.length > index) {
+        updatedLicenseItems[index] = {
+          ...updatedLicenseItems[index],
+          ...nexthinkItem,
+          id: updatedLicenseItems[index].id,
+          durationUnit: 'Years',
+          duration: 1,
+          vendor: 'Nexthink',
+          isOneTime: false
+        };
+      } else {
+        // Add new license item if needed
+        updatedLicenseItems.push({
+          id: `nexthink-${index}-${Date.now()}`,
+          ...nexthinkItem,
+          durationUnit: 'Years',
+          duration: 1,
+          vendor: 'Nexthink',
+          isOneTime: false
+        });
+      }
+    });
+    
+    setLicenseItems(updatedLicenseItems);
   };
 
   // Apply TDx Configuration to populate BOM items
@@ -1523,10 +1607,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           {/* Configuration Section */}
           <Card>
             <CardHeader>
-              <CardTitle>TDx Configuration</CardTitle>
+              <CardTitle>Solution Configuration</CardTitle>
+              <div className="mt-4">
+                <Label>Select Solution</Label>
+                <Select value={selectedSolution} onValueChange={setSelectedSolution}>
+                  <SelectTrigger className="w-full mt-2">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Systrack">Systrack</SelectItem>
+                    <SelectItem value="Nexthink">Nexthink</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </CardHeader>
             <CardContent>
-              <Tabs defaultValue="license" className="w-full">
+              {selectedSolution === 'Systrack' && (
+                <Tabs defaultValue="license" className="w-full">
                 <TabsList className="grid w-full grid-cols-3">
                   <TabsTrigger value="license">License</TabsTrigger>
                   <TabsTrigger value="consulting">Consulting</TabsTrigger>
@@ -1814,17 +1911,218 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     </p>
                   </div>
                 </TabsContent>
+                
+                <div className="flex justify-center pt-6 border-t mt-6">
+                  <Button 
+                    onClick={applyTDxConfiguration} 
+                    className="bg-blue-600 hover:bg-blue-700 text-white"
+                    data-testid="button-apply-configuration"
+                  >
+                    Apply Configuration to BOM
+                  </Button>
+                </div>
               </Tabs>
+              )}
               
-              <div className="flex justify-center pt-6 border-t mt-6">
-                <Button 
-                  onClick={applyTDxConfiguration} 
-                  className="bg-blue-600 hover:bg-blue-700 text-white"
-                  data-testid="button-apply-configuration"
-                >
-                  Apply Configuration to BOM
-                </Button>
-              </div>
+              {selectedSolution === 'Nexthink' && (
+                <div>
+                  <h3 className="text-lg font-medium mb-4">Nexthink SKUs</h3>
+                  <div className="space-y-4">
+                    
+                    <div className="border rounded-lg p-4">
+                      <h4 className="font-medium text-sm mb-3">MSP Workplace Experience Bundle - Nexthink Infinity subscription - Base</h4>
+                      <div className="grid grid-cols-3 gap-3 text-sm">
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Volume</Label>
+                          <Input 
+                            type="number" 
+                            value={nexthinkConfig.workplaceExperienceVolume} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, workplaceExperienceVolume: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Unit Price ({selectedCurrency.symbol})</Label>
+                          <Input 
+                            type="number" 
+                            step="0.01" 
+                            value={nexthinkConfig.workplaceExperienceUnitPrice} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, workplaceExperienceUnitPrice: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Total</Label>
+                          <div className="mt-1 p-2 bg-muted rounded">{formatCurrency(nexthinkConfig.workplaceExperienceVolume * nexthinkConfig.workplaceExperienceUnitPrice)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="border rounded-lg p-4">
+                      <h4 className="font-medium text-sm mb-3">MSP Employee Engagement - Nexthink Infinity subscription (included in base)</h4>
+                      <div className="grid grid-cols-3 gap-3 text-sm">
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Volume</Label>
+                          <Input type="number" defaultValue={4000} className="mt-1" disabled />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Unit Price ({selectedCurrency.symbol})</Label>
+                          <Input type="number" step="0.01" defaultValue={0.00} className="mt-1" disabled />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Total</Label>
+                          <div className="mt-1 p-2 bg-muted rounded">{formatCurrency(0)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="border rounded-lg p-4">
+                      <h4 className="font-medium text-sm mb-3">MSP Endpoint Amplify - Nexthink Infinity Subscription (included in base)</h4>
+                      <div className="grid grid-cols-3 gap-3 text-sm">
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Volume</Label>
+                          <Input type="number" defaultValue={4000} className="mt-1" disabled />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Unit Price ({selectedCurrency.symbol})</Label>
+                          <Input type="number" step="0.01" defaultValue={0.00} className="mt-1" disabled />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Total</Label>
+                          <div className="mt-1 p-2 bg-muted rounded">{formatCurrency(0)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="border rounded-lg p-4">
+                      <h4 className="font-medium text-sm mb-3">MSP Endpoint Experience Central - Nexthink Infinity Subscription – add on product</h4>
+                      <div className="grid grid-cols-3 gap-3 text-sm">
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Volume</Label>
+                          <Input 
+                            type="number" 
+                            value={nexthinkConfig.endpointExperienceCentralVolume} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointExperienceCentralVolume: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Unit Price ({selectedCurrency.symbol})</Label>
+                          <Input 
+                            type="number" 
+                            step="0.01" 
+                            value={nexthinkConfig.endpointExperienceCentralUnitPrice} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, endpointExperienceCentralUnitPrice: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Total</Label>
+                          <div className="mt-1 p-2 bg-muted rounded">{formatCurrency(nexthinkConfig.endpointExperienceCentralVolume * nexthinkConfig.endpointExperienceCentralUnitPrice)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="border rounded-lg p-4">
+                      <h4 className="font-medium text-sm mb-3">MSP Collaboration Experience - Nexthink Infinity Subscription – add on product</h4>
+                      <div className="grid grid-cols-3 gap-3 text-sm">
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Volume</Label>
+                          <Input 
+                            type="number" 
+                            value={nexthinkConfig.collaborationExperienceVolume} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, collaborationExperienceVolume: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Unit Price ({selectedCurrency.symbol})</Label>
+                          <Input 
+                            type="number" 
+                            step="0.01" 
+                            value={nexthinkConfig.collaborationExperienceUnitPrice} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, collaborationExperienceUnitPrice: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Total</Label>
+                          <div className="mt-1 p-2 bg-muted rounded">{formatCurrency(nexthinkConfig.collaborationExperienceVolume * nexthinkConfig.collaborationExperienceUnitPrice)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="border rounded-lg p-4">
+                      <h4 className="font-medium text-sm mb-3">MSP Application Experience - Nexthink Infinity subscription – add on product</h4>
+                      <div className="grid grid-cols-3 gap-3 text-sm">
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Volume</Label>
+                          <Input 
+                            type="number" 
+                            value={nexthinkConfig.applicationExperienceVolume} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, applicationExperienceVolume: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Unit Price ({selectedCurrency.symbol})</Label>
+                          <Input 
+                            type="number" 
+                            step="0.01" 
+                            value={nexthinkConfig.applicationExperienceUnitPrice} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, applicationExperienceUnitPrice: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Total</Label>
+                          <div className="mt-1 p-2 bg-muted rounded">{formatCurrency(nexthinkConfig.applicationExperienceVolume * nexthinkConfig.applicationExperienceUnitPrice)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="border rounded-lg p-4">
+                      <h4 className="font-medium text-sm mb-3">MSP Flow - Nexthink Infinity subscription – add on product</h4>
+                      <div className="grid grid-cols-3 gap-3 text-sm">
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Volume</Label>
+                          <Input 
+                            type="number" 
+                            value={nexthinkConfig.flowVolume} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, flowVolume: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Unit Price ({selectedCurrency.symbol})</Label>
+                          <Input 
+                            type="number" 
+                            step="0.01" 
+                            value={nexthinkConfig.flowUnitPrice} 
+                            onChange={(e) => setNexthinkConfig({...nexthinkConfig, flowUnitPrice: Number(e.target.value)})}
+                            className="mt-1" 
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-xs text-muted-foreground">Total</Label>
+                          <div className="mt-1 p-2 bg-muted rounded">{formatCurrency(nexthinkConfig.flowVolume * nexthinkConfig.flowUnitPrice)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+                  
+                  <div className="flex justify-center pt-6 border-t mt-6">
+                    <Button 
+                      onClick={applyNexthinkConfiguration} 
+                      className="bg-blue-600 hover:bg-blue-700 text-white"
+                      data-testid="button-apply-nexthink-configuration"
+                    >
+                      Apply Nexthink Configuration to BOM
+                    </Button>
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
 
