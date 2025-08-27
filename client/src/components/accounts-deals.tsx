@@ -92,8 +92,8 @@ export default function AccountsDeals() {
 
   const handleSubmit = () => {
     try {
-      // Add ownerId before validation
-      const formDataWithOwner = { ...formData, ownerId: "user-1" };
+      // Add ownerId before validation  
+      const formDataWithOwner = { ...formData, ownerId: "03028991-ba1b-4856-9376-803a1372921f" };
       console.log("Form data before validation:", formDataWithOwner);
       const validatedData = createDealSchema.parse(formDataWithOwner);
       console.log("Validation passed, submitting:", validatedData);
