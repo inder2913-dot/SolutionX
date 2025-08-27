@@ -366,50 +366,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   // Initialize form data when BOM loads
   useEffect(() => {
     if (bom) {
-      const allItems = bom.items || [];
-      
-      // Filter items for detailed tabs only
-      const consulting = allItems.filter((item: any) => 
-        item.id?.startsWith('consulting-') // Only detailed consulting items
-      );
-      const bau = allItems.filter((item: any) => 
-        item.id?.startsWith('bau-') // Only detailed BAU items
-      );
-      const license = allItems.filter((item: any) => 
-        item.id?.startsWith('license-') // Only detailed license items
-      );
-      const overall = allItems.filter((item: any) => 
-        item.id?.startsWith('overall-') // Overall BOM summary items including all totals
-      );
-      
-      setBomItems(overall);
-      setConsultingItems(consulting);
-      setBauItems(bau);
-      setLicenseItems(license);
-      setBomName(bom.name || '');
-      setBomDescription(bom.description || '');
-      
-      // Restore currency settings if saved
-      if (bom.currency) {
-        setSelectedCurrency(bom.currency);
-      }
-      
-      // Restore location settings if saved
-      if (bom.locationSettings) {
-        setLocationSettings(bom.locationSettings);
-      }
-      
-      // Restore manually overridden items if saved
-      if (bom.manuallyOverriddenItems) {
-        setManuallyOverriddenItems(new Set(bom.manuallyOverriddenItems));
-      }
-      
-      // Restore manually overridden wages if saved
-      if (bom.manuallyOverriddenWages) {
-        setManuallyOverriddenWages(new Set(bom.manuallyOverriddenWages));
-      }
-      
-      // Restore TDx configuration if saved
+      // First restore configuration before items
       if (bom.config) {
         setConfig(bom.config);
         
@@ -420,10 +377,55 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         if (bom.config.nexthinkConfig) {
           setNexthinkConfig(prev => ({ ...prev, ...bom.config.nexthinkConfig }));
         }
-      } else {
-        // Use defaults if no config found
       }
       
+      // Use saved separate arrays if available, otherwise filter from combined items
+      if (bom.licenseItems && bom.consultingItems && bom.bauItems) {
+        setLicenseItems(bom.licenseItems);
+        setConsultingItems(bom.consultingItems);
+        setBauItems(bom.bauItems);
+      } else {
+        // Fallback to filtering from combined items (for backward compatibility)
+        const allItems = bom.items || [];
+        
+        const consulting = allItems.filter((item: any) => 
+          item.id?.startsWith('consulting-')
+        );
+        const bau = allItems.filter((item: any) => 
+          item.id?.startsWith('bau-')
+        );
+        const license = allItems.filter((item: any) => 
+          item.id?.startsWith('license-')
+        );
+        
+        setConsultingItems(consulting);
+        setBauItems(bau);
+        setLicenseItems(license);
+      }
+      
+      // Set overall items (summary items)
+      const allItems = bom.items || [];
+      const overall = allItems.filter((item: any) => 
+        item.id?.startsWith('overall-')
+      );
+      setBomItems(overall);
+      
+      setBomName(bom.name || '');
+      setBomDescription(bom.description || '');
+      
+      // Restore other settings
+      if (bom.currency) {
+        setSelectedCurrency(bom.currency);
+      }
+      if (bom.locationSettings) {
+        setLocationSettings(bom.locationSettings);
+      }
+      if (bom.manuallyOverriddenItems) {
+        setManuallyOverriddenItems(new Set(bom.manuallyOverriddenItems));
+      }
+      if (bom.manuallyOverriddenWages) {
+        setManuallyOverriddenWages(new Set(bom.manuallyOverriddenWages));
+      }
     }
   }, [bom]);
 
@@ -1413,6 +1415,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       locationSettings: locationSettings,
       manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
       manuallyOverriddenWages: Array.from(manuallyOverriddenWages),
+      // Save separate item arrays to preserve structure
+      licenseItems: licenseItems,
+      consultingItems: consultingItems,
+      bauItems: bauItems,
       config: {
         ...config,
         selectedSolution,
