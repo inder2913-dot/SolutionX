@@ -890,49 +890,53 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to populate BOM items
   const applyTDxConfiguration = () => {
-    // Update License items based on configuration
-    setLicenseItems(prevItems => {
-      const updatedItems = [...prevItems];
-      
-      // Update the first 3 license items with configuration data
-      // Find first available item for License Unit Cost
-      if (updatedItems.length >= 1) {
-        updatedItems[0] = {
-          ...updatedItems[0],
-          category: config.licenseLabel,
-          item: config.licenseLabel,
-          quantity: config.licenseDeviceCount,
-          unitCost: config.licenseUnitCost,
-          notes: updatedItems[0].notes || 'Updated from TDx Configuration'
-        };
+    // Completely replace License items with Systrack configuration (clear any existing items)
+    const systrackLicenseItems = [
+      {
+        id: `license-systrack-1-${Date.now()}`,
+        category: config.licenseLabel,
+        item: config.licenseLabel,
+        description: '',
+        quantity: config.licenseDeviceCount,
+        unitCost: config.licenseUnitCost,
+        totalCost: config.licenseDeviceCount * config.licenseUnitCost,
+        duration: 1,
+        durationUnit: 'Years',
+        vendor: 'Systrack',
+        isOneTime: false,
+        notes: 'Systrack Base Bundle'
+      },
+      {
+        id: `license-systrack-2-${Date.now()}`,
+        category: config.aiLicenseLabel,
+        item: config.aiLicenseLabel,
+        description: '',
+        quantity: config.aiLicenseDeviceCount,
+        unitCost: config.aiLicenseUnitCost,
+        totalCost: config.aiLicenseDeviceCount * config.aiLicenseUnitCost,
+        duration: 1,
+        durationUnit: 'Years',
+        vendor: 'Systrack',
+        isOneTime: false,
+        notes: 'Included in base bundle'
+      },
+      {
+        id: `license-systrack-3-${Date.now()}`,
+        category: config.assistModuleLabel,
+        item: config.assistModuleLabel,
+        description: '',
+        quantity: config.assistModuleQuantity,
+        unitCost: config.assistModuleUnitCost,
+        totalCost: config.assistModuleQuantity * config.assistModuleUnitCost,
+        duration: 1,
+        durationUnit: 'Years',
+        vendor: 'Systrack',
+        isOneTime: false,
+        notes: 'Included in base bundle'
       }
-      
-      // Find second available item for AI License Unit Cost
-      if (updatedItems.length >= 2) {
-        updatedItems[1] = {
-          ...updatedItems[1],
-          category: config.aiLicenseLabel,
-          item: config.aiLicenseLabel,
-          quantity: config.aiLicenseDeviceCount,
-          unitCost: config.aiLicenseUnitCost,
-          notes: updatedItems[1].notes || 'Updated from TDx Configuration'
-        };
-      }
-      
-      // Find third available item for Assist Module Pack
-      if (updatedItems.length >= 3) {
-        updatedItems[2] = {
-          ...updatedItems[2],
-          category: config.assistModuleLabel,
-          item: config.assistModuleLabel,
-          quantity: config.assistModuleQuantity,
-          unitCost: config.assistModuleUnitCost,
-          notes: updatedItems[2].notes || 'Updated from TDx Configuration'
-        };
-      }
-      
-      return updatedItems;
-    });
+    ];
+    
+    setLicenseItems(systrackLicenseItems);
     
     // Update Consulting items based on configuration
     if (config.consultingHourlyRate > 0 && config.consultingResources > 0 && config.consultingWeeks > 0) {
