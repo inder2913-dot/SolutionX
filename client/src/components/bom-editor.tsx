@@ -641,6 +641,101 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     setLicenseItems([...licenseItems, newItem]);
   };
 
+  // Apply TDx Configuration to populate BOM items
+  const applyTDxConfiguration = () => {
+    // Generate License items based on configuration
+    const licenseItems: any[] = [];
+    
+    if (config.licenseUnitCost > 0 && config.deviceCount > 0) {
+      licenseItems.push({
+        id: `license-tdx-${Date.now()}`,
+        category: 'TDx License',
+        item: 'TDx Standard License',
+        description: 'TDx standard license per device',
+        quantity: config.deviceCount,
+        unitCost: config.licenseUnitCost,
+        totalCost: config.deviceCount * config.licenseUnitCost,
+        notes: 'Generated from TDx Configuration',
+        duration: 12,
+        durationUnit: 'Months',
+        isOneTime: false
+      });
+    }
+    
+    if (config.aiLicenseUnitCost > 0 && config.deviceCount > 0) {
+      licenseItems.push({
+        id: `license-ai-${Date.now()}`,
+        category: 'TDx AI License',
+        item: 'TDx AI License',
+        description: 'TDx AI license per device',
+        quantity: config.deviceCount,
+        unitCost: config.aiLicenseUnitCost,
+        totalCost: config.deviceCount * config.aiLicenseUnitCost,
+        notes: 'Generated from TDx Configuration',
+        duration: 12,
+        durationUnit: 'Months',
+        isOneTime: false
+      });
+    }
+    
+    // Generate Consulting items based on configuration
+    const consultingItems: any[] = [];
+    if (config.consultingHourlyRate > 0 && config.consultingResources > 0 && config.consultingWeeks > 0) {
+      consultingItems.push({
+        id: `consulting-tdx-${Date.now()}`,
+        category: 'TDx Implementation',
+        item: 'TDx Consulting Services',
+        description: 'TDx implementation and governance consulting',
+        quantity: config.consultingResources,
+        wagesPerHour: config.consultingHourlyRate,
+        workingHoursPerDay: config.consultingPerDayHours,
+        workingDaysPerWeek: 5,
+        totalCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks * config.consultingResources,
+        vendor: '',
+        notes: `Generated from TDx Configuration - ${config.resourceBand}`,
+        duration: config.consultingWeeks,
+        durationUnit: 'Weeks',
+        location: config.resourceBand,
+        country: ''
+      });
+    }
+    
+    // Generate BAU items based on configuration
+    const bauItems: any[] = [];
+    if (config.bauHourlyRate > 0 && config.bauResources > 0 && config.bauWeeks > 0) {
+      bauItems.push({
+        id: `bau-tdx-${Date.now()}`,
+        category: 'TDx BAU Support',
+        item: 'TDx BAU Services',
+        description: 'TDx business as usual support services',
+        quantity: config.bauResources,
+        wagesPerHour: config.bauHourlyRate,
+        workingHoursPerDay: config.bauPerDayHours,
+        workingDaysPerWeek: 5,
+        totalCost: config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources,
+        vendor: '',
+        notes: `Generated from TDx Configuration - ${config.bauResourceBand}`,
+        duration: config.bauWeeks,
+        durationUnit: 'Weeks',
+        location: config.bauResourceBand,
+        country: ''
+      });
+    }
+
+    // Apply the generated items to the respective state arrays
+    if (licenseItems.length > 0) {
+      setLicenseItems(prev => [...prev, ...licenseItems]);
+    }
+    
+    if (consultingItems.length > 0) {
+      setConsultingItems(prev => [...prev, ...consultingItems]);
+    }
+    
+    if (bauItems.length > 0) {
+      setBauItems(prev => [...prev, ...bauItems]);
+    }
+  };
+
   const updateOverallItem = (id: string, field: string, value: any) => {
     setBomItems(items => items.map(item => {
       if (item.id === id) {
@@ -1580,6 +1675,16 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   </div>
                 </TabsContent>
               </Tabs>
+              
+              <div className="flex justify-center pt-6 border-t mt-6">
+                <Button 
+                  onClick={applyTDxConfiguration} 
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                  data-testid="button-apply-configuration"
+                >
+                  Apply Configuration to BOM
+                </Button>
+              </div>
             </CardContent>
           </Card>
 
