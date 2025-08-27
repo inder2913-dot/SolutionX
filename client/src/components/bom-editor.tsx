@@ -1759,9 +1759,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-green-700">Country</Label>
                           <Select value={bauLocationSettings.onsite.country} onValueChange={(value) => {
-                            setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, country: value }
+                            setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, country: value }
                             });
                           }}>
                             <SelectTrigger className="mt-1">
@@ -1781,10 +1781,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.01"
-                            value={consultingLocationSettings.onsite.wagesPerHour}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            value={bauLocationSettings.onsite.wagesPerHour}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="150"
@@ -1795,10 +1795,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={consultingLocationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
+                            value={bauLocationSettings.onsite.workingHoursPerDay}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
@@ -1873,9 +1873,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-green-700">Country</Label>
                           <Select value={bauLocationSettings.onsite.country} onValueChange={(value) => {
-                            setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, country: value }
+                            setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, country: value }
                             });
                           }}>
                             <SelectTrigger className="mt-1">
@@ -1895,10 +1895,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.01"
-                            value={consultingLocationSettings.onsite.wagesPerHour}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            value={bauLocationSettings.onsite.wagesPerHour}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="150"
@@ -1909,10 +1909,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={consultingLocationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
+                            value={bauLocationSettings.onsite.workingHoursPerDay}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
@@ -2314,9 +2314,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-green-700">Country</Label>
                           <Select value={bauLocationSettings.onsite.country} onValueChange={(value) => {
-                            setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, country: value }
+                            setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, country: value }
                             });
                           }}>
                             <SelectTrigger className="mt-1">
@@ -2336,10 +2336,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.01"
-                            value={consultingLocationSettings.onsite.wagesPerHour}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            value={bauLocationSettings.onsite.wagesPerHour}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="150"
@@ -2350,10 +2350,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={consultingLocationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
+                            value={bauLocationSettings.onsite.workingHoursPerDay}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
@@ -2428,9 +2428,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-green-700">Country</Label>
                           <Select value={bauLocationSettings.onsite.country} onValueChange={(value) => {
-                            setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, country: value }
+                            setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, country: value }
                             });
                           }}>
                             <SelectTrigger className="mt-1">
@@ -2450,10 +2450,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.01"
-                            value={consultingLocationSettings.onsite.wagesPerHour}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            value={bauLocationSettings.onsite.wagesPerHour}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, wagesPerHour: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="150"
@@ -2464,10 +2464,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={consultingLocationSettings.onsite.workingHoursPerDay}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
+                            value={bauLocationSettings.onsite.workingHoursPerDay}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              onsite: { ...bauLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
