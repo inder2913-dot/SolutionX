@@ -835,7 +835,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           updatedItem.country = consultingLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = Number(consultingLocationSettings.offshore.workingHoursPerDay) || 0;
+        const offshoreHours = Number(consultingLocationSettings.offshore.workingHoursPerDay) || 0;
+        console.log(`DEBUG: Applying offshore hours for ${item.item}: "${consultingLocationSettings.offshore.workingHoursPerDay}" -> ${offshoreHours}`);
+        updatedItem.workingHoursPerDay = offshoreHours;
       }
       
       // Apply onsite settings to onsite items
