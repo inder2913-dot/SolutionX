@@ -1161,8 +1161,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-3 text-left text-sm font-medium">Category</th>
                           <th className="p-3 text-left text-sm font-medium">Component</th>
                           <th className="p-3 text-left text-sm font-medium">Description</th>
-                          <th className="p-3 text-left text-sm font-medium">Quantity</th>
-                          <th className="p-3 text-left text-sm font-medium">Unit</th>
+                          <th className="p-3 text-left text-sm font-medium">FTE</th>
                           <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Total Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Vendor</th>
@@ -1207,14 +1206,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                                 type="number"
                                 value={item.quantity || 0}
                                 onChange={(e) => updateConsultingItem(item.id, 'quantity', Number(e.target.value))}
-                                className="min-w-[70px] text-xs"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Input
-                                value={item.unit || ''}
-                                onChange={(e) => updateConsultingItem(item.id, 'unit', e.target.value)}
-                                placeholder="Unit"
                                 className="min-w-[70px] text-xs"
                               />
                             </td>
@@ -1320,8 +1311,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-3 text-left text-sm font-medium">Category</th>
                           <th className="p-3 text-left text-sm font-medium">Component</th>
                           <th className="p-3 text-left text-sm font-medium">Description</th>
-                          <th className="p-3 text-left text-sm font-medium">Quantity</th>
-                          <th className="p-3 text-left text-sm font-medium">Unit</th>
+                          <th className="p-3 text-left text-sm font-medium">FTE</th>
                           <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Total Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Vendor</th>
@@ -1366,14 +1356,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                                 type="number"
                                 value={item.quantity || 0}
                                 onChange={(e) => updateBauItem(item.id, 'quantity', Number(e.target.value))}
-                                className="min-w-[70px] text-xs"
-                              />
-                            </td>
-                            <td className="p-2 text-xs">
-                              <Input
-                                value={item.unit || ''}
-                                onChange={(e) => updateBauItem(item.id, 'unit', e.target.value)}
-                                placeholder="Unit"
                                 className="min-w-[70px] text-xs"
                               />
                             </td>
