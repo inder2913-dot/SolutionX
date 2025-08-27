@@ -342,6 +342,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     licenseUnitCost: 10,
     aiLicenseUnitCost: 3,
     deviceCount: 4800,
+    // Global device count for Systrack SKUs
+    totalDevices: 4800,
     consultingWeeks: 12,
     consultingHourlyRate: 150,
     consultingPerDayHours: 8,
@@ -1781,6 +1783,49 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsList>
 
                 <TabsContent value="license" className="mt-6">
+                  {/* Global Total Devices Input for Systrack */}
+                  <div className="bg-green-50 dark:bg-green-950 p-4 rounded-lg border border-green-200 dark:border-green-800 mb-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-medium text-green-900 dark:text-green-100">Global Device Settings</h3>
+                      <Button
+                        onClick={() => {
+                          const totalDevices = config.totalDevices;
+                          setConfig(prev => ({
+                            ...prev,
+                            licenseDeviceCount: totalDevices,
+                            aiLicenseDeviceCount: totalDevices
+                          }));
+                        }}
+                        size="sm"
+                        className="bg-green-600 hover:bg-green-700"
+                        data-testid="button-apply-to-all-systrack-skus"
+                      >
+                        Apply to All SKUs
+                      </Button>
+                    </div>
+                    <div className="grid grid-cols-1 gap-4">
+                      <div>
+                        <Label className="text-green-800 dark:text-green-200 font-medium">Total Devices</Label>
+                        <Input
+                          type="number"
+                          value={config.totalDevices}
+                          onChange={(e) => {
+                            setConfig(prev => ({
+                              ...prev,
+                              totalDevices: parseInt(e.target.value) || 0
+                            }));
+                          }}
+                          className="mt-1"
+                          placeholder="Enter total device count for all SKUs"
+                          data-testid="input-systrack-total-devices"
+                        />
+                        <p className="text-xs text-green-600 dark:text-green-300 mt-1">
+                          Click "Apply to All SKUs" to set this value across all Systrack license items
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-4">
                       <div className="border rounded-lg p-4">
