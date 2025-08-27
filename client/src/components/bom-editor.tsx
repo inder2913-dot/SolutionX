@@ -816,8 +816,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       return updatedItem;
     }));
 
-    // Auto-save the BOM to persist configuration changes
-    setTimeout(() => handleSave(), 100);
+    // Configuration applied - save manually to persist changes
+    toast({
+      title: "Configuration Applied",
+      description: "Working hours updated in BOM items. Click Save to persist changes.",
+    });
   };
 
   // Apply TDx Configuration to update existing BOM items
@@ -872,8 +875,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       return updatedItem;
     }));
 
-    // Auto-save the BOM to persist configuration changes
-    setTimeout(() => handleSave(), 100);
+    // Configuration applied - save manually to persist changes
+    toast({
+      title: "Configuration Applied",
+      description: "Working hours updated in BOM items. Click Save to persist changes.",
+    });
   };
 
   const updateOverallItem = (id: string, field: string, value: any) => {
