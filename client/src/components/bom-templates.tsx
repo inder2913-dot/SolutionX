@@ -50,49 +50,95 @@ interface BomTemplate {
 const predefinedTemplates: BomTemplate[] = [
   {
     id: "template-1",
-    name: "Data Warehouse Platform (DWP) Commercial",
-    description: "Comprehensive BOM for enterprise data warehouse implementation including infrastructure, software licenses, and services",
-    category: "Data & Analytics",
-    tags: ["data-warehouse", "commercial", "enterprise"],
+    name: "Digital Workplace Platform (DWP) Commercial",
+    description: "Comprehensive BOM for digital workplace transformation including collaboration tools, productivity software, and infrastructure",
+    category: "Digital Workplace(DWP)",
+    tags: ["digital-workplace", "collaboration", "productivity"],
     items: [
-      // Infrastructure
-      { category: "Infrastructure", item: "Database Server (Primary)", description: "High-performance database server with 64GB RAM, 16 cores", quantity: 2, unit: "units", unitCost: 15000, totalCost: 30000, vendor: "Dell/HP", notes: "Production and backup" },
-      { category: "Infrastructure", item: "Application Server", description: "Application server for ETL and reporting services", quantity: 3, unit: "units", unitCost: 8000, totalCost: 24000, vendor: "Dell/HP" },
-      { category: "Infrastructure", item: "Storage Array", description: "Enterprise SAN storage 50TB", quantity: 1, unit: "units", unitCost: 45000, totalCost: 45000, vendor: "NetApp/EMC" },
-      { category: "Infrastructure", item: "Network Equipment", description: "Switches, routers, firewalls", quantity: 1, unit: "set", unitCost: 12000, totalCost: 12000, vendor: "Cisco" },
+      // Collaboration Tools
+      { category: "Software", item: "Microsoft 365 E5 Licenses", description: "Enterprise productivity suite with advanced features", quantity: 1000, unit: "user licenses", unitCost: 57, totalCost: 57000, vendor: "Microsoft", notes: "Annual subscription" },
+      { category: "Software", item: "Teams Phone System", description: "Cloud-based telephony integration", quantity: 500, unit: "user licenses", unitCost: 8, totalCost: 4000, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Software", item: "SharePoint Online (Premium)", description: "Advanced document management and collaboration", quantity: 1000, unit: "user licenses", unitCost: 10, totalCost: 10000, vendor: "Microsoft", notes: "Monthly recurring" },
       
-      // Software Licenses
-      { category: "Software", item: "Database License (Enterprise)", description: "Oracle/SQL Server Enterprise Edition", quantity: 2, unit: "CPU licenses", unitCost: 47500, totalCost: 95000, vendor: "Oracle/Microsoft" },
-      { category: "Software", item: "ETL Tool License", description: "Enterprise ETL/ELT tool", quantity: 5, unit: "user licenses", unitCost: 8000, totalCost: 40000, vendor: "Informatica/Talend" },
-      { category: "Software", item: "BI/Reporting Tool", description: "Business Intelligence platform", quantity: 50, unit: "user licenses", unitCost: 1200, totalCost: 60000, vendor: "Tableau/PowerBI" },
-      { category: "Software", item: "Data Quality Tool", description: "Data profiling and quality management", quantity: 10, unit: "user licenses", unitCost: 3000, totalCost: 30000, vendor: "Informatica/Talend" },
+      // Hardware & Infrastructure
+      { category: "Infrastructure", item: "Surface Pro Devices", description: "Modern workplace devices for hybrid work", quantity: 800, unit: "devices", unitCost: 1200, totalCost: 960000, vendor: "Microsoft" },
+      { category: "Infrastructure", item: "Docking Stations", description: "Universal docking stations for hot-desking", quantity: 300, unit: "units", unitCost: 180, totalCost: 54000, vendor: "Dell/Lenovo" },
+      { category: "Infrastructure", item: "Conference Room Equipment", description: "Teams Rooms certified hardware", quantity: 50, unit: "rooms", unitCost: 3500, totalCost: 175000, vendor: "Microsoft/Logitech" },
+      { category: "Infrastructure", item: "Network Upgrade", description: "WiFi 6 and network infrastructure", quantity: 1, unit: "project", unitCost: 150000, totalCost: 150000, vendor: "Cisco/Aruba" },
       
-      // Cloud Services (if hybrid)
-      { category: "Cloud", item: "Cloud Storage", description: "Object storage for data lake", quantity: 100, unit: "TB/month", unitCost: 25, totalCost: 2500, vendor: "AWS/Azure", notes: "Monthly recurring" },
-      { category: "Cloud", item: "Compute Instances", description: "Elastic compute for peak workloads", quantity: 10, unit: "instances", unitCost: 150, totalCost: 1500, vendor: "AWS/Azure", notes: "Monthly recurring" },
+      // Security & Management
+      { category: "Software", item: "Microsoft Defender for Business", description: "Advanced threat protection", quantity: 1000, unit: "user licenses", unitCost: 3, totalCost: 3000, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Software", item: "Intune Device Management", description: "Mobile device and application management", quantity: 1000, unit: "device licenses", unitCost: 6, totalCost: 6000, vendor: "Microsoft", notes: "Monthly recurring" },
       
       // Professional Services
-      { category: "Services", item: "Solution Architecture", description: "Senior architect for 6 months", quantity: 6, unit: "months", unitCost: 15000, totalCost: 90000, vendor: "Hexaware" },
-      { category: "Services", item: "Development Team", description: "Development team (5 resources)", quantity: 12, unit: "months", unitCost: 25000, totalCost: 300000, vendor: "Hexaware" },
-      { category: "Services", item: "Data Migration", description: "Legacy data migration services", quantity: 1, unit: "project", unitCost: 75000, totalCost: 75000, vendor: "Hexaware" },
-      { category: "Services", item: "Testing & QA", description: "Comprehensive testing services", quantity: 3, unit: "months", unitCost: 12000, totalCost: 36000, vendor: "Hexaware" },
-      { category: "Services", item: "Training & Support", description: "User training and 1-year support", quantity: 1, unit: "package", unitCost: 25000, totalCost: 25000, vendor: "Hexaware" },
+      { category: "Services", item: "Digital Workplace Consultancy", description: "Change management and adoption services", quantity: 6, unit: "months", unitCost: 25000, totalCost: 150000, vendor: "Hexaware" },
+      { category: "Services", item: "Migration Services", description: "Legacy system migration and data transfer", quantity: 1, unit: "project", unitCost: 85000, totalCost: 85000, vendor: "Hexaware" },
+      { category: "Services", item: "User Training & Adoption", description: "Comprehensive user training program", quantity: 1, unit: "package", unitCost: 45000, totalCost: 45000, vendor: "Hexaware" },
+      { category: "Services", item: "Ongoing Support (Year 1)", description: "24/7 support and maintenance", quantity: 12, unit: "months", unitCost: 12000, totalCost: 144000, vendor: "Hexaware" },
     ],
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
     id: "template-2", 
-    name: "Cloud Migration Infrastructure",
-    description: "Complete infrastructure BOM for enterprise cloud migration project",
-    category: "Cloud Solutions",
-    tags: ["cloud", "migration", "infrastructure"],
+    name: "Digital ITO Modernization Platform",
+    description: "Complete BOM for Digital IT Operations transformation including automation, monitoring, and service management",
+    category: "Digital ITO(DITO)",
+    tags: ["automation", "monitoring", "itsm", "digital-ops"],
     items: [
-      { category: "Cloud Infrastructure", item: "Virtual Machines", description: "Production VMs (8 vCPUs, 32GB RAM)", quantity: 10, unit: "instances", unitCost: 400, totalCost: 4000, vendor: "AWS/Azure", notes: "Monthly recurring" },
-      { category: "Cloud Infrastructure", item: "Load Balancers", description: "Application load balancers", quantity: 3, unit: "units", unitCost: 200, totalCost: 600, vendor: "AWS/Azure", notes: "Monthly recurring" },
-      { category: "Cloud Infrastructure", item: "Database Service", description: "Managed database service", quantity: 2, unit: "instances", unitCost: 800, totalCost: 1600, vendor: "AWS/Azure", notes: "Monthly recurring" },
-      { category: "Services", item: "Migration Consultancy", description: "Cloud migration specialists", quantity: 6, unit: "months", unitCost: 20000, totalCost: 120000, vendor: "Hexaware" },
-      { category: "Services", item: "Security Assessment", description: "Cloud security review and setup", quantity: 1, unit: "project", unitCost: 35000, totalCost: 35000, vendor: "Hexaware" },
+      // Automation & Orchestration
+      { category: "Software", item: "ServiceNow ITSM Platform", description: "Enterprise IT service management platform", quantity: 500, unit: "user licenses", unitCost: 150, totalCost: 75000, vendor: "ServiceNow", notes: "Annual subscription" },
+      { category: "Software", item: "Ansible Automation Platform", description: "Infrastructure automation and orchestration", quantity: 50, unit: "managed nodes", unitCost: 112, totalCost: 5600, vendor: "Red Hat", notes: "Annual subscription" },
+      { category: "Software", item: "Jenkins Enterprise", description: "CI/CD pipeline automation", quantity: 10, unit: "user licenses", unitCost: 2000, totalCost: 20000, vendor: "CloudBees" },
+      
+      // Monitoring & Observability
+      { category: "Software", item: "Dynatrace Full-Stack Monitoring", description: "Application performance monitoring", quantity: 100, unit: "host units", unitCost: 180, totalCost: 18000, vendor: "Dynatrace", notes: "Annual subscription" },
+      { category: "Software", item: "Splunk Enterprise Security", description: "Security information and event management", quantity: 50, unit: "GB/day", unitCost: 200, totalCost: 10000, vendor: "Splunk", notes: "Monthly recurring" },
+      { category: "Software", item: "Grafana Enterprise", description: "Metrics visualization and alerting", quantity: 25, unit: "user licenses", unitCost: 150, totalCost: 3750, vendor: "Grafana Labs", notes: "Annual subscription" },
+      
+      // Infrastructure
+      { category: "Infrastructure", item: "Automation Servers", description: "High-performance servers for automation tools", quantity: 5, unit: "servers", unitCost: 12000, totalCost: 60000, vendor: "Dell/HP" },
+      { category: "Infrastructure", item: "Monitoring Infrastructure", description: "Dedicated monitoring cluster", quantity: 3, unit: "servers", unitCost: 15000, totalCost: 45000, vendor: "Dell/HP" },
+      
+      // Professional Services
+      { category: "Services", item: "DITO Architecture & Design", description: "Digital operations architecture design", quantity: 4, unit: "months", unitCost: 30000, totalCost: 120000, vendor: "Hexaware" },
+      { category: "Services", item: "Automation Development", description: "Custom automation script development", quantity: 8, unit: "months", unitCost: 20000, totalCost: 160000, vendor: "Hexaware" },
+      { category: "Services", item: "Process Re-engineering", description: "IT process optimization and standardization", quantity: 6, unit: "months", unitCost: 18000, totalCost: 108000, vendor: "Hexaware" },
+      { category: "Services", item: "Training & Knowledge Transfer", description: "Team training on new digital tools", quantity: 1, unit: "package", unitCost: 35000, totalCost: 35000, vendor: "Hexaware" },
+    ],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "template-3", 
+    name: "Hybrid Cloud Infrastructure Platform",
+    description: "Enterprise hybrid cloud solution with on-premises and cloud integration, security, and management tools",
+    category: "Hybrid Cloud Solutions",
+    tags: ["hybrid-cloud", "multi-cloud", "integration", "security"],
+    items: [
+      // Cloud Infrastructure
+      { category: "Cloud Infrastructure", item: "Azure Arc-enabled Servers", description: "Hybrid server management", quantity: 50, unit: "servers", unitCost: 12, totalCost: 600, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Cloud Infrastructure", item: "AWS Outposts Rack", description: "On-premises AWS infrastructure", quantity: 2, unit: "racks", unitCost: 35000, totalCost: 70000, vendor: "AWS", notes: "3-year commitment" },
+      { category: "Cloud Infrastructure", item: "Azure Stack HCI", description: "Hyperconverged infrastructure solution", quantity: 4, unit: "nodes", unitCost: 25000, totalCost: 100000, vendor: "Microsoft" },
+      
+      // Networking & Connectivity
+      { category: "Infrastructure", item: "SD-WAN Solution", description: "Software-defined networking for hybrid connectivity", quantity: 10, unit: "sites", unitCost: 8000, totalCost: 80000, vendor: "Cisco/VMware" },
+      { category: "Infrastructure", item: "Direct Connect/ExpressRoute", description: "Dedicated cloud connectivity", quantity: 2, unit: "connections", unitCost: 5000, totalCost: 10000, vendor: "AWS/Azure", notes: "Monthly recurring" },
+      
+      // Management & Security
+      { category: "Software", item: "VMware vRealize Suite", description: "Hybrid cloud management platform", quantity: 100, unit: "VM licenses", unitCost: 120, totalCost: 12000, vendor: "VMware", notes: "Annual subscription" },
+      { category: "Software", item: "HashiCorp Vault Enterprise", description: "Secrets management across hybrid environments", quantity: 1, unit: "cluster", unitCost: 30000, totalCost: 30000, vendor: "HashiCorp", notes: "Annual subscription" },
+      { category: "Software", item: "Prisma Cloud Enterprise", description: "Cloud security posture management", quantity: 200, unit: "workloads", unitCost: 50, totalCost: 10000, vendor: "Palo Alto", notes: "Annual subscription" },
+      
+      // Storage & Data
+      { category: "Infrastructure", item: "NetApp Cloud Volumes", description: "Hybrid cloud storage solution", quantity: 100, unit: "TB", unitCost: 150, totalCost: 15000, vendor: "NetApp", notes: "Monthly recurring" },
+      { category: "Software", item: "Azure Site Recovery", description: "Disaster recovery as a service", quantity: 50, unit: "protected instances", unitCost: 25, totalCost: 1250, vendor: "Microsoft", notes: "Monthly recurring" },
+      
+      // Professional Services
+      { category: "Services", item: "Hybrid Cloud Architecture", description: "Multi-cloud strategy and architecture design", quantity: 6, unit: "months", unitCost: 35000, totalCost: 210000, vendor: "Hexaware" },
+      { category: "Services", item: "Cloud Integration Services", description: "Hybrid workload migration and integration", quantity: 9, unit: "months", unitCost: 28000, totalCost: 252000, vendor: "Hexaware" },
+      { category: "Services", item: "Security Implementation", description: "Hybrid cloud security framework setup", quantity: 4, unit: "months", unitCost: 25000, totalCost: 100000, vendor: "Hexaware" },
+      { category: "Services", item: "Managed Services (Year 1)", description: "24/7 hybrid cloud operations support", quantity: 12, unit: "months", unitCost: 15000, totalCost: 180000, vendor: "Hexaware" },
     ],
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
@@ -245,8 +291,9 @@ export default function BOMTemplates() {
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case "Data & Analytics": return Database;
-      case "Cloud Solutions": return Cloud;
+      case "Digital Workplace(DWP)": return Settings;
+      case "Digital ITO(DITO)": return Zap;
+      case "Hybrid Cloud Solutions": return Cloud;
       case "Infrastructure": return Server;
       case "Security": return Shield;
       default: return FileText;
@@ -284,8 +331,9 @@ export default function BOMTemplates() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Categories</SelectItem>
-                <SelectItem value="Data & Analytics">Data & Analytics</SelectItem>
-                <SelectItem value="Cloud Solutions">Cloud Solutions</SelectItem>
+                <SelectItem value="Digital Workplace(DWP)">Digital Workplace (DWP)</SelectItem>
+                <SelectItem value="Digital ITO(DITO)">Digital ITO (DITO)</SelectItem>
+                <SelectItem value="Hybrid Cloud Solutions">Hybrid Cloud Solutions</SelectItem>
                 <SelectItem value="Infrastructure">Infrastructure</SelectItem>
                 <SelectItem value="Security">Security</SelectItem>
               </SelectContent>
