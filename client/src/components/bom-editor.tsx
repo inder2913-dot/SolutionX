@@ -22,12 +22,14 @@ import {
   Download,
   FileText,
   FileSpreadsheet,
-  FileType
+  FileType,
+  Bookmark
 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
@@ -278,6 +280,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const [bomName, setBomName] = useState('');
   const [bomDescription, setBomDescription] = useState('');
   const [selectedCurrency, setSelectedCurrency] = useState(CURRENCIES[0]); // Default to USD
+  
+  // Template saving state
+  const [showSaveTemplateDialog, setShowSaveTemplateDialog] = useState(false);
+  const [templateName, setTemplateName] = useState("");
+  const [templateDescription, setTemplateDescription] = useState("");
   
   // Separate location settings for consulting and BAU
   const [consultingLocationSettings, setConsultingLocationSettings] = useState({
@@ -1590,6 +1597,73 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     toast({ title: "Export Complete", description: "BOM exported as PDF successfully!" });
   };
 
+  // Save as Template function
+  const handleSaveTemplate = () => {
+    if (!templateName.trim()) {
+      toast({ 
+        title: "Template Name Required", 
+        description: "Please enter a name for your template.",
+        variant: "destructive" 
+      });
+      return;
+    }
+
+    try {
+      // Get all current BOM items
+      const allItems = [...bomItems, ...consultingItems, ...bauItems, ...licenseItems];
+      
+      // Create template object
+      const template = {
+        id: `user-template-${Date.now()}`,
+        name: templateName,
+        description: templateDescription,
+        category: selectedSolution || "Custom",
+        product: selectedSolution,
+        tags: ["user-created", selectedSolution?.toLowerCase()].filter(Boolean),
+        items: allItems.map(item => ({
+          category: item.category || item.item || '',
+          item: item.item || item.description || item.category || '',
+          description: item.description || '',
+          quantity: item.quantity || 1,
+          unit: item.unit || 'each',
+          unitCost: item.unitCost || item.wagesPerHour || 0,
+          totalCost: item.totalCost || ((item.wagesPerHour || 0) * (item.workingHoursPerDay || 0) * (item.workingDaysPerWeek || 0) * convertDurationToWeeks(item.duration || 0, item.durationUnit || 'Weeks') * (item.quantity || 1)) || 0,
+          vendor: 'Hexaware',
+          notes: item.notes || ''
+        })),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      // Get existing user templates from localStorage
+      const existingTemplates = JSON.parse(localStorage.getItem('userBomTemplates') || '[]');
+      
+      // Add new template
+      const updatedTemplates = [...existingTemplates, template];
+      
+      // Save to localStorage
+      localStorage.setItem('userBomTemplates', JSON.stringify(updatedTemplates));
+
+      // Reset dialog state
+      setShowSaveTemplateDialog(false);
+      setTemplateName("");
+      setTemplateDescription("");
+
+      toast({
+        title: "Template Saved Successfully!",
+        description: `"${templateName}" has been saved to your templates collection.`,
+      });
+
+    } catch (error) {
+      console.error('Error saving template:', error);
+      toast({
+        title: "Save Failed",
+        description: "Failed to save template. Please try again.",
+        variant: "destructive"
+      });
+    }
+  };
+
   if (!bom) {
     return <div>Loading...</div>;
   }
@@ -1648,6 +1722,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 >
                   <Save className="w-4 h-4 mr-2" />
                   Save
+                </Button>
+                
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowSaveTemplateDialog(true)}
+                  data-testid="button-save-template"
+                >
+                  <Bookmark className="w-4 h-4 mr-2" />
+                  Save as Template
                 </Button>
                 
                 <DropdownMenu>
@@ -3335,6 +3418,57 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           </Card>
         </div>
       </div>
+      
+      {/* Save as Template Dialog */}
+      <Dialog open={showSaveTemplateDialog} onOpenChange={setShowSaveTemplateDialog}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Save as Template</DialogTitle>
+            <DialogDescription>
+              Save this BOM as a reusable template for future projects. Your template will be available in the Templates tab.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="template-name" className="text-right">
+                Name
+              </Label>
+              <Input
+                id="template-name"
+                value={templateName}
+                onChange={(e) => setTemplateName(e.target.value)}
+                placeholder="Enter template name"
+                className="col-span-3"
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="template-description" className="text-right">
+                Description
+              </Label>
+              <Textarea
+                id="template-description"
+                value={templateDescription}
+                onChange={(e) => setTemplateDescription(e.target.value)}
+                placeholder="Enter template description (optional)"
+                className="col-span-3"
+                rows={3}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button 
+              variant="outline" 
+              onClick={() => setShowSaveTemplateDialog(false)}
+            >
+              Cancel
+            </Button>
+            <Button onClick={handleSaveTemplate}>
+              <Bookmark className="w-4 h-4 mr-2" />
+              Save Template
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

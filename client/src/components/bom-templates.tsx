@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -194,7 +194,42 @@ export default function BOMTemplates() {
   const [dealName, setDealName] = useState("");
   const [templateTeam, setTemplateTeam] = useState("all");
   const [templateProduct, setTemplateProduct] = useState("all");
+  const [userTemplates, setUserTemplates] = useState<BomTemplate[]>([]);
   const { toast } = useToast();
+
+  // Load user templates from localStorage
+  useEffect(() => {
+    const loadUserTemplates = () => {
+      const savedTemplates = localStorage.getItem('userBomTemplates');
+      if (savedTemplates) {
+        try {
+          const templates = JSON.parse(savedTemplates);
+          setUserTemplates(templates);
+        } catch (error) {
+          console.error('Error loading user templates:', error);
+        }
+      }
+    };
+
+    loadUserTemplates();
+
+    // Listen for storage changes to update when new templates are saved
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'userBomTemplates') {
+        loadUserTemplates();
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    
+    // Also check periodically for changes (for same-tab updates)
+    const interval = setInterval(loadUserTemplates, 1000);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      clearInterval(interval);
+    };
+  }, []);
 
   const { data: projects = [] } = useQuery({
     queryKey: ["/api/projects"],
@@ -243,7 +278,10 @@ export default function BOMTemplates() {
     },
   });
 
-  const filteredTemplates = predefinedTemplates.filter(template => {
+  // Combine predefined and user templates
+  const allTemplates = [...predefinedTemplates, ...userTemplates];
+  
+  const filteredTemplates = allTemplates.filter(template => {
     const teamMatch = templateTeam === "all" || template.category === templateTeam;
     const productMatch = templateProduct === "all" || template.product === templateProduct;
     return teamMatch && productMatch;
@@ -445,7 +483,13 @@ export default function BOMTemplates() {
                 </div>
 
                 <div className="flex flex-wrap gap-1 mt-4">
-                  {template.tags.map((tag) => (
+                  {/* Show "User Created" badge for user templates */}
+                  {template.tags.includes("user-created") && (
+                    <Badge variant="default" className="text-xs bg-green-100 text-green-700 border-green-200">
+                      👤 User Created
+                    </Badge>
+                  )}
+                  {template.tags.filter(tag => tag !== "user-created").map((tag) => (
                     <Badge key={tag} variant="secondary" className="text-xs">
                       {tag}
                     </Badge>
