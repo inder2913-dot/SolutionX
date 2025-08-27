@@ -4,7 +4,6 @@ import NavigationTabs from "@/components/navigation-tabs";
 import Dashboard from "@/components/dashboard";
 import BOMsManagement from "@/components/boms-management";
 import SolutionsLibrary from "@/components/solutions-library";
-import TemplatesHub from "@/components/templates-hub";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -15,28 +14,36 @@ export default function Home() {
         return <Dashboard />;
       case "boms":
         return <BOMsManagement />;
-      case "solutions":
+      case "solution-deck":
         return <SolutionsLibrary />;
-      case "templates":
-        return <TemplatesHub />;
-      case "workspace":
+      case "project-plan":
         return (
           <div className="text-center py-12">
             <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
-              <i className="fas fa-tools text-muted-foreground text-2xl"></i>
+              <i className="fas fa-calendar text-muted-foreground text-2xl"></i>
             </div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">Solution Workspace</h3>
-            <p className="text-muted-foreground">Interactive solution creation workspace will be available here.</p>
+            <h3 className="text-lg font-semibold text-foreground mb-2">Project Plan</h3>
+            <p className="text-muted-foreground">Project planning and timeline management will be available here.</p>
           </div>
         );
-      case "reports":
+      case "presto":
         return (
           <div className="text-center py-12">
             <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
-              <i className="fas fa-chart-bar text-muted-foreground text-2xl"></i>
+              <i className="fas fa-bolt text-muted-foreground text-2xl"></i>
             </div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">Reports & Analytics</h3>
-            <p className="text-muted-foreground">Comprehensive reports and analytics will be available here.</p>
+            <h3 className="text-lg font-semibold text-foreground mb-2">PRESTO</h3>
+            <p className="text-muted-foreground">PRESTO automation and quick solutions will be available here.</p>
+          </div>
+        );
+      case "accounts":
+        return (
+          <div className="text-center py-12">
+            <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
+              <i className="fas fa-building text-muted-foreground text-2xl"></i>
+            </div>
+            <h3 className="text-lg font-semibold text-foreground mb-2">Accounts/Deals</h3>
+            <p className="text-muted-foreground">Account management and deal tracking will be available here.</p>
           </div>
         );
       default:

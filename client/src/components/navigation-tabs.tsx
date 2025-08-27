@@ -1,10 +1,10 @@
 import { 
-  BarChart3, 
+  Gauge,
   FileText, 
   Lightbulb, 
-  Copy, 
-  Wrench, 
-  Gauge 
+  Calendar,
+  Zap,
+  Building2
 } from "lucide-react";
 
 interface NavigationTabsProps {
@@ -16,10 +16,10 @@ export default function NavigationTabs({ activeTab, onTabChange }: NavigationTab
   const tabs = [
     { id: "dashboard", label: "Dashboard", icon: Gauge },
     { id: "boms", label: "BOMs", icon: FileText },
-    { id: "solutions", label: "Solutions", icon: Lightbulb },
-    { id: "templates", label: "Templates", icon: Copy },
-    { id: "workspace", label: "Workspace", icon: Wrench },
-    { id: "reports", label: "Reports", icon: BarChart3 },
+    { id: "solution-deck", label: "Solution Deck", icon: Lightbulb },
+    { id: "project-plan", label: "Project Plan", icon: Calendar },
+    { id: "presto", label: "PRESTO", icon: Zap },
+    { id: "accounts", label: "Accounts/Deals", icon: Building2 },
   ];
 
   return (
