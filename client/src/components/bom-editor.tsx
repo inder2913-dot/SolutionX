@@ -330,12 +330,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     }
   }, [config, bom]);
 
-  // Update countries for existing items when global location settings change
+  // Track which items have been manually overridden
+  const [manuallyOverriddenItems, setManuallyOverriddenItems] = useState<Set<string>>(new Set());
+
+  // Update countries for existing items when global location settings change (only if not manually overridden)
   useEffect(() => {
     if (bom && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
-      // Update consulting items based on their location type
+      // Update consulting items based on their location type, but only if not manually overridden
       setConsultingItems(items => items.map(item => {
-        if (item.location) {
+        if (item.location && !manuallyOverriddenItems.has(item.id)) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
@@ -347,9 +350,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         return item;
       }));
       
-      // Update BAU items based on their location type
+      // Update BAU items based on their location type, but only if not manually overridden
       setBauItems(items => items.map(item => {
-        if (item.location) {
+        if (item.location && !manuallyOverriddenItems.has(item.id)) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
@@ -361,7 +364,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         return item;
       }));
     }
-  }, [locationSettings, bom]);
+  }, [locationSettings, bom, manuallyOverriddenItems]);
 
   const updateBomMutation = useMutation({
     mutationFn: async ({ bomData, asNewVersion, shouldRedirect = false }: { bomData: any; asNewVersion: boolean; shouldRedirect?: boolean }) => {
@@ -493,6 +496,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   };
 
   const updateConsultingItem = (id: string, field: string, value: any) => {
+    // Mark item as manually overridden if country is being changed
+    if (field === 'country') {
+      setManuallyOverriddenItems(prev => new Set(prev).add(id));
+    }
+    
     setConsultingItems(items => items.map(item => {
       if (item.id === id) {
         const updatedItem = { ...item, [field]: value };
@@ -515,6 +523,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   };
 
   const updateBauItem = (id: string, field: string, value: any) => {
+    // Mark item as manually overridden if country is being changed
+    if (field === 'country') {
+      setManuallyOverriddenItems(prev => new Set(prev).add(id));
+    }
+    
     setBauItems(items => items.map(item => {
       if (item.id === id) {
         const updatedItem = { ...item, [field]: value };
