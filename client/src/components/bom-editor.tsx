@@ -1112,6 +1112,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       License Items: {licenseItems.length} | 
                       Total Cost: ${licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
                     </div>
+                    <Button 
+                      onClick={() => handleSave(false)}
+                      disabled={updateBomMutation.isPending}
+                      size="sm"
+                      data-testid="button-save-license"
+                    >
+                      <Save className="w-4 h-4 mr-2" />
+                      Save License Items
+                    </Button>
                   </div>
                 </TabsContent>
 
@@ -1262,6 +1271,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       Consulting Items: {consultingItems.length} | 
                       Total Cost: ${consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
                     </div>
+                    <Button 
+                      onClick={() => handleSave(false)}
+                      disabled={updateBomMutation.isPending}
+                      size="sm"
+                      data-testid="button-save-consulting"
+                    >
+                      <Save className="w-4 h-4 mr-2" />
+                      Save Consulting Items
+                    </Button>
                   </div>
                 </TabsContent>
 
@@ -1412,6 +1430,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                       BAU Items: {bauItems.length} | 
                       Total Cost: ${bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
                     </div>
+                    <Button 
+                      onClick={() => handleSave(false)}
+                      disabled={updateBomMutation.isPending}
+                      size="sm"
+                      data-testid="button-save-bau"
+                    >
+                      <Save className="w-4 h-4 mr-2" />
+                      Save BAU Items
+                    </Button>
                   </div>
                 </TabsContent>
               </Tabs>
