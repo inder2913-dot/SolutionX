@@ -240,6 +240,18 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const [bomDescription, setBomDescription] = useState('');
   const [selectedCurrency, setSelectedCurrency] = useState(CURRENCIES[0]); // Default to USD
   
+  // Location settings state
+  const [locationSettings, setLocationSettings] = useState({
+    offshore: {
+      country: '',
+      wagesPerHour: 35
+    },
+    onsite: {
+      country: '',
+      wagesPerHour: 150
+    }
+  });
+  
   // Helper function to format currency
   const formatCurrency = (amount: number) => {
     return `${selectedCurrency.symbol}${amount.toLocaleString()}`;
@@ -788,6 +800,83 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     ))}
                   </SelectContent>
                 </Select>
+              </div>
+
+              {/* Location Settings */}
+              <div className="flex items-center gap-4 border-l pl-4">
+                {/* Offshore Settings */}
+                <div className="flex items-center gap-2">
+                  <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
+                  <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                    setLocationSettings(prev => ({
+                      ...prev,
+                      offshore: { ...prev.offshore, country: value }
+                    }));
+                  }}>
+                    <SelectTrigger className="w-36">
+                      <SelectValue placeholder="Country" />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-64 overflow-y-auto">
+                      {COUNTRIES.map((country) => (
+                        <SelectItem key={country} value={country}>
+                          {country}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={locationSettings.offshore.wagesPerHour}
+                      onChange={(e) => setLocationSettings(prev => ({
+                        ...prev,
+                        offshore: { ...prev.offshore, wagesPerHour: Number(e.target.value) }
+                      }))}
+                      className="w-20 text-xs"
+                      placeholder="Wages/Hr"
+                    />
+                    <span className="text-xs text-muted-foreground">/hr</span>
+                  </div>
+                </div>
+
+                {/* Onsite Settings */}
+                <div className="flex items-center gap-2">
+                  <Label className="text-sm font-medium whitespace-nowrap text-green-600">Onsite:</Label>
+                  <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                    setLocationSettings(prev => ({
+                      ...prev,
+                      onsite: { ...prev.onsite, country: value }
+                    }));
+                  }}>
+                    <SelectTrigger className="w-36">
+                      <SelectValue placeholder="Country" />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-64 overflow-y-auto">
+                      {COUNTRIES.map((country) => (
+                        <SelectItem key={country} value={country}>
+                          {country}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={locationSettings.onsite.wagesPerHour}
+                      onChange={(e) => setLocationSettings(prev => ({
+                        ...prev,
+                        onsite: { ...prev.onsite, wagesPerHour: Number(e.target.value) }
+                      }))}
+                      className="w-20 text-xs"
+                      placeholder="Wages/Hr"
+                    />
+                    <span className="text-xs text-muted-foreground">/hr</span>
+                  </div>
+                </div>
               </div>
               
               <div className="flex gap-2">
