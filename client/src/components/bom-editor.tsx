@@ -442,7 +442,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       if (bom.currency) {
         setSelectedCurrency(bom.currency);
       }
+      
+      // Load consulting location settings - prioritize new format over old
       if (bom.consultingLocationSettings) {
+        // Use new format (consulting_location_settings column)
         setConsultingLocationSettings({
           offshore: {
             country: bom.consultingLocationSettings.offshore?.country || '',
@@ -455,23 +458,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
             workingHoursPerDay: bom.consultingLocationSettings.onsite?.workingHoursPerDay || ''
           }
         });
-      }
-      if (bom.bauLocationSettings) {
-        setBauLocationSettings({
-          offshore: {
-            country: bom.bauLocationSettings.offshore?.country || '',
-            wagesPerHour: bom.bauLocationSettings.offshore?.wagesPerHour || 35,
-            workingHoursPerDay: bom.bauLocationSettings.offshore?.workingHoursPerDay || ''
-          },
-          onsite: {
-            country: bom.bauLocationSettings.onsite?.country || '',
-            wagesPerHour: bom.bauLocationSettings.onsite?.wagesPerHour || 150,
-            workingHoursPerDay: bom.bauLocationSettings.onsite?.workingHoursPerDay || ''
-          }
-        });
-      }
-      // For backward compatibility with old BOMs
-      if (bom.locationSettings) {
+      } else if (bom.locationSettings) {
+        // Fallback to old format ONLY if new format doesn't exist
         const normalizedSettings = {
           offshore: {
             country: bom.locationSettings.offshore?.country || '',
@@ -485,6 +473,37 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           }
         };
         setConsultingLocationSettings(normalizedSettings);
+      }
+      
+      // Load BAU location settings - prioritize new format over old
+      if (bom.bauLocationSettings) {
+        // Use new format (bau_location_settings column)
+        setBauLocationSettings({
+          offshore: {
+            country: bom.bauLocationSettings.offshore?.country || '',
+            wagesPerHour: bom.bauLocationSettings.offshore?.wagesPerHour || 35,
+            workingHoursPerDay: bom.bauLocationSettings.offshore?.workingHoursPerDay || ''
+          },
+          onsite: {
+            country: bom.bauLocationSettings.onsite?.country || '',
+            wagesPerHour: bom.bauLocationSettings.onsite?.wagesPerHour || 150,
+            workingHoursPerDay: bom.bauLocationSettings.onsite?.workingHoursPerDay || ''
+          }
+        });
+      } else if (bom.locationSettings) {
+        // Fallback to old format ONLY if new format doesn't exist
+        const normalizedSettings = {
+          offshore: {
+            country: bom.locationSettings.offshore?.country || '',
+            wagesPerHour: bom.locationSettings.offshore?.wagesPerHour || 35,
+            workingHoursPerDay: bom.locationSettings.offshore?.workingHoursPerDay || ''
+          },
+          onsite: {
+            country: bom.locationSettings.onsite?.country || '',
+            wagesPerHour: bom.locationSettings.onsite?.wagesPerHour || 150,
+            workingHoursPerDay: bom.locationSettings.onsite?.workingHoursPerDay || ''
+          }
+        };
         setBauLocationSettings(normalizedSettings);
       }
       if (bom.manuallyOverriddenItems) {
