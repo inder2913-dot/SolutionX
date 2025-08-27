@@ -270,6 +270,30 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       },
       {
         id: 'overall-4',
+        category: 'Assist Module Pack English',
+        item: '',
+        description: '',
+        quantity: 1,
+        unit: '$',
+        unitCost: 0,
+        totalCost: 0,
+        vendor: '$',
+        notes: ''
+      },
+      {
+        id: 'overall-5',
+        category: 'Consulting, Governance and Implementation',
+        item: '',
+        description: '',
+        quantity: 1,
+        unit: '$',
+        unitCost: 0,
+        totalCost: 0,
+        vendor: '$',
+        notes: ''
+      },
+      {
+        id: 'overall-6',
         category: 'Consulting, Governance and Implementation',
         item: 'Fixed / OneTime',
         description: '',
@@ -281,7 +305,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         notes: 'No markup added'
       },
       {
-        id: 'overall-5',
+        id: 'overall-7',
         category: 'BAU',
         item: 'Resource/annum',
         description: '',
