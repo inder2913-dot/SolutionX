@@ -322,6 +322,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       // Restore manually overridden items if saved
       if (bom.manuallyOverriddenItems) {
+        console.log('Restoring manually overridden items:', bom.manuallyOverriddenItems);
         setManuallyOverriddenItems(new Set(bom.manuallyOverriddenItems));
       }
     }
@@ -340,16 +341,20 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Update countries for existing items when global location settings change (only if not manually overridden and no existing country)
   useEffect(() => {
+    console.log('Location settings effect running. manuallyOverriddenItems:', Array.from(manuallyOverriddenItems));
     if (bom && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
       // Update consulting items based on their location type, but only if not manually overridden AND no existing country
       setConsultingItems(items => items.map(item => {
-        if (item.location && !manuallyOverriddenItems.has(item.id) && !item.country) {
+        const shouldUpdate = item.location && !manuallyOverriddenItems.has(item.id) && !item.country;
+        console.log(`Item ${item.id}: location=${item.location}, country=${item.country}, overridden=${manuallyOverriddenItems.has(item.id)}, shouldUpdate=${shouldUpdate}`);
+        if (shouldUpdate) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
           } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
             newItem.country = locationSettings.onsite.country;
           }
+          console.log(`Updated ${item.id} country to:`, newItem.country);
           return newItem;
         }
         return item;
@@ -357,13 +362,16 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       // Update BAU items based on their location type, but only if not manually overridden AND no existing country
       setBauItems(items => items.map(item => {
-        if (item.location && !manuallyOverriddenItems.has(item.id) && !item.country) {
+        const shouldUpdate = item.location && !manuallyOverriddenItems.has(item.id) && !item.country;
+        console.log(`BAU Item ${item.id}: location=${item.location}, country=${item.country}, overridden=${manuallyOverriddenItems.has(item.id)}, shouldUpdate=${shouldUpdate}`);
+        if (shouldUpdate) {
           const newItem = { ...item };
           if (item.location === 'Offshore' && locationSettings.offshore.country) {
             newItem.country = locationSettings.offshore.country;
           } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
             newItem.country = locationSettings.onsite.country;
           }
+          console.log(`Updated BAU ${item.id} country to:`, newItem.country);
           return newItem;
         }
         return item;
