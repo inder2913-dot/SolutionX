@@ -69,6 +69,29 @@ const DESCRIPTIONS = [
   'ITO - IMS - Project Coordination'
 ];
 
+const LOCATIONS = [
+  'Offshore',
+  'Onsite'
+];
+
+const COUNTRIES = [
+  'Afghanistan', 'Albania', 'Algeria', 'Argentina', 'Armenia', 'Australia',
+  'Austria', 'Azerbaijan', 'Bahrain', 'Bangladesh', 'Belarus', 'Belgium',
+  'Bolivia', 'Bosnia and Herzegovina', 'Brazil', 'Bulgaria', 'Cambodia', 'Canada',
+  'Chile', 'China', 'Colombia', 'Croatia', 'Czech Republic', 'Denmark',
+  'Ecuador', 'Egypt', 'Estonia', 'Finland', 'France', 'Georgia',
+  'Germany', 'Ghana', 'Greece', 'Hungary', 'Iceland', 'India',
+  'Indonesia', 'Iran', 'Iraq', 'Ireland', 'Israel', 'Italy',
+  'Japan', 'Jordan', 'Kazakhstan', 'Kenya', 'Kuwait', 'Latvia',
+  'Lebanon', 'Lithuania', 'Luxembourg', 'Malaysia', 'Mexico', 'Morocco',
+  'Nepal', 'Netherlands', 'New Zealand', 'Nigeria', 'Norway', 'Pakistan',
+  'Peru', 'Philippines', 'Poland', 'Portugal', 'Qatar', 'Romania',
+  'Russia', 'Saudi Arabia', 'Serbia', 'Singapore', 'Slovakia', 'Slovenia',
+  'South Africa', 'South Korea', 'Spain', 'Sri Lanka', 'Sweden', 'Switzerland',
+  'Thailand', 'Turkey', 'UAE', 'Ukraine', 'United Kingdom', 'United States',
+  'Uruguay', 'Vietnam'
+];
+
 const CURRENCIES = [
   { code: 'USD', symbol: '$', name: 'US Dollar' },
   { code: 'EUR', symbol: '€', name: 'Euro' },
@@ -347,7 +370,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       vendor: '',
       notes: '',
       duration: 12,
-      durationUnit: 'Weeks'
+      durationUnit: 'Weeks',
+      location: '',
+      country: ''
     };
     setConsultingItems([...consultingItems, newItem]);
   };
@@ -365,7 +390,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       vendor: '',
       notes: '',
       duration: 12,
-      durationUnit: 'Months'
+      durationUnit: 'Months',
+      location: '',
+      country: ''
     };
     setBauItems([...bauItems, newItem]);
   };
@@ -1232,6 +1259,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-3 text-left text-sm font-medium">FTE</th>
                           <th className="p-3 text-left text-sm font-medium">Wages/Per Hour</th>
                           <th className="p-3 text-left text-sm font-medium">Working Hours/Day</th>
+                          <th className="p-3 text-left text-sm font-medium">Location</th>
+                          <th className="p-3 text-left text-sm font-medium">Country</th>
                           <th className="p-3 text-left text-sm font-medium">Total Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Vendor</th>
                           <th className="p-3 text-left text-sm font-medium">Duration</th>
@@ -1298,6 +1327,40 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                                 onChange={(e) => updateConsultingItem(item.id, 'workingHoursPerDay', Number(e.target.value))}
                                 className="min-w-[90px] text-xs"
                               />
+                            </td>
+                            <td className="p-2 text-xs">
+                              <Select
+                                value={item.location || ''}
+                                onValueChange={(value) => updateConsultingItem(item.id, 'location', value)}
+                              >
+                                <SelectTrigger className="min-w-[90px] text-xs">
+                                  <SelectValue placeholder="Location" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {LOCATIONS.map((location) => (
+                                    <SelectItem key={location} value={location}>
+                                      {location}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            </td>
+                            <td className="p-2 text-xs">
+                              <Select
+                                value={item.country || ''}
+                                onValueChange={(value) => updateConsultingItem(item.id, 'country', value)}
+                              >
+                                <SelectTrigger className="min-w-[120px] text-xs">
+                                  <SelectValue placeholder="Country" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {COUNTRIES.map((country) => (
+                                    <SelectItem key={country} value={country}>
+                                      {country}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
@@ -1395,6 +1458,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-3 text-left text-sm font-medium">FTE</th>
                           <th className="p-3 text-left text-sm font-medium">Wages/Per Hour</th>
                           <th className="p-3 text-left text-sm font-medium">Working Hours/Day</th>
+                          <th className="p-3 text-left text-sm font-medium">Location</th>
+                          <th className="p-3 text-left text-sm font-medium">Country</th>
                           <th className="p-3 text-left text-sm font-medium">Total Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Vendor</th>
                           <th className="p-3 text-left text-sm font-medium">Duration</th>
@@ -1461,6 +1526,40 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                                 onChange={(e) => updateBauItem(item.id, 'workingHoursPerDay', Number(e.target.value))}
                                 className="min-w-[90px] text-xs"
                               />
+                            </td>
+                            <td className="p-2 text-xs">
+                              <Select
+                                value={item.location || ''}
+                                onValueChange={(value) => updateBauItem(item.id, 'location', value)}
+                              >
+                                <SelectTrigger className="min-w-[90px] text-xs">
+                                  <SelectValue placeholder="Location" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {LOCATIONS.map((location) => (
+                                    <SelectItem key={location} value={location}>
+                                      {location}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            </td>
+                            <td className="p-2 text-xs">
+                              <Select
+                                value={item.country || ''}
+                                onValueChange={(value) => updateBauItem(item.id, 'country', value)}
+                              >
+                                <SelectTrigger className="min-w-[120px] text-xs">
+                                  <SelectValue placeholder="Country" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {COUNTRIES.map((country) => (
+                                    <SelectItem key={country} value={country}>
+                                      {country}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
