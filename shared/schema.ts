@@ -1,0 +1,84 @@
+import { sql } from "drizzle-orm";
+import { pgTable, text, varchar, timestamp, integer, jsonb } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const users = pgTable("users", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  email: text("email").notNull().unique(),
+  role: text("role").notNull().default("employee"),
+  createdAt: timestamp("created_at").default(sql`now()`).notNull(),
+});
+
+export const projects = pgTable("projects", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  description: text("description"),
+  status: text("status").notNull().default("active"),
+  ownerId: varchar("owner_id").references(() => users.id).notNull(),
+  createdAt: timestamp("created_at").default(sql`now()`).notNull(),
+  updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
+});
+
+export const boms = pgTable("boms", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  description: text("description"),
+  projectId: varchar("project_id").references(() => projects.id).notNull(),
+  ownerId: varchar("owner_id").references(() => users.id).notNull(),
+  status: text("status").notNull().default("draft"),
+  version: text("version").notNull().default("1.0"),
+  items: jsonb("items").notNull().default('[]'),
+  totalItems: integer("total_items").notNull().default(0),
+  createdAt: timestamp("created_at").default(sql`now()`).notNull(),
+  updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
+});
+
+export const solutions = pgTable("solutions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  description: text("description"),
+  category: text("category").notNull(),
+  ownerId: varchar("owner_id").references(() => users.id).notNull(),
+  status: text("status").notNull().default("draft"),
+  content: jsonb("content").notNull().default('{}'),
+  tags: jsonb("tags").notNull().default('[]'),
+  createdAt: timestamp("created_at").default(sql`now()`).notNull(),
+  updatedAt: timestamp("updated_at").default(sql`now()`).notNull(),
+});
+
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertProjectSchema = createInsertSchema(projects).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertBomSchema = createInsertSchema(boms).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertSolutionSchema = createInsertSchema(solutions).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type User = typeof users.$inferSelect;
+export type InsertProject = z.infer<typeof insertProjectSchema>;
+export type Project = typeof projects.$inferSelect;
+export type InsertBom = z.infer<typeof insertBomSchema>;
+export type Bom = typeof boms.$inferSelect;
+export type InsertSolution = z.infer<typeof insertSolutionSchema>;
+export type Solution = typeof solutions.$inferSelect;
