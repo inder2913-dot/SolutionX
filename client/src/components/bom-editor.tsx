@@ -1061,9 +1061,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     });
                   }}>
                     <SelectTrigger className="w-32">
-                      <SelectValue placeholder="Country">
-                        {locationSettings.offshore.country || "Country"}
-                      </SelectValue>
+                      <SelectValue placeholder="Country" />
                     </SelectTrigger>
                     <SelectContent className="max-h-64 overflow-y-auto">
                       {COUNTRIES.map((country) => (
@@ -1105,9 +1103,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     });
                   }}>
                     <SelectTrigger className="w-32">
-                      <SelectValue placeholder="Country">
-                        {locationSettings.onsite.country || "Country"}
-                      </SelectValue>
+                      <SelectValue placeholder="Country" />
                     </SelectTrigger>
                     <SelectContent className="max-h-64 overflow-y-auto">
                       {COUNTRIES.map((country) => (
