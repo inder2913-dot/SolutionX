@@ -278,8 +278,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       item: '',
       description: '',
       quantity: 1,
-      unit: '',
-      unitCost: 0,
+      wagesPerHour: 75,
+      workingHoursPerDay: 8,
       totalCost: 0,
       vendor: '',
       notes: '',
@@ -296,8 +296,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       item: '',
       description: '',
       quantity: 1,
-      unit: '',
-      unitCost: 0,
+      wagesPerHour: 75,
+      workingHoursPerDay: 8,
       totalCost: 0,
       vendor: '',
       notes: '',
@@ -1162,7 +1162,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-3 text-left text-sm font-medium">Component</th>
                           <th className="p-3 text-left text-sm font-medium">Description</th>
                           <th className="p-3 text-left text-sm font-medium">FTE</th>
-                          <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Wages/Per Hour</th>
+                          <th className="p-3 text-left text-sm font-medium">Working Hours/Day</th>
                           <th className="p-3 text-left text-sm font-medium">Total Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Vendor</th>
                           <th className="p-3 text-left text-sm font-medium">Duration</th>
@@ -1213,14 +1214,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               <Input
                                 type="number"
                                 step="0.01"
-                                value={item.unitCost || 0}
-                                onChange={(e) => updateConsultingItem(item.id, 'unitCost', Number(e.target.value))}
+                                value={item.wagesPerHour || 75}
+                                onChange={(e) => updateConsultingItem(item.id, 'wagesPerHour', Number(e.target.value))}
+                                className="min-w-[90px] text-xs"
+                              />
+                            </td>
+                            <td className="p-2 text-xs">
+                              <Input
+                                type="number"
+                                step="0.5"
+                                value={item.workingHoursPerDay || 8}
+                                onChange={(e) => updateConsultingItem(item.id, 'workingHoursPerDay', Number(e.target.value))}
                                 className="min-w-[90px] text-xs"
                               />
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                ${(item.totalCost || 0).toLocaleString()}
+                                ${((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)).toLocaleString()}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -1281,7 +1291,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       Consulting Items: {consultingItems.length} | 
-                      Total Cost: ${consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+                      Total Cost: ${consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0).toLocaleString()}
                     </div>
                     <Button 
                       onClick={() => handleSave(false)}
@@ -1312,7 +1322,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-3 text-left text-sm font-medium">Component</th>
                           <th className="p-3 text-left text-sm font-medium">Description</th>
                           <th className="p-3 text-left text-sm font-medium">FTE</th>
-                          <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Wages/Per Hour</th>
+                          <th className="p-3 text-left text-sm font-medium">Working Hours/Day</th>
                           <th className="p-3 text-left text-sm font-medium">Total Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Vendor</th>
                           <th className="p-3 text-left text-sm font-medium">Duration</th>
@@ -1363,14 +1374,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                               <Input
                                 type="number"
                                 step="0.01"
-                                value={item.unitCost || 0}
-                                onChange={(e) => updateBauItem(item.id, 'unitCost', Number(e.target.value))}
+                                value={item.wagesPerHour || 75}
+                                onChange={(e) => updateBauItem(item.id, 'wagesPerHour', Number(e.target.value))}
+                                className="min-w-[90px] text-xs"
+                              />
+                            </td>
+                            <td className="p-2 text-xs">
+                              <Input
+                                type="number"
+                                step="0.5"
+                                value={item.workingHoursPerDay || 8}
+                                onChange={(e) => updateBauItem(item.id, 'workingHoursPerDay', Number(e.target.value))}
                                 className="min-w-[90px] text-xs"
                               />
                             </td>
                             <td className="p-2 text-xs">
                               <div className="min-w-[100px] font-medium text-xs">
-                                ${(item.totalCost || 0).toLocaleString()}
+                                ${((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)).toLocaleString()}
                               </div>
                             </td>
                             <td className="p-2 text-xs">
@@ -1431,7 +1451,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   <div className="flex items-center justify-between pt-4 border-t mt-6">
                     <div className="text-sm text-muted-foreground">
                       BAU Items: {bauItems.length} | 
-                      Total Cost: ${bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+                      Total Cost: ${bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0).toLocaleString()}
                     </div>
                     <Button 
                       onClick={() => handleSave(false)}
@@ -1450,8 +1470,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <div className="text-sm font-medium">
                   <strong>TCO 5 yrs:</strong> All Items: {bomItems.length + consultingItems.length + bauItems.length + licenseItems.length} | 
                   Total Cost: ${(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
-                              consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) +
-                              bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) +
+                              consultingItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0) +
+                              bauItems.reduce((sum, item) => sum + ((item.wagesPerHour || 75) * (item.workingHoursPerDay || 8) * (item.duration || 12) * (item.quantity || 1)), 0) +
                               licenseItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
                 </div>
               </div>
