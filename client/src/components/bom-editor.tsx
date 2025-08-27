@@ -319,7 +319,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     deviceCountLabel: 'Device Count',
     assistModuleLabel: 'Assist Module Pack',
     assistModuleUnitCost: 5,
-    assistModuleQuantity: 100
+    assistModuleQuantity: 100,
+    licenseDeviceCount: 4800,
+    aiLicenseDeviceCount: 4800
   });
 
   // Initialize form data when BOM loads
@@ -671,7 +673,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           ...updatedItems[0],
           category: config.licenseLabel,
           item: config.licenseLabel,
-          quantity: config.deviceCount,
+          quantity: config.licenseDeviceCount,
           unitCost: config.licenseUnitCost,
           notes: updatedItems[0].notes || 'Updated from TDx Configuration'
         };
@@ -683,7 +685,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           ...updatedItems[1],
           category: config.aiLicenseLabel,
           item: config.aiLicenseLabel,
-          quantity: config.deviceCount,
+          quantity: config.aiLicenseDeviceCount,
           unitCost: config.aiLicenseUnitCost,
           notes: updatedItems[1].notes || 'Updated from TDx Configuration'
         };
@@ -1557,14 +1559,14 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             <label className="text-xs text-muted-foreground">Device Count</label>
                             <Input
                               type="number"
-                              value={config.deviceCount}
-                              onChange={(e) => setConfig({...config, deviceCount: Number(e.target.value)})}
+                              value={config.licenseDeviceCount}
+                              onChange={(e) => setConfig({...config, licenseDeviceCount: Number(e.target.value)})}
                               className="mt-1"
                             />
                           </div>
                         </div>
                         <div className="mt-2 text-xs text-muted-foreground">
-                          Total: {formatCurrency(config.deviceCount * config.licenseUnitCost)}
+                          Total: {formatCurrency(config.licenseDeviceCount * config.licenseUnitCost)}
                         </div>
                       </div>
                     </div>
@@ -1593,14 +1595,14 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             <label className="text-xs text-muted-foreground">Device Count</label>
                             <Input
                               type="number"
-                              value={config.deviceCount}
-                              onChange={(e) => setConfig({...config, deviceCount: Number(e.target.value)})}
+                              value={config.aiLicenseDeviceCount}
+                              onChange={(e) => setConfig({...config, aiLicenseDeviceCount: Number(e.target.value)})}
                               className="mt-1"
                             />
                           </div>
                         </div>
                         <div className="mt-2 text-xs text-muted-foreground">
-                          Total: {formatCurrency(config.deviceCount * config.aiLicenseUnitCost)}
+                          Total: {formatCurrency(config.aiLicenseDeviceCount * config.aiLicenseUnitCost)}
                         </div>
                       </div>
                     </div>
@@ -1644,8 +1646,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   
                   <div className="mt-4 p-3 bg-blue-50 rounded border">
                     <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> License: {formatCurrency(config.deviceCount * config.licenseUnitCost)} | 
-                      AI: {formatCurrency(config.deviceCount * config.aiLicenseUnitCost)} |
+                      <strong>Preview:</strong> License: {formatCurrency(config.licenseDeviceCount * config.licenseUnitCost)} | 
+                      AI: {formatCurrency(config.aiLicenseDeviceCount * config.aiLicenseUnitCost)} |
                       Assist: {formatCurrency(config.assistModuleQuantity * config.assistModuleUnitCost)}
                     </p>
                   </div>
