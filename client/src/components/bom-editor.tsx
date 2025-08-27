@@ -1771,7 +1771,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             value={consultingLocationSettings.offshore.workingHoursPerDay}
                             onChange={(e) => setConsultingLocationSettings({
                               ...consultingLocationSettings,
-                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: e.target.value }
                             })}
                             className="mt-1"
                             placeholder=""
@@ -1826,7 +1826,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             value={consultingLocationSettings.onsite.workingHoursPerDay}
                             onChange={(e) => setConsultingLocationSettings({
                               ...consultingLocationSettings,
-                              onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
+                              onsite: { ...consultingLocationSettings.onsite, workingHoursPerDay: e.target.value }
                             })}
                             className="mt-1"
                             placeholder=""
