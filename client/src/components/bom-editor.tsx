@@ -152,7 +152,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       unitCost: 0,
       totalCost: 0,
       vendor: '',
-      notes: ''
+      notes: '',
+      duration: 12,
+      durationUnit: 'Weeks'
     };
     setConsultingItems([...consultingItems, newItem]);
   };
@@ -168,7 +170,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       unitCost: 0,
       totalCost: 0,
       vendor: '',
-      notes: ''
+      notes: '',
+      duration: 12,
+      durationUnit: 'Months'
     };
     setBauItems([...bauItems, newItem]);
   };
@@ -323,7 +327,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         unitCost: config.consultingRate,
         totalCost: config.consultingRate,
         vendor: 'Vendor',
-        notes: 'Presto rates'
+        notes: 'Presto rates',
+        duration: config.consultingWeeks,
+        durationUnit: 'Weeks'
       }
     ];
 
@@ -339,7 +345,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         unitCost: config.bauWeeklyRate * 52, // Annual cost
         totalCost: config.bauResources * config.bauWeeklyRate * 52,
         vendor: 'Vendor',
-        notes: 'ITO - IMS - Workplace Engineering Track Specialist'
+        notes: 'ITO - IMS - Workplace Engineering Track Specialist',
+        duration: config.dealDuration,
+        durationUnit: config.dealDurationUnit
       }
     ];
 
@@ -920,6 +928,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Total Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Vendor</th>
+                          <th className="p-3 text-left text-sm font-medium">Duration</th>
+                          <th className="p-3 text-left text-sm font-medium">Duration Unit</th>
                           <th className="p-3 text-left text-sm font-medium">Notes</th>
                           <th className="p-3 text-left text-sm font-medium">Actions</th>
                         </tr>
@@ -991,6 +1001,29 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                             </td>
                             <td className="p-3">
                               <Input
+                                type="number"
+                                value={item.duration || 0}
+                                onChange={(e) => updateConsultingItem(item.id, 'duration', Number(e.target.value))}
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Select
+                                value={item.durationUnit || 'Weeks'}
+                                onValueChange={(value) => updateConsultingItem(item.id, 'durationUnit', value)}
+                              >
+                                <SelectTrigger className="min-w-[80px]">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="Weeks">Weeks</SelectItem>
+                                  <SelectItem value="Months">Months</SelectItem>
+                                  <SelectItem value="Years">Years</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </td>
+                            <td className="p-3">
+                              <Input
                                 value={item.notes || ''}
                                 onChange={(e) => updateConsultingItem(item.id, 'notes', e.target.value)}
                                 placeholder="Notes"
@@ -1042,6 +1075,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Total Cost</th>
                           <th className="p-3 text-left text-sm font-medium">Vendor</th>
+                          <th className="p-3 text-left text-sm font-medium">Duration</th>
+                          <th className="p-3 text-left text-sm font-medium">Duration Unit</th>
                           <th className="p-3 text-left text-sm font-medium">Notes</th>
                           <th className="p-3 text-left text-sm font-medium">Actions</th>
                         </tr>
@@ -1110,6 +1145,29 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                                 placeholder="Vendor"
                                 className="min-w-[100px]"
                               />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                type="number"
+                                value={item.duration || 0}
+                                onChange={(e) => updateBauItem(item.id, 'duration', Number(e.target.value))}
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Select
+                                value={item.durationUnit || 'Months'}
+                                onValueChange={(value) => updateBauItem(item.id, 'durationUnit', value)}
+                              >
+                                <SelectTrigger className="min-w-[80px]">
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="Weeks">Weeks</SelectItem>
+                                  <SelectItem value="Months">Months</SelectItem>
+                                  <SelectItem value="Years">Years</SelectItem>
+                                </SelectContent>
+                              </Select>
                             </td>
                             <td className="p-3">
                               <Input
