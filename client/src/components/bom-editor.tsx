@@ -173,6 +173,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     bauResources: 1,
     bauWeeks: 52, // BAU duration in weeks (1 year default)
     resourceBand: 'G7-G10 (Offshore)',
+    bauResourceBand: 'G7-G10 (Offshore)',
     dealDuration: 12,
     dealDurationUnit: 'Months'
   });
@@ -795,7 +796,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <TabsContent value="consulting" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
-                      <Label htmlFor="consulting-hourly-rate">Hourly Rate ($)</Label>
+                      <Label htmlFor="consulting-hourly-rate">Consulting Hourly Rate ($)</Label>
                       <Input
                         id="consulting-hourly-rate"
                         type="number"
@@ -807,7 +808,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     </div>
                     
                     <div>
-                      <Label htmlFor="consulting-per-day-hours">Per Day Hours</Label>
+                      <Label htmlFor="consulting-per-day-hours">Consulting Per Day Hours</Label>
                       <Input
                         id="consulting-per-day-hours"
                         type="number"
@@ -844,7 +845,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   
                   <div className="grid grid-cols-1 md:grid-cols-1 gap-4 mt-4">
                     <div>
-                      <Label htmlFor="resource-band">Resource Band</Label>
+                      <Label htmlFor="resource-band">Consulting Resource Band</Label>
                       <Select 
                         value={config.resourceBand} 
                         onValueChange={(value) => setConfig({...config, resourceBand: value})}
@@ -923,11 +924,33 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     </div>
                   </div>
                   
+                  <div className="grid grid-cols-1 md:grid-cols-1 gap-4 mt-4">
+                    <div>
+                      <Label htmlFor="bau-resource-band">BAU Resource Band</Label>
+                      <Select 
+                        value={config.bauResourceBand} 
+                        onValueChange={(value) => setConfig({...config, bauResourceBand: value})}
+                      >
+                        <SelectTrigger className="mt-1 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="G7-G10 (Offshore)">G7-G10 (Offshore)</SelectItem>
+                          <SelectItem value="G5-G6 (Offshore)">G5-G6 (Offshore)</SelectItem>
+                          <SelectItem value="G3-G4 (Offshore)">G3-G4 (Offshore)</SelectItem>
+                          <SelectItem value="Senior (Band 3)">Senior (Band 3)</SelectItem>
+                          <SelectItem value="Mid-Level (Band 2)">Mid-Level (Band 2)</SelectItem>
+                          <SelectItem value="Junior (Band 1)">Junior (Band 1)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
                   
                   <div className="mt-4 p-3 bg-blue-50 rounded border">
                     <p className="text-sm text-blue-800">
                       <strong>Preview:</strong> BAU: ${(config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources).toLocaleString()} | 
-                      Duration: {config.bauWeeks} Weeks
+                      Duration: {config.bauWeeks} Weeks | 
+                      Band: {config.bauResourceBand}
                     </p>
                   </div>
                 </TabsContent>
