@@ -885,6 +885,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   };
 
   const applyConfigurationWithCurrentState = () => {
+    // DEBUG: Log current configuration values
+    console.log("🔍 APPLY CONFIG DEBUG:", {
+      offshore: consultingLocationSettings.offshore,
+      onsite: consultingLocationSettings.onsite
+    });
+    
     // Update existing Consulting items with location settings - FORCE UPDATE values
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
