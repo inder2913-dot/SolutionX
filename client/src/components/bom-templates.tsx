@@ -49,38 +49,137 @@ interface BomTemplate {
 
 const predefinedTemplates: BomTemplate[] = [
   {
-    id: "template-1",
-    name: "Digital Workplace Platform (DWP) Commercial",
-    description: "Comprehensive BOM for digital workplace transformation including collaboration tools, productivity software, and infrastructure",
+    id: "template-dwp-1",
+    name: "TDx Solution BOM",
+    description: "Technical Documentation and Knowledge Management platform with advanced collaboration features",
     category: "Digital Workplace(DWP)",
-    tags: ["digital-workplace", "collaboration", "productivity"],
+    tags: ["tdx", "documentation", "knowledge-management"],
     items: [
-      // Collaboration Tools
-      { category: "Software", item: "Microsoft 365 E5 Licenses", description: "Enterprise productivity suite with advanced features", quantity: 1000, unit: "user licenses", unitCost: 57, totalCost: 57000, vendor: "Microsoft", notes: "Annual subscription" },
-      { category: "Software", item: "Teams Phone System", description: "Cloud-based telephony integration", quantity: 500, unit: "user licenses", unitCost: 8, totalCost: 4000, vendor: "Microsoft", notes: "Monthly recurring" },
-      { category: "Software", item: "SharePoint Online (Premium)", description: "Advanced document management and collaboration", quantity: 1000, unit: "user licenses", unitCost: 10, totalCost: 10000, vendor: "Microsoft", notes: "Monthly recurring" },
+      // Software Licenses
+      { category: "Software", item: "Confluence Data Center", description: "Enterprise wiki and documentation platform", quantity: 500, unit: "user licenses", unitCost: 12, totalCost: 6000, vendor: "Atlassian", notes: "Annual subscription" },
+      { category: "Software", item: "SharePoint Premium", description: "Advanced document management and search", quantity: 500, unit: "user licenses", unitCost: 15, totalCost: 7500, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Software", item: "Adobe Creative Cloud", description: "Content creation and design tools", quantity: 50, unit: "user licenses", unitCost: 53, totalCost: 2650, vendor: "Adobe", notes: "Monthly recurring" },
       
-      // Hardware & Infrastructure
-      { category: "Infrastructure", item: "Surface Pro Devices", description: "Modern workplace devices for hybrid work", quantity: 800, unit: "devices", unitCost: 1200, totalCost: 960000, vendor: "Microsoft" },
-      { category: "Infrastructure", item: "Docking Stations", description: "Universal docking stations for hot-desking", quantity: 300, unit: "units", unitCost: 180, totalCost: 54000, vendor: "Dell/Lenovo" },
-      { category: "Infrastructure", item: "Conference Room Equipment", description: "Teams Rooms certified hardware", quantity: 50, unit: "rooms", unitCost: 3500, totalCost: 175000, vendor: "Microsoft/Logitech" },
-      { category: "Infrastructure", item: "Network Upgrade", description: "WiFi 6 and network infrastructure", quantity: 1, unit: "project", unitCost: 150000, totalCost: 150000, vendor: "Cisco/Aruba" },
+      // Infrastructure
+      { category: "Infrastructure", item: "Content Management Servers", description: "High-performance content storage and processing", quantity: 3, unit: "servers", unitCost: 15000, totalCost: 45000, vendor: "Dell" },
+      { category: "Infrastructure", item: "Search Infrastructure", description: "Enterprise search and indexing platform", quantity: 2, unit: "appliances", unitCost: 25000, totalCost: 50000, vendor: "Elasticsearch" },
       
-      // Security & Management
-      { category: "Software", item: "Microsoft Defender for Business", description: "Advanced threat protection", quantity: 1000, unit: "user licenses", unitCost: 3, totalCost: 3000, vendor: "Microsoft", notes: "Monthly recurring" },
-      { category: "Software", item: "Intune Device Management", description: "Mobile device and application management", quantity: 1000, unit: "device licenses", unitCost: 6, totalCost: 6000, vendor: "Microsoft", notes: "Monthly recurring" },
-      
-      // Professional Services
-      { category: "Services", item: "Digital Workplace Consultancy", description: "Change management and adoption services", quantity: 6, unit: "months", unitCost: 25000, totalCost: 150000, vendor: "Hexaware" },
-      { category: "Services", item: "Migration Services", description: "Legacy system migration and data transfer", quantity: 1, unit: "project", unitCost: 85000, totalCost: 85000, vendor: "Hexaware" },
-      { category: "Services", item: "User Training & Adoption", description: "Comprehensive user training program", quantity: 1, unit: "package", unitCost: 45000, totalCost: 45000, vendor: "Hexaware" },
-      { category: "Services", item: "Ongoing Support (Year 1)", description: "24/7 support and maintenance", quantity: 12, unit: "months", unitCost: 12000, totalCost: 144000, vendor: "Hexaware" },
+      // Services
+      { category: "Services", item: "TDx Implementation", description: "Custom platform implementation and integration", quantity: 8, unit: "months", unitCost: 22000, totalCost: 176000, vendor: "Hexaware" },
+      { category: "Services", item: "Content Migration", description: "Legacy documentation migration services", quantity: 1, unit: "project", unitCost: 45000, totalCost: 45000, vendor: "Hexaware" },
+      { category: "Services", item: "User Training", description: "Platform training and adoption program", quantity: 1, unit: "package", unitCost: 25000, totalCost: 25000, vendor: "Hexaware" },
     ],
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
-    id: "template-2", 
+    id: "template-dwp-2",
+    name: "AugVue Solution BOM", 
+    description: "Augmented reality visualization platform for workplace productivity and training",
+    category: "Digital Workplace(DWP)",
+    tags: ["augvue", "augmented-reality", "visualization", "training"],
+    items: [
+      // AR Hardware
+      { category: "Hardware", item: "HoloLens 2 Devices", description: "Mixed reality headsets for AR applications", quantity: 100, unit: "devices", unitCost: 3500, totalCost: 350000, vendor: "Microsoft" },
+      { category: "Hardware", item: "AR Workstations", description: "High-performance workstations for AR development", quantity: 10, unit: "workstations", unitCost: 4500, totalCost: 45000, vendor: "Dell/HP" },
+      
+      // Software Platform
+      { category: "Software", item: "Unity Pro Licenses", description: "AR application development platform", quantity: 20, unit: "licenses", unitCost: 2040, totalCost: 40800, vendor: "Unity", notes: "Annual subscription" },
+      { category: "Software", item: "Vuforia Engine", description: "AR SDK and computer vision platform", quantity: 1, unit: "enterprise license", unitCost: 25000, totalCost: 25000, vendor: "PTC", notes: "Annual subscription" },
+      { category: "Software", item: "Azure Mixed Reality", description: "Cloud-based mixed reality services", quantity: 100, unit: "users", unitCost: 15, totalCost: 1500, vendor: "Microsoft", notes: "Monthly recurring" },
+      
+      // Professional Services
+      { category: "Services", item: "AugVue Platform Development", description: "Custom AR platform development and deployment", quantity: 12, unit: "months", unitCost: 35000, totalCost: 420000, vendor: "Hexaware" },
+      { category: "Services", item: "AR Content Creation", description: "3D modeling and AR experience development", quantity: 6, unit: "months", unitCost: 28000, totalCost: 168000, vendor: "Hexaware" },
+      { category: "Services", item: "Training & Support", description: "AR platform training and technical support", quantity: 1, unit: "package", unitCost: 35000, totalCost: 35000, vendor: "Hexaware" },
+    ],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "template-dwp-3",
+    name: "TPM Solution BOM",
+    description: "Technology Portfolio Management platform for IT asset and project portfolio optimization",
+    category: "Digital Workplace(DWP)",
+    tags: ["tpm", "portfolio-management", "asset-management"],
+    items: [
+      // Core Platform
+      { category: "Software", item: "ServiceNow IT Portfolio Management", description: "Enterprise portfolio and asset management", quantity: 200, unit: "user licenses", unitCost: 175, totalCost: 35000, vendor: "ServiceNow", notes: "Annual subscription" },
+      { category: "Software", item: "Microsoft Project Online", description: "Project management and collaboration", quantity: 100, unit: "user licenses", unitCost: 55, totalCost: 5500, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Software", item: "Power BI Premium", description: "Advanced analytics and reporting", quantity: 50, unit: "user licenses", unitCost: 20, totalCost: 1000, vendor: "Microsoft", notes: "Monthly recurring" },
+      
+      // Integration & Analytics
+      { category: "Software", item: "Azure Logic Apps", description: "Integration platform for data synchronization", quantity: 1, unit: "subscription", unitCost: 500, totalCost: 500, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Software", item: "Tableau Desktop", description: "Data visualization and business intelligence", quantity: 25, unit: "licenses", unitCost: 70, totalCost: 1750, vendor: "Salesforce", notes: "Monthly recurring" },
+      
+      // Infrastructure
+      { category: "Infrastructure", item: "Database Servers", description: "High-availability database infrastructure", quantity: 2, unit: "servers", unitCost: 18000, totalCost: 36000, vendor: "Dell" },
+      
+      // Services  
+      { category: "Services", item: "TPM Implementation", description: "Portfolio management platform implementation", quantity: 10, unit: "months", unitCost: 30000, totalCost: 300000, vendor: "Hexaware" },
+      { category: "Services", item: "Data Migration & Integration", description: "Legacy system data migration and integration", quantity: 1, unit: "project", unitCost: 65000, totalCost: 65000, vendor: "Hexaware" },
+      { category: "Services", item: "Training & Change Management", description: "User training and process optimization", quantity: 1, unit: "package", unitCost: 40000, totalCost: 40000, vendor: "Hexaware" },
+    ],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "template-dwp-4",
+    name: "Smart Devices Solution BOM",
+    description: "IoT and smart device management platform for workplace automation and monitoring",
+    category: "Digital Workplace(DWP)",
+    tags: ["smart-devices", "iot", "automation", "monitoring"],
+    items: [
+      // IoT Platform
+      { category: "Software", item: "Azure IoT Central", description: "Managed IoT application platform", quantity: 1000, unit: "devices", unitCost: 8, totalCost: 8000, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Software", item: "Power Platform", description: "Low-code development for IoT applications", quantity: 50, unit: "user licenses", unitCost: 40, totalCost: 2000, vendor: "Microsoft", notes: "Monthly recurring" },
+      
+      // Hardware & Devices
+      { category: "Hardware", item: "Smart Sensors", description: "Environmental and occupancy sensors", quantity: 500, unit: "sensors", unitCost: 120, totalCost: 60000, vendor: "Honeywell" },
+      { category: "Hardware", item: "IoT Gateways", description: "Edge computing and connectivity gateways", quantity: 20, unit: "gateways", unitCost: 800, totalCost: 16000, vendor: "Dell Edge" },
+      { category: "Hardware", item: "Smart Displays", description: "Interactive workplace displays and kiosks", quantity: 100, unit: "displays", unitCost: 1200, totalCost: 120000, vendor: "Microsoft Surface Hub" },
+      
+      // Connectivity & Infrastructure
+      { category: "Infrastructure", item: "Wireless Infrastructure Upgrade", description: "Enhanced WiFi and cellular connectivity", quantity: 1, unit: "project", unitCost: 75000, totalCost: 75000, vendor: "Cisco" },
+      { category: "Infrastructure", item: "Edge Computing Nodes", description: "Local processing and data aggregation", quantity: 10, unit: "nodes", unitCost: 5000, totalCost: 50000, vendor: "Dell" },
+      
+      // Services
+      { category: "Services", item: "Smart Devices Platform Implementation", description: "IoT platform setup and device integration", quantity: 8, unit: "months", unitCost: 25000, totalCost: 200000, vendor: "Hexaware" },
+      { category: "Services", item: "Device Management & Support", description: "Ongoing device management and maintenance", quantity: 12, unit: "months", unitCost: 15000, totalCost: 180000, vendor: "Hexaware" },
+    ],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "template-dwp-5",
+    name: "Endpoint Management Solution BOM",
+    description: "Comprehensive endpoint management and security platform for all workplace devices",
+    category: "Digital Workplace(DWP)",
+    tags: ["endpoint-management", "device-security", "mdm"],
+    items: [
+      // Core Platform
+      { category: "Software", item: "Microsoft Intune", description: "Mobile device and application management", quantity: 2000, unit: "device licenses", unitCost: 6, totalCost: 12000, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Software", item: "Microsoft Defender for Endpoint", description: "Advanced threat protection for devices", quantity: 2000, unit: "device licenses", unitCost: 3, totalCost: 6000, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Software", item: "Azure Active Directory Premium", description: "Identity and access management", quantity: 2000, unit: "user licenses", unitCost: 6, totalCost: 12000, vendor: "Microsoft", notes: "Monthly recurring" },
+      
+      // Security & Compliance
+      { category: "Software", item: "Microsoft Purview", description: "Data governance and compliance", quantity: 2000, unit: "user licenses", unitCost: 12, totalCost: 24000, vendor: "Microsoft", notes: "Monthly recurring" },
+      { category: "Software", item: "Windows Autopilot", description: "Zero-touch device deployment", quantity: 2000, unit: "devices", unitCost: 2, totalCost: 4000, vendor: "Microsoft", notes: "One-time setup" },
+      
+      // Infrastructure
+      { category: "Infrastructure", item: "Certificate Authority Infrastructure", description: "PKI for device certificates and encryption", quantity: 2, unit: "servers", unitCost: 15000, totalCost: 30000, vendor: "Microsoft/Dell" },
+      { category: "Infrastructure", item: "Content Distribution Network", description: "Software deployment and update distribution", quantity: 5, unit: "nodes", unitCost: 8000, totalCost: 40000, vendor: "Microsoft SCCM" },
+      
+      // Services
+      { category: "Services", item: "Endpoint Management Implementation", description: "Platform deployment and configuration", quantity: 6, unit: "months", unitCost: 30000, totalCost: 180000, vendor: "Hexaware" },
+      { category: "Services", item: "Security Policy Development", description: "Endpoint security policies and compliance", quantity: 1, unit: "project", unitCost: 45000, totalCost: 45000, vendor: "Hexaware" },
+      { category: "Services", item: "Migration & Training", description: "Device migration and user training", quantity: 1, unit: "package", unitCost: 55000, totalCost: 55000, vendor: "Hexaware" },
+    ],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "template-dito-1", 
     name: "Digital ITO Modernization Platform",
     description: "Complete BOM for Digital IT Operations transformation including automation, monitoring, and service management",
     category: "Digital ITO(DITO)",
@@ -110,7 +209,7 @@ const predefinedTemplates: BomTemplate[] = [
     updatedAt: new Date().toISOString(),
   },
   {
-    id: "template-3", 
+    id: "template-hcs-1", 
     name: "Hybrid Cloud Infrastructure Platform",
     description: "Enterprise hybrid cloud solution with on-premises and cloud integration, security, and management tools",
     category: "Hybrid Cloud Solutions",
