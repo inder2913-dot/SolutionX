@@ -189,6 +189,7 @@ export default function BOMTemplates() {
   const [selectedTemplate, setSelectedTemplate] = useState<BomTemplate | null>(null);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [projectName, setProjectName] = useState("");
+  const [dealName, setDealName] = useState("");
   const [templateTeam, setTemplateTeam] = useState("all");
   const [templateProduct, setTemplateProduct] = useState("all");
   const { toast } = useToast();
@@ -197,8 +198,12 @@ export default function BOMTemplates() {
     queryKey: ["/api/projects"],
   });
 
+  const { data: deals = [] } = useQuery({
+    queryKey: ["/api/deals"],
+  });
+
   const createBomFromTemplate = useMutation({
-    mutationFn: async (data: { templateId: string; projectId: string; bomName: string }) => {
+    mutationFn: async (data: { templateId: string; projectId: string; dealId?: string; bomName: string }) => {
       const template = predefinedTemplates.find(t => t.id === data.templateId);
       if (!template) throw new Error("Template not found");
       
@@ -206,6 +211,7 @@ export default function BOMTemplates() {
         name: data.bomName,
         description: `Generated from ${template.name} template`,
         projectId: data.projectId,
+        dealId: data.dealId || null,
         ownerId: "user-1", // Current user
         status: "draft",
         version: "1.0",
@@ -223,6 +229,7 @@ export default function BOMTemplates() {
       });
       setShowCreateDialog(false);
       setProjectName("");
+      setDealName("");
       setSelectedTemplate(null);
     },
     onError: () => {
@@ -478,6 +485,23 @@ export default function BOMTemplates() {
                             </SelectContent>
                           </Select>
                         </div>
+                        
+                        <div>
+                          <Label htmlFor="deal-select">Select Deal (Optional)</Label>
+                          <Select value={dealName} onValueChange={setDealName}>
+                            <SelectTrigger data-testid="select-deal">
+                              <SelectValue placeholder="Choose a deal" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="none">No Deal Selected</SelectItem>
+                              {deals.map((deal: any) => (
+                                <SelectItem key={deal.id} value={deal.id}>
+                                  {deal.dealName} - {deal.clientName}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
                       </div>
                       <DialogFooter>
                         <Button variant="outline" onClick={() => setShowCreateDialog(false)}>
@@ -489,6 +513,7 @@ export default function BOMTemplates() {
                               createBomFromTemplate.mutate({
                                 templateId: selectedTemplate.id,
                                 projectId: projectName,
+                                dealId: dealName && dealName !== "none" ? dealName : undefined,
                                 bomName: `${selectedTemplate.name} - BOM`,
                               });
                             }
