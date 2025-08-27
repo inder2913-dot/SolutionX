@@ -376,6 +376,8 @@ export default function BOMTemplates() {
                 <SelectContent>
                   <SelectItem value="all">All Teams</SelectItem>
                   <SelectItem value="Digital Workplace(DWP)">Digital Workplace (DWP)</SelectItem>
+                  <SelectItem value="Digital ITO(DITO)">Digital ITO (DITO)</SelectItem>
+                  <SelectItem value="Hybrid Cloud Solutions">Hybrid Cloud Solutions</SelectItem>
                 </SelectContent>
               </Select>
             </div>
