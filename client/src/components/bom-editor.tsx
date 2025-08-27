@@ -1,0 +1,539 @@
+import { useState, useEffect } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { 
+  ArrowLeft, 
+  Package,
+  Trash2, 
+  Plus, 
+  Save, 
+  X,
+  GitBranch
+} from "lucide-react";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+
+interface BomEditorProps {
+  bomId: string;
+  dealId: string;
+  onBack: () => void;
+}
+
+export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
+  const { toast } = useToast();
+  
+  const { data: bom } = useQuery({
+    queryKey: ["/api/boms", bomId],
+    queryFn: () => fetch(`/api/boms/${bomId}`).then(res => res.json()),
+  });
+
+  const [bomItems, setBomItems] = useState<any[]>([]);
+  const [bomName, setBomName] = useState('');
+  const [bomDescription, setBomDescription] = useState('');
+  
+  // Configuration state
+  const [config, setConfig] = useState({
+    licenseUnitCost: 10,
+    aiLicenseUnitCost: 3,
+    deviceCount: 4800,
+    consultingWeeks: 12,
+    consultingRate: 20721.25,
+    bauResources: 1,
+    bauWeeklyRate: 2826.92, // 147000 / 52 weeks
+    resourceBand: 'G7-G10 (Offshore)'
+  });
+
+  // Initialize form data when BOM loads
+  useEffect(() => {
+    if (bom) {
+      setBomItems(bom.items || []);
+      setBomName(bom.name || '');
+      setBomDescription(bom.description || '');
+    }
+  }, [bom]);
+
+  const updateBomMutation = useMutation({
+    mutationFn: async ({ bomData, asNewVersion }: { bomData: any; asNewVersion: boolean }) => {
+      if (asNewVersion) {
+        // Create new version
+        const nextVersion = getNextVersion(bom.version);
+        return apiRequest("POST", "/api/boms", {
+          ...bomData,
+          dealId,
+          version: nextVersion,
+          ownerId: bom.ownerId,
+          projectId: bom.projectId
+        });
+      } else {
+        // Update current version
+        return apiRequest("PUT", `/api/boms/${bomId}`, bomData);
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/boms"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/deals", dealId, "boms"] });
+      toast({
+        title: "Success",
+        description: "BOM saved successfully",
+      });
+      onBack();
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to save BOM",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const getNextVersion = (currentVersion: string) => {
+    const parts = currentVersion.split('.');
+    const major = parseInt(parts[0]) || 1;
+    const minor = parseInt(parts[1]) || 0;
+    return `${major}.${minor + 1}`;
+  };
+
+  const addItem = () => {
+    const newItem = {
+      id: Date.now().toString(),
+      category: '',
+      item: '',
+      description: '',
+      quantity: 1,
+      unit: '',
+      unitCost: 0,
+      totalCost: 0,
+      vendor: '',
+      notes: ''
+    };
+    setBomItems([...bomItems, newItem]);
+  };
+
+  const updateItem = (id: string, field: string, value: any) => {
+    setBomItems(items => items.map(item => {
+      if (item.id === id) {
+        const updatedItem = { ...item, [field]: value };
+        // Auto-calculate total cost
+        if (field === 'quantity' || field === 'unitCost') {
+          updatedItem.totalCost = updatedItem.quantity * updatedItem.unitCost;
+        }
+        return updatedItem;
+      }
+      return item;
+    }));
+  };
+
+  const deleteItem = (id: string) => {
+    setBomItems(items => items.filter(item => item.id !== id));
+  };
+
+  // Auto-populate items based on configuration
+  const generateItemsFromConfig = () => {
+    const generatedItems = [
+      {
+        id: '1',
+        category: 'License Cost English',
+        item: 'Per device/annum',
+        description: `License (Standard) - 52 weeks`,
+        quantity: config.deviceCount,
+        unit: 'weeks',
+        unitCost: config.licenseUnitCost,
+        totalCost: config.deviceCount * config.licenseUnitCost,
+        vendor: 'Device License',
+        notes: 'No markup added'
+      },
+      {
+        id: '2',
+        category: 'AI Intelligence Package (Optional)',
+        item: 'Per device/annum',
+        description: `License (Premium) - 52 weeks`,
+        quantity: config.deviceCount,
+        unit: 'weeks',
+        unitCost: config.aiLicenseUnitCost,
+        totalCost: config.deviceCount * config.aiLicenseUnitCost,
+        vendor: 'AI License',
+        notes: 'No markup added'
+      },
+      {
+        id: '3',
+        category: 'Consulting, Governance and Implementation',
+        item: 'Fixed / OneTime',
+        description: `Consultant (Senior Band 3)`,
+        quantity: 1,
+        unit: 'weeks',
+        unitCost: config.consultingRate,
+        totalCost: config.consultingRate,
+        vendor: 'Vendor',
+        notes: 'Presto rates'
+      },
+      {
+        id: '4',
+        category: 'BAU',
+        item: 'Resource/annum',
+        description: `DW Architect (${config.resourceBand})`,
+        quantity: config.bauResources,
+        unit: 'weeks',
+        unitCost: config.bauWeeklyRate * 52, // Annual cost
+        totalCost: config.bauResources * config.bauWeeklyRate * 52,
+        vendor: 'Vendor',
+        notes: 'ITO - IMS - Workplace Engineering Track Specialist'
+      }
+    ];
+    setBomItems(generatedItems);
+  };
+
+  const handleSave = (asNewVersion: boolean = false) => {
+    const bomData = {
+      name: bomName,
+      description: bomDescription,
+      items: bomItems,
+      totalItems: bomItems.length
+    };
+    updateBomMutation.mutate({ bomData, asNewVersion });
+  };
+
+  if (!bom) {
+    return <div>Loading...</div>;
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <div className="border-b bg-card">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <Button variant="ghost" onClick={onBack} data-testid="button-back">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Deal
+              </Button>
+              <div className="flex items-center gap-2">
+                <Package className="w-6 h-6 text-primary" />
+                <div>
+                  <h1 className="text-xl font-semibold">Edit BOM: {bom.name}</h1>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Badge variant="outline">v{bom.version}</Badge>
+                    <span>{bom.status}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="flex gap-2">
+              <Button 
+                variant="outline" 
+                onClick={() => handleSave(false)}
+                disabled={updateBomMutation.isPending}
+                data-testid="button-save-current"
+              >
+                <Save className="w-4 h-4 mr-2" />
+                Save v{bom.version}
+              </Button>
+              <Button 
+                onClick={() => handleSave(true)}
+                disabled={updateBomMutation.isPending}
+                data-testid="button-save-new-version"
+              >
+                <GitBranch className="w-4 h-4 mr-2" />
+                Save as v{getNextVersion(bom.version)}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="container mx-auto px-4 py-6">
+        <div className="space-y-6">
+          {/* BOM Basic Info */}
+          <Card>
+            <CardHeader>
+              <CardTitle>BOM Details</CardTitle>
+            </CardHeader>
+            <CardContent className="grid grid-cols-1 gap-4">
+              <div>
+                <Label htmlFor="bom-name">BOM Name</Label>
+                <Input
+                  id="bom-name"
+                  value={bomName}
+                  onChange={(e) => setBomName(e.target.value)}
+                  placeholder="Enter BOM name"
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="bom-description">Description</Label>
+                <Textarea
+                  id="bom-description"
+                  value={bomDescription}
+                  onChange={(e) => setBomDescription(e.target.value)}
+                  placeholder="Enter BOM description"
+                  rows={2}
+                  className="mt-1"
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Configuration Section */}
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>TDx Configuration</CardTitle>
+                <Button onClick={generateItemsFromConfig} variant="outline" size="sm">
+                  Apply Configuration
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <Label htmlFor="license-cost">License Unit Cost ($)</Label>
+                  <Input
+                    id="license-cost"
+                    type="number"
+                    step="0.01"
+                    value={config.licenseUnitCost}
+                    onChange={(e) => setConfig({...config, licenseUnitCost: Number(e.target.value)})}
+                    className="mt-1"
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="ai-license-cost">AI License Unit Cost ($)</Label>
+                  <Input
+                    id="ai-license-cost"
+                    type="number"
+                    step="0.01"
+                    value={config.aiLicenseUnitCost}
+                    onChange={(e) => setConfig({...config, aiLicenseUnitCost: Number(e.target.value)})}
+                    className="mt-1"
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="device-count">Device Count</Label>
+                  <Input
+                    id="device-count"
+                    type="number"
+                    value={config.deviceCount}
+                    onChange={(e) => setConfig({...config, deviceCount: Number(e.target.value)})}
+                    className="mt-1"
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="resource-band">Resource Band</Label>
+                  <Select 
+                    value={config.resourceBand} 
+                    onValueChange={(value) => setConfig({...config, resourceBand: value})}
+                  >
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="G7-G10 (Offshore)">G7-G10 (Offshore)</SelectItem>
+                      <SelectItem value="G5-G6 (Offshore)">G5-G6 (Offshore)</SelectItem>
+                      <SelectItem value="G3-G4 (Offshore)">G3-G4 (Offshore)</SelectItem>
+                      <SelectItem value="Senior (Band 3)">Senior (Band 3)</SelectItem>
+                      <SelectItem value="Mid-Level (Band 2)">Mid-Level (Band 2)</SelectItem>
+                      <SelectItem value="Junior (Band 1)">Junior (Band 1)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label htmlFor="consulting-rate">Consulting Rate ($)</Label>
+                  <Input
+                    id="consulting-rate"
+                    type="number"
+                    step="0.01"
+                    value={config.consultingRate}
+                    onChange={(e) => setConfig({...config, consultingRate: Number(e.target.value)})}
+                    className="mt-1"
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="bau-resources">BAU Resources</Label>
+                  <Input
+                    id="bau-resources"
+                    type="number"
+                    value={config.bauResources}
+                    onChange={(e) => setConfig({...config, bauResources: Number(e.target.value)})}
+                    className="mt-1"
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="bau-weekly-rate">BAU Weekly Rate ($)</Label>
+                  <Input
+                    id="bau-weekly-rate"
+                    type="number"
+                    step="0.01"
+                    value={config.bauWeeklyRate}
+                    onChange={(e) => setConfig({...config, bauWeeklyRate: Number(e.target.value)})}
+                    className="mt-1"
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="consulting-weeks">Consulting Weeks</Label>
+                  <Input
+                    id="consulting-weeks"
+                    type="number"
+                    value={config.consultingWeeks}
+                    onChange={(e) => setConfig({...config, consultingWeeks: Number(e.target.value)})}
+                    className="mt-1"
+                  />
+                </div>
+              </div>
+              
+              <div className="mt-4 p-3 bg-blue-50 rounded border">
+                <p className="text-sm text-blue-800">
+                  <strong>Preview:</strong> License: ${(config.deviceCount * config.licenseUnitCost).toLocaleString()} | 
+                  AI: ${(config.deviceCount * config.aiLicenseUnitCost).toLocaleString()} | 
+                  Consulting: ${config.consultingRate.toLocaleString()} | 
+                  BAU Annual: ${(config.bauResources * config.bauWeeklyRate * 52).toLocaleString()}
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* BOM Items Table */}
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>BOM Items ({bomItems.length})</CardTitle>
+                <Button onClick={addItem} size="sm">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Item
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-muted/50">
+                    <tr>
+                      <th className="p-3 text-left text-sm font-medium">Category</th>
+                      <th className="p-3 text-left text-sm font-medium">Component</th>
+                      <th className="p-3 text-left text-sm font-medium">Description</th>
+                      <th className="p-3 text-left text-sm font-medium">Quantity</th>
+                      <th className="p-3 text-left text-sm font-medium">Unit</th>
+                      <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
+                      <th className="p-3 text-left text-sm font-medium">Total Cost</th>
+                      <th className="p-3 text-left text-sm font-medium">Vendor</th>
+                      <th className="p-3 text-left text-sm font-medium">Notes</th>
+                      <th className="p-3 text-left text-sm font-medium">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {bomItems.map((item) => (
+                      <tr key={item.id} className="border-t">
+                        <td className="p-3">
+                          <Input
+                            value={item.category || ''}
+                            onChange={(e) => updateItem(item.id, 'category', e.target.value)}
+                            placeholder="Category"
+                            className="min-w-[120px]"
+                          />
+                        </td>
+                        <td className="p-3">
+                          <Input
+                            value={item.item || ''}
+                            onChange={(e) => updateItem(item.id, 'item', e.target.value)}
+                            placeholder="Component"
+                            className="min-w-[150px]"
+                          />
+                        </td>
+                        <td className="p-3">
+                          <Input
+                            value={item.description || ''}
+                            onChange={(e) => updateItem(item.id, 'description', e.target.value)}
+                            placeholder="Description"
+                            className="min-w-[200px]"
+                          />
+                        </td>
+                        <td className="p-3">
+                          <Input
+                            type="number"
+                            value={item.quantity || 0}
+                            onChange={(e) => updateItem(item.id, 'quantity', Number(e.target.value))}
+                            className="min-w-[80px]"
+                          />
+                        </td>
+                        <td className="p-3">
+                          <Input
+                            value={item.unit || ''}
+                            onChange={(e) => updateItem(item.id, 'unit', e.target.value)}
+                            placeholder="Unit"
+                            className="min-w-[80px]"
+                          />
+                        </td>
+                        <td className="p-3">
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={item.unitCost || 0}
+                            onChange={(e) => updateItem(item.id, 'unitCost', Number(e.target.value))}
+                            className="min-w-[100px]"
+                          />
+                        </td>
+                        <td className="p-3">
+                          <div className="min-w-[100px] font-medium">
+                            ${(item.totalCost || 0).toLocaleString()}
+                          </div>
+                        </td>
+                        <td className="p-3">
+                          <Input
+                            value={item.vendor || ''}
+                            onChange={(e) => updateItem(item.id, 'vendor', e.target.value)}
+                            placeholder="Vendor"
+                            className="min-w-[100px]"
+                          />
+                        </td>
+                        <td className="p-3">
+                          <Input
+                            value={item.notes || ''}
+                            onChange={(e) => updateItem(item.id, 'notes', e.target.value)}
+                            placeholder="Notes"
+                            className="min-w-[120px]"
+                          />
+                        </td>
+                        <td className="p-3">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => deleteItem(item.id)}
+                            className="text-destructive hover:text-destructive"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="flex items-center justify-between pt-4 border-t mt-6">
+                <div className="text-sm text-muted-foreground">
+                  Total Items: {bomItems.length} | 
+                  Total Cost: ${bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
