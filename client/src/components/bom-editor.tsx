@@ -1470,82 +1470,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </div>
               </div>
 
-              {/* Second Row: Location Settings */}
-              <div className="flex items-center gap-6 pt-2 border-t">
-                {/* Offshore Settings */}
-                <div className="flex items-center gap-2">
-                  <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
-                  <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                    handleLocationSettingsChange({
-                      ...locationSettings,
-                      offshore: { ...locationSettings.offshore, country: value }
-                    });
-                  }}>
-                    <SelectTrigger className="w-32">
-                      <SelectValue placeholder="Country" />
-                    </SelectTrigger>
-                    <SelectContent className="max-h-64 overflow-y-auto">
-                      {COUNTRIES.map((country) => (
-                        <SelectItem key={country} value={country}>
-                          {country}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
-                    <Input
-                      type="number"
-                      step="0.01"
-                      value={locationSettings.offshore.wagesPerHour}
-                      onChange={(e) => handleLocationSettingsChange({
-                        ...locationSettings,
-                        offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
-                      })}
-                      className="w-16 text-xs"
-                      placeholder="35"
-                    />
-                    <span className="text-xs text-muted-foreground">/hr</span>
-                  </div>
-                </div>
-
-                {/* Onsite Settings */}
-                <div className="flex items-center gap-2">
-                  <Label className="text-sm font-medium whitespace-nowrap text-green-600">Onsite:</Label>
-                  <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                    handleLocationSettingsChange({
-                      ...locationSettings,
-                      onsite: { ...locationSettings.onsite, country: value }
-                    });
-                  }}>
-                    <SelectTrigger className="w-32">
-                      <SelectValue placeholder="Country" />
-                    </SelectTrigger>
-                    <SelectContent className="max-h-64 overflow-y-auto">
-                      {COUNTRIES.map((country) => (
-                        <SelectItem key={country} value={country}>
-                          {country}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
-                    <Input
-                      type="number"
-                      step="0.01"
-                      value={locationSettings.onsite.wagesPerHour}
-                      onChange={(e) => handleLocationSettingsChange({
-                        ...locationSettings,
-                        onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
-                      })}
-                      className="w-16 text-xs"
-                      placeholder="150"
-                    />
-                    <span className="text-xs text-muted-foreground">/hr</span>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -1774,164 +1698,166 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsContent>
 
                 <TabsContent value="consulting" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                      <Label htmlFor="consulting-hourly-rate">Consulting Hourly Rate ({selectedCurrency.symbol})</Label>
-                      <Input
-                        id="consulting-hourly-rate"
-                        type="number"
-                        step="0.01"
-                        value={config.consultingHourlyRate}
-                        onChange={(e) => setConfig({...config, consultingHourlyRate: Number(e.target.value)})}
-                        className="mt-1"
-                      />
+                  {/* Location Settings for Consulting */}
+                  <div className="mb-6 p-4 bg-gray-50 rounded-lg border">
+                    <h4 className="font-medium mb-4 text-gray-800">Location-Based Wage Settings</h4>
+                    <div className="flex items-center gap-6">
+                      {/* Offshore Settings */}
+                      <div className="flex items-center gap-2">
+                        <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
+                        <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                          handleLocationSettingsChange({
+                            ...locationSettings,
+                            offshore: { ...locationSettings.offshore, country: value }
+                          });
+                        }}>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Country" />
+                          </SelectTrigger>
+                          <SelectContent className="max-h-64 overflow-y-auto">
+                            {COUNTRIES.map((country) => (
+                              <SelectItem key={country} value={country}>
+                                {country}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <div className="flex items-center gap-1">
+                          <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.offshore.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="w-16 text-xs"
+                            placeholder="35"
+                          />
+                          <span className="text-xs text-muted-foreground">/hr</span>
+                        </div>
+                      </div>
+
+                      {/* Onsite Settings */}
+                      <div className="flex items-center gap-2">
+                        <Label className="text-sm font-medium whitespace-nowrap text-green-600">Onsite:</Label>
+                        <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                          handleLocationSettingsChange({
+                            ...locationSettings,
+                            onsite: { ...locationSettings.onsite, country: value }
+                          });
+                        }}>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Country" />
+                          </SelectTrigger>
+                          <SelectContent className="max-h-64 overflow-y-auto">
+                            {COUNTRIES.map((country) => (
+                              <SelectItem key={country} value={country}>
+                                {country}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <div className="flex items-center gap-1">
+                          <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.onsite.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="w-16 text-xs"
+                            placeholder="150"
+                          />
+                          <span className="text-xs text-muted-foreground">/hr</span>
+                        </div>
+                      </div>
                     </div>
-                    
-                    <div>
-                      <Label htmlFor="consulting-per-day-hours">Consulting Per Day Hours</Label>
-                      <Input
-                        id="consulting-per-day-hours"
-                        type="number"
-                        step="0.5"
-                        value={config.consultingPerDayHours}
-                        onChange={(e) => setConfig({...config, consultingPerDayHours: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="consulting-resources">Consulting Resources</Label>
-                      <Input
-                        id="consulting-resources"
-                        type="number"
-                        step="0.1"
-                        value={config.consultingResources}
-                        onChange={(e) => setConfig({...config, consultingResources: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="consulting-weeks">Consulting Weeks</Label>
-                      <Input
-                        id="consulting-weeks"
-                        type="number"
-                        value={config.consultingWeeks}
-                        onChange={(e) => setConfig({...config, consultingWeeks: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-1 gap-4 mt-4">
-                    <div>
-                      <Label htmlFor="resource-band">Consulting Resource Band</Label>
-                      <Select 
-                        value={config.resourceBand} 
-                        onValueChange={(value) => setConfig({...config, resourceBand: value})}
-                      >
-                        <SelectTrigger className="mt-1 text-xs">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="G7-G10 (Offshore)">G7-G10 (Offshore)</SelectItem>
-                          <SelectItem value="G5-G6 (Offshore)">G5-G6 (Offshore)</SelectItem>
-                          <SelectItem value="G3-G4 (Offshore)">G3-G4 (Offshore)</SelectItem>
-                          <SelectItem value="Senior (Band 3)">Senior (Band 3)</SelectItem>
-                          <SelectItem value="Mid-Level (Band 2)">Mid-Level (Band 2)</SelectItem>
-                          <SelectItem value="Junior (Band 1)">Junior (Band 1)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                  
-                  <div className="mt-4 p-3 bg-blue-50 rounded border">
-                    <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> Consulting: {formatCurrency(config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks * config.consultingResources)} | 
-                      Duration: {config.consultingWeeks} Weeks | 
-                      Band: {config.resourceBand}
-                    </p>
                   </div>
                 </TabsContent>
 
                 <TabsContent value="bau" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                      <Label htmlFor="bau-hourly-rate">BAU Hourly Rate ({selectedCurrency.symbol})</Label>
-                      <Input
-                        id="bau-hourly-rate"
-                        type="number"
-                        step="0.01"
-                        value={config.bauHourlyRate}
-                        onChange={(e) => setConfig({...config, bauHourlyRate: Number(e.target.value)})}
-                        className="mt-1"
-                      />
+                  {/* Location Settings for BAU */}
+                  <div className="mb-6 p-4 bg-gray-50 rounded-lg border">
+                    <h4 className="font-medium mb-4 text-gray-800">Location-Based Wage Settings</h4>
+                    <div className="flex items-center gap-6">
+                      {/* Offshore Settings */}
+                      <div className="flex items-center gap-2">
+                        <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
+                        <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                          handleLocationSettingsChange({
+                            ...locationSettings,
+                            offshore: { ...locationSettings.offshore, country: value }
+                          });
+                        }}>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Country" />
+                          </SelectTrigger>
+                          <SelectContent className="max-h-64 overflow-y-auto">
+                            {COUNTRIES.map((country) => (
+                              <SelectItem key={country} value={country}>
+                                {country}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <div className="flex items-center gap-1">
+                          <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.offshore.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="w-16 text-xs"
+                            placeholder="35"
+                          />
+                          <span className="text-xs text-muted-foreground">/hr</span>
+                        </div>
+                      </div>
+
+                      {/* Onsite Settings */}
+                      <div className="flex items-center gap-2">
+                        <Label className="text-sm font-medium whitespace-nowrap text-green-600">Onsite:</Label>
+                        <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                          handleLocationSettingsChange({
+                            ...locationSettings,
+                            onsite: { ...locationSettings.onsite, country: value }
+                          });
+                        }}>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Country" />
+                          </SelectTrigger>
+                          <SelectContent className="max-h-64 overflow-y-auto">
+                            {COUNTRIES.map((country) => (
+                              <SelectItem key={country} value={country}>
+                                {country}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <div className="flex items-center gap-1">
+                          <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.onsite.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="w-16 text-xs"
+                            placeholder="150"
+                          />
+                          <span className="text-xs text-muted-foreground">/hr</span>
+                        </div>
+                      </div>
                     </div>
-                    
-                    <div>
-                      <Label htmlFor="bau-per-day-hours">BAU Per Day Hours</Label>
-                      <Input
-                        id="bau-per-day-hours"
-                        type="number"
-                        step="0.5"
-                        value={config.bauPerDayHours}
-                        onChange={(e) => setConfig({...config, bauPerDayHours: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="bau-resources">BAU Resources</Label>
-                      <Input
-                        id="bau-resources"
-                        type="number"
-                        step="0.1"
-                        value={config.bauResources}
-                        onChange={(e) => setConfig({...config, bauResources: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                    
-                    <div>
-                      <Label htmlFor="bau-weeks">BAU Weeks</Label>
-                      <Input
-                        id="bau-weeks"
-                        type="number"
-                        value={config.bauWeeks}
-                        onChange={(e) => setConfig({...config, bauWeeks: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-1 gap-4 mt-4">
-                    <div>
-                      <Label htmlFor="bau-resource-band">BAU Resource Band</Label>
-                      <Select 
-                        value={config.bauResourceBand} 
-                        onValueChange={(value) => setConfig({...config, bauResourceBand: value})}
-                      >
-                        <SelectTrigger className="mt-1 text-xs">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="G7-G10 (Offshore)">G7-G10 (Offshore)</SelectItem>
-                          <SelectItem value="G5-G6 (Offshore)">G5-G6 (Offshore)</SelectItem>
-                          <SelectItem value="G3-G4 (Offshore)">G3-G4 (Offshore)</SelectItem>
-                          <SelectItem value="Senior (Band 3)">Senior (Band 3)</SelectItem>
-                          <SelectItem value="Mid-Level (Band 2)">Mid-Level (Band 2)</SelectItem>
-                          <SelectItem value="Junior (Band 1)">Junior (Band 1)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                  
-                  <div className="mt-4 p-3 bg-blue-50 rounded border">
-                    <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> BAU: {formatCurrency(config.bauHourlyRate * config.bauPerDayHours * 5 * config.bauWeeks * config.bauResources)} | 
-                      Duration: {config.bauWeeks} Weeks | 
-                      Band: {config.bauResourceBand}
-                    </p>
                   </div>
                 </TabsContent>
                 
@@ -2263,154 +2189,166 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsContent>
                 
                 <TabsContent value="consulting" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                      <Label htmlFor="nexthink-consulting-hourly-rate">Consulting Hourly Rate ({selectedCurrency.symbol})</Label>
-                      <Input
-                        id="nexthink-consulting-hourly-rate"
-                        type="number"
-                        step="0.01"
-                        value={nexthinkConfig.consultingHourlyRate}
-                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, consultingHourlyRate: Number(e.target.value)})}
-                        className="mt-1"
-                      />
+                  {/* Location Settings for Consulting */}
+                  <div className="mb-6 p-4 bg-gray-50 rounded-lg border">
+                    <h4 className="font-medium mb-4 text-gray-800">Location-Based Wage Settings</h4>
+                    <div className="flex items-center gap-6">
+                      {/* Offshore Settings */}
+                      <div className="flex items-center gap-2">
+                        <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
+                        <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                          handleLocationSettingsChange({
+                            ...locationSettings,
+                            offshore: { ...locationSettings.offshore, country: value }
+                          });
+                        }}>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Country" />
+                          </SelectTrigger>
+                          <SelectContent className="max-h-64 overflow-y-auto">
+                            {COUNTRIES.map((country) => (
+                              <SelectItem key={country} value={country}>
+                                {country}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <div className="flex items-center gap-1">
+                          <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.offshore.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="w-16 text-xs"
+                            placeholder="35"
+                          />
+                          <span className="text-xs text-muted-foreground">/hr</span>
+                        </div>
+                      </div>
+
+                      {/* Onsite Settings */}
+                      <div className="flex items-center gap-2">
+                        <Label className="text-sm font-medium whitespace-nowrap text-green-600">Onsite:</Label>
+                        <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                          handleLocationSettingsChange({
+                            ...locationSettings,
+                            onsite: { ...locationSettings.onsite, country: value }
+                          });
+                        }}>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Country" />
+                          </SelectTrigger>
+                          <SelectContent className="max-h-64 overflow-y-auto">
+                            {COUNTRIES.map((country) => (
+                              <SelectItem key={country} value={country}>
+                                {country}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <div className="flex items-center gap-1">
+                          <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.onsite.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="w-16 text-xs"
+                            placeholder="150"
+                          />
+                          <span className="text-xs text-muted-foreground">/hr</span>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <Label htmlFor="nexthink-consulting-per-day-hours">Working Hours/Day</Label>
-                      <Input
-                        id="nexthink-consulting-per-day-hours"
-                        type="number"
-                        step="0.5"
-                        value={nexthinkConfig.consultingPerDayHours}
-                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, consultingPerDayHours: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="nexthink-consulting-resources">Total Resources (FTE)</Label>
-                      <Input
-                        id="nexthink-consulting-resources"
-                        type="number"
-                        step="0.1"
-                        value={nexthinkConfig.consultingResources}
-                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, consultingResources: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="nexthink-consulting-weeks">Duration (Weeks)</Label>
-                      <Input
-                        id="nexthink-consulting-weeks"
-                        type="number"
-                        value={nexthinkConfig.consultingWeeks}
-                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, consultingWeeks: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div className="mt-4">
-                    <Label htmlFor="nexthink-consulting-resource-band">Resource Band</Label>
-                    <Select 
-                      value={nexthinkConfig.resourceBand} 
-                      onValueChange={(value) => setNexthinkConfig({...nexthinkConfig, resourceBand: value})}
-                    >
-                      <SelectTrigger className="mt-1 text-xs">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="G7-G10 (Offshore)">G7-G10 (Offshore)</SelectItem>
-                        <SelectItem value="G5-G6 (Offshore)">G5-G6 (Offshore)</SelectItem>
-                        <SelectItem value="G3-G4 (Offshore)">G3-G4 (Offshore)</SelectItem>
-                        <SelectItem value="Senior (Band 3)">Senior (Band 3)</SelectItem>
-                        <SelectItem value="Mid-Level (Band 2)">Mid-Level (Band 2)</SelectItem>
-                        <SelectItem value="Junior (Band 1)">Junior (Band 1)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
-                  <div className="mt-4 p-3 bg-blue-50 rounded border">
-                    <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> Consulting: {formatCurrency(nexthinkConfig.consultingHourlyRate * nexthinkConfig.consultingPerDayHours * 5 * nexthinkConfig.consultingWeeks * nexthinkConfig.consultingResources)} | 
-                      Duration: {nexthinkConfig.consultingWeeks} Weeks | 
-                      Band: {nexthinkConfig.resourceBand}
-                    </p>
                   </div>
                 </TabsContent>
                 
                 <TabsContent value="bau" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                      <Label htmlFor="nexthink-bau-hourly-rate">BAU Hourly Rate ({selectedCurrency.symbol})</Label>
-                      <Input
-                        id="nexthink-bau-hourly-rate"
-                        type="number"
-                        step="0.01"
-                        value={nexthinkConfig.bauHourlyRate}
-                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, bauHourlyRate: Number(e.target.value)})}
-                        className="mt-1"
-                      />
+                  {/* Location Settings for BAU */}
+                  <div className="mb-6 p-4 bg-gray-50 rounded-lg border">
+                    <h4 className="font-medium mb-4 text-gray-800">Location-Based Wage Settings</h4>
+                    <div className="flex items-center gap-6">
+                      {/* Offshore Settings */}
+                      <div className="flex items-center gap-2">
+                        <Label className="text-sm font-medium whitespace-nowrap text-blue-600">Offshore:</Label>
+                        <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                          handleLocationSettingsChange({
+                            ...locationSettings,
+                            offshore: { ...locationSettings.offshore, country: value }
+                          });
+                        }}>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Country" />
+                          </SelectTrigger>
+                          <SelectContent className="max-h-64 overflow-y-auto">
+                            {COUNTRIES.map((country) => (
+                              <SelectItem key={country} value={country}>
+                                {country}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <div className="flex items-center gap-1">
+                          <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.offshore.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="w-16 text-xs"
+                            placeholder="35"
+                          />
+                          <span className="text-xs text-muted-foreground">/hr</span>
+                        </div>
+                      </div>
+
+                      {/* Onsite Settings */}
+                      <div className="flex items-center gap-2">
+                        <Label className="text-sm font-medium whitespace-nowrap text-green-600">Onsite:</Label>
+                        <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                          handleLocationSettingsChange({
+                            ...locationSettings,
+                            onsite: { ...locationSettings.onsite, country: value }
+                          });
+                        }}>
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Country" />
+                          </SelectTrigger>
+                          <SelectContent className="max-h-64 overflow-y-auto">
+                            {COUNTRIES.map((country) => (
+                              <SelectItem key={country} value={country}>
+                                {country}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <div className="flex items-center gap-1">
+                          <span className="text-xs text-muted-foreground">{selectedCurrency.symbol}</span>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.onsite.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="w-16 text-xs"
+                            placeholder="150"
+                          />
+                          <span className="text-xs text-muted-foreground">/hr</span>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <Label htmlFor="nexthink-bau-per-day-hours">Working Hours/Day</Label>
-                      <Input
-                        id="nexthink-bau-per-day-hours"
-                        type="number"
-                        step="0.5"
-                        value={nexthinkConfig.bauPerDayHours}
-                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, bauPerDayHours: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="nexthink-bau-resources">Total Resources (FTE)</Label>
-                      <Input
-                        id="nexthink-bau-resources"
-                        type="number"
-                        step="0.1"
-                        value={nexthinkConfig.bauResources}
-                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, bauResources: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="nexthink-bau-weeks">Duration (Weeks)</Label>
-                      <Input
-                        id="nexthink-bau-weeks"
-                        type="number"
-                        value={nexthinkConfig.bauWeeks}
-                        onChange={(e) => setNexthinkConfig({...nexthinkConfig, bauWeeks: Number(e.target.value)})}
-                        className="mt-1"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div className="mt-4">
-                    <Label htmlFor="nexthink-bau-resource-band">BAU Resource Band</Label>
-                    <Select 
-                      value={nexthinkConfig.bauResourceBand} 
-                      onValueChange={(value) => setNexthinkConfig({...nexthinkConfig, bauResourceBand: value})}
-                    >
-                      <SelectTrigger className="mt-1 text-xs">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="G7-G10 (Offshore)">G7-G10 (Offshore)</SelectItem>
-                        <SelectItem value="G5-G6 (Offshore)">G5-G6 (Offshore)</SelectItem>
-                        <SelectItem value="G3-G4 (Offshore)">G3-G4 (Offshore)</SelectItem>
-                        <SelectItem value="Senior (Band 3)">Senior (Band 3)</SelectItem>
-                        <SelectItem value="Mid-Level (Band 2)">Mid-Level (Band 2)</SelectItem>
-                        <SelectItem value="Junior (Band 1)">Junior (Band 1)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
-                  <div className="mt-4 p-3 bg-blue-50 rounded border">
-                    <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> BAU: {formatCurrency(nexthinkConfig.bauHourlyRate * nexthinkConfig.bauPerDayHours * 5 * nexthinkConfig.bauWeeks * nexthinkConfig.bauResources)} | 
-                      Duration: {nexthinkConfig.bauWeeks} Weeks | 
-                      Band: {nexthinkConfig.bauResourceBand}
-                    </p>
                   </div>
                 </TabsContent>
                 
