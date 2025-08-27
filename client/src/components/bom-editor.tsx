@@ -322,16 +322,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       
       // Restore manually overridden items if saved
       if (bom.manuallyOverriddenItems) {
-        console.log('Restoring manually overridden items:', bom.manuallyOverriddenItems);
         setManuallyOverriddenItems(new Set(bom.manuallyOverriddenItems));
       }
       
-      // Debug: Log the state of consulting items after loading
-      console.log('Raw allItems from database:', allItems);
-      console.log('Consulting items loaded from database:', consulting.map(item => ({ id: item.id, location: item.location, country: item.country })));
-      const rawItem3 = consulting.find(item => item.id === 'consulting-3');
-      console.log('Raw consulting item 3:', rawItem3);
-      console.log('consulting-3 country field specifically:', rawItem3?.country);
     }
   }, [bom]);
 
