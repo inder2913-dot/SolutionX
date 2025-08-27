@@ -782,19 +782,23 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
             durationUnit: 'Years',
             duration: 1,
             vendor: 'Nexthink',
-            isOneTime: false
+            isOneTime: false,
+            totalCost: (nexthinkItem.quantity || 1) * (nexthinkItem.unitCost || 0)
           };
         } else {
           updatedItems.push({
-            id: `nexthink-${index}-${Date.now()}`,
+            id: `license-nexthink-${index}-${Date.now()}`,
             ...nexthinkItem,
             durationUnit: 'Years',
             duration: 1,
             vendor: 'Nexthink',
-            isOneTime: false
+            isOneTime: false,
+            totalCost: (nexthinkItem.quantity || 1) * (nexthinkItem.unitCost || 0)
           });
         }
       });
+      
+      console.log('Generated Nexthink license items:', updatedItems);
       
       return updatedItems;
     });
@@ -1412,6 +1416,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const handleSave = (asNewVersion: boolean = false, shouldRedirect: boolean = false) => {
     // Combine all items for saving
     const allItems = [...bomItems, ...consultingItems, ...bauItems, ...licenseItems];
+    console.log('Saving BOM with licenseItems:', licenseItems);
+    console.log('Total license items count:', licenseItems.length);
     const bomData = {
       name: bomName,
       description: bomDescription,
