@@ -297,7 +297,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   };
   
   // Configuration state
-  const [selectedSolution, setSelectedSolution] = useState('Systrack');
+  const [selectedSolution, setSelectedSolution] = useState('');
   const [nexthinkConfig, setNexthinkConfig] = useState({
     // License labels and values
     workplaceExperienceLabel: 'MSP Workplace Experience Bundle - Nexthink Infinity subscription - Base',
@@ -373,10 +373,16 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         // Load selected solution and nexthink config
         if (bom.config.selectedSolution) {
           setSelectedSolution(bom.config.selectedSolution);
+        } else {
+          // Default to Systrack if no saved solution
+          setSelectedSolution('Systrack');
         }
         if (bom.config.nexthinkConfig) {
           setNexthinkConfig(prev => ({ ...prev, ...bom.config.nexthinkConfig }));
         }
+      } else {
+        // Default to Systrack for new BOMs
+        setSelectedSolution('Systrack');
       }
       
       // Use saved separate arrays if available, otherwise filter from combined items
@@ -1762,7 +1768,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
               </div>
             </CardHeader>
             <CardContent>
-              {selectedSolution === 'Systrack' && (
+              {(selectedSolution === 'Systrack' || selectedSolution === '') && (
                 <Tabs defaultValue="license" className="w-full">
                 <TabsList className="grid w-full grid-cols-3">
                   <TabsTrigger value="license">License</TabsTrigger>
