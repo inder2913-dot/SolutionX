@@ -859,11 +859,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to update existing BOM items
   const applyTDxConfiguration = () => {
-    // Update existing Consulting items with location settings
+    // Update existing Consulting items with location settings - FORCE UPDATE values
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
       
-      // Apply offshore settings to offshore items
+      // Apply offshore settings to offshore items - FORCE UPDATE even if already has values
       if (item.location === 'Offshore') {
         if (consultingLocationSettings.offshore.country) {
           updatedItem.country = consultingLocationSettings.offshore.country;
@@ -872,7 +872,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         updatedItem.workingHoursPerDay = Number(consultingLocationSettings.offshore.workingHoursPerDay) || 0;
       }
       
-      // Apply onsite settings to onsite items
+      // Apply onsite settings to onsite items - FORCE UPDATE even if already has values
       if (item.location === 'Onsite') {
         if (consultingLocationSettings.onsite.country) {
           updatedItem.country = consultingLocationSettings.onsite.country;
@@ -884,20 +884,20 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       return updatedItem;
     }));
 
-    // Update existing BAU items with location settings
+    // Update existing BAU items with location settings - FORCE UPDATE values
     setBauItems(items => items.map(item => {
       const updatedItem = { ...item };
       
-      // Apply offshore settings to offshore items
+      // Apply offshore settings to offshore items - FORCE UPDATE even if already has values
       if (item.location === 'Offshore') {
         if (bauLocationSettings.offshore.country) {
           updatedItem.country = bauLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
-        updatedItem.workingHoursPerDay = Number(consultingLocationSettings.offshore.workingHoursPerDay) || 0;
+        updatedItem.workingHoursPerDay = Number(bauLocationSettings.offshore.workingHoursPerDay) || 0; // Fixed bug: was using consultingLocationSettings
       }
       
-      // Apply onsite settings to onsite items
+      // Apply onsite settings to onsite items - FORCE UPDATE even if already has values
       if (item.location === 'Onsite') {
         if (bauLocationSettings.onsite.country) {
           updatedItem.country = bauLocationSettings.onsite.country;
