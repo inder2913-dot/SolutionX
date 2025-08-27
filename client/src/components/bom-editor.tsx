@@ -657,106 +657,41 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     setLicenseItems(prevItems => {
       const updatedItems = [...prevItems];
       
-      // Update or create TDx Standard License
-      if (config.licenseUnitCost > 0 && config.deviceCount > 0) {
-        const existingIndex = updatedItems.findIndex(item => 
-          item.category === config.licenseLabel || item.item === config.licenseLabel
-        );
-        
-        if (existingIndex !== -1) {
-          // Update existing item
-          updatedItems[existingIndex] = {
-            ...updatedItems[existingIndex],
-            category: config.licenseLabel,
-            item: config.licenseLabel,
-            quantity: config.deviceCount,
-            unitCost: config.licenseUnitCost,
-            notes: 'Generated from TDx Configuration'
-          };
-        } else {
-          // Create new item only if none exists
-          updatedItems.push({
-            id: `license-tdx-${Date.now()}`,
-            category: config.licenseLabel,
-            item: config.licenseLabel,
-            description: `${config.licenseLabel} per device`,
-            quantity: config.deviceCount,
-            unitCost: config.licenseUnitCost,
-            totalCost: config.deviceCount * config.licenseUnitCost,
-            notes: 'Generated from TDx Configuration',
-            duration: 12,
-            durationUnit: 'Months',
-            isOneTime: false
-          });
-        }
+      // Update the first 3 license items with configuration data
+      // Find first available item for License Unit Cost
+      if (config.licenseUnitCost > 0 && config.deviceCount > 0 && updatedItems.length >= 1) {
+        updatedItems[0] = {
+          ...updatedItems[0],
+          category: config.licenseLabel,
+          item: config.licenseLabel,
+          quantity: config.deviceCount,
+          unitCost: config.licenseUnitCost,
+          notes: updatedItems[0].notes || 'Updated from TDx Configuration'
+        };
       }
       
-      // Update or create TDx AI License
-      if (config.aiLicenseUnitCost > 0 && config.deviceCount > 0) {
-        const existingIndex = updatedItems.findIndex(item => 
-          item.category === config.aiLicenseLabel || item.item === config.aiLicenseLabel
-        );
-        
-        if (existingIndex !== -1) {
-          // Update existing item
-          updatedItems[existingIndex] = {
-            ...updatedItems[existingIndex],
-            category: config.aiLicenseLabel,
-            item: config.aiLicenseLabel,
-            quantity: config.deviceCount,
-            unitCost: config.aiLicenseUnitCost,
-            notes: 'Generated from TDx Configuration'
-          };
-        } else {
-          // Create new item only if none exists
-          updatedItems.push({
-            id: `license-ai-${Date.now()}`,
-            category: config.aiLicenseLabel,
-            item: config.aiLicenseLabel,
-            description: `${config.aiLicenseLabel} per device`,
-            quantity: config.deviceCount,
-            unitCost: config.aiLicenseUnitCost,
-            totalCost: config.deviceCount * config.aiLicenseUnitCost,
-            notes: 'Generated from TDx Configuration',
-            duration: 12,
-            durationUnit: 'Months',
-            isOneTime: false
-          });
-        }
+      // Find second available item for AI License Unit Cost
+      if (config.aiLicenseUnitCost > 0 && config.deviceCount > 0 && updatedItems.length >= 2) {
+        updatedItems[1] = {
+          ...updatedItems[1],
+          category: config.aiLicenseLabel,
+          item: config.aiLicenseLabel,
+          quantity: config.deviceCount,
+          unitCost: config.aiLicenseUnitCost,
+          notes: updatedItems[1].notes || 'Updated from TDx Configuration'
+        };
       }
       
-      // Update or create Assist Module Pack
-      if (config.assistModuleUnitCost > 0 && config.assistModuleQuantity > 0) {
-        const existingIndex = updatedItems.findIndex(item => 
-          item.category === config.assistModuleLabel || item.item === config.assistModuleLabel
-        );
-        
-        if (existingIndex !== -1) {
-          // Update existing item
-          updatedItems[existingIndex] = {
-            ...updatedItems[existingIndex],
-            category: config.assistModuleLabel,
-            item: config.assistModuleLabel,
-            quantity: config.assistModuleQuantity,
-            unitCost: config.assistModuleUnitCost,
-            notes: 'Generated from TDx Configuration'
-          };
-        } else {
-          // Create new item only if none exists
-          updatedItems.push({
-            id: `license-assist-${Date.now()}`,
-            category: config.assistModuleLabel,
-            item: config.assistModuleLabel,
-            description: `${config.assistModuleLabel} module`,
-            quantity: config.assistModuleQuantity,
-            unitCost: config.assistModuleUnitCost,
-            totalCost: config.assistModuleQuantity * config.assistModuleUnitCost,
-            notes: 'Generated from TDx Configuration',
-            duration: 12,
-            durationUnit: 'Months',
-            isOneTime: false
-          });
-        }
+      // Find third available item for Assist Module Pack
+      if (config.assistModuleUnitCost > 0 && config.assistModuleQuantity > 0 && updatedItems.length >= 3) {
+        updatedItems[2] = {
+          ...updatedItems[2],
+          category: config.assistModuleLabel,
+          item: config.assistModuleLabel,
+          quantity: config.assistModuleQuantity,
+          unitCost: config.assistModuleUnitCost,
+          notes: updatedItems[2].notes || 'Updated from TDx Configuration'
+        };
       }
       
       return updatedItems;
