@@ -62,10 +62,7 @@ export default function AccountsDeals() {
 
   const createDeal = useMutation({
     mutationFn: async (data: CreateDealFormData) => {
-      return apiRequest("POST", "/api/deals", {
-        ...data,
-        ownerId: "user-1", // Current user
-      });
+      return apiRequest("POST", "/api/deals", data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/deals"] });
@@ -95,9 +92,14 @@ export default function AccountsDeals() {
 
   const handleSubmit = () => {
     try {
-      const validatedData = createDealSchema.parse(formData);
+      // Add ownerId before validation
+      const formDataWithOwner = { ...formData, ownerId: "user-1" };
+      console.log("Form data before validation:", formDataWithOwner);
+      const validatedData = createDealSchema.parse(formDataWithOwner);
+      console.log("Validation passed, submitting:", validatedData);
       createDeal.mutate(validatedData);
     } catch (error) {
+      console.error("Validation error:", error);
       if (error instanceof z.ZodError) {
         const newErrors: Record<string, string> = {};
         error.errors.forEach((err) => {
@@ -105,13 +107,25 @@ export default function AccountsDeals() {
             newErrors[err.path[0].toString()] = err.message;
           }
         });
+        console.log("Validation errors:", newErrors);
         setErrors(newErrors);
+        toast({
+          title: "Validation Error",
+          description: "Please check the form fields and try again",
+          variant: "destructive",
+        });
       }
     }
   };
 
   const handleInputChange = (field: keyof CreateDealFormData, value: string | number) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    // Ensure numeric fields are stored as numbers
+    const numericFields = ['userBase', 'deviceBase', 'totalSites', 'dedicatedSites', 'dispatchSites', 'remoteSites'];
+    const processedValue = numericFields.includes(field) 
+      ? (typeof value === 'string' ? parseInt(value) || 0 : value)
+      : value;
+      
+    setFormData(prev => ({ ...prev, [field]: processedValue }));
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: "" }));
     }
