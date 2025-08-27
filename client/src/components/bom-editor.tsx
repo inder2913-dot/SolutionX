@@ -443,9 +443,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         setSelectedCurrency(bom.currency);
       }
       if (bom.consultingLocationSettings) {
+        console.log('Loading consulting settings:', bom.consultingLocationSettings);
         setConsultingLocationSettings(bom.consultingLocationSettings);
       }
       if (bom.bauLocationSettings) {
+        console.log('Loading BAU settings:', bom.bauLocationSettings);
         setBauLocationSettings(bom.bauLocationSettings);
       }
       // For backward compatibility with old BOMs
