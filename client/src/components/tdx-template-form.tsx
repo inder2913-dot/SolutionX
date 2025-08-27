@@ -29,8 +29,9 @@ interface TdxTemplateFormProps {
 }
 
 const resourceTypes = [
-  "Developer",
-  "Architect", 
+  "License",
+  "DW Architect",
+  "Consultant", 
   "Project Manager",
   "Business Analyst",
   "QA Engineer",
@@ -60,31 +61,59 @@ export default function TdxTemplateForm({ dealId, onSave, onCancel }: TdxTemplat
   const [rows, setRows] = useState<TdxTemplateRow[]>([
     {
       id: "1",
-      component: "Analysis & Design",
-      description: "Requirements gathering and system design",
-      resourceType: "Business Analyst",
-      resourceBand: "Senior (Band 3)",
-      effortsWeeks: 2,
-      quantity: 1,
-      licenseRequired: "No",
-      licenseType: "None",
-      unitCost: 8000,
-      totalCost: 16000,
-      notes: "Notes"
+      component: "License Cost English",
+      description: "Per device/annum",
+      resourceType: "License",
+      resourceBand: "Standard",
+      effortsWeeks: 52,
+      quantity: 4800,
+      licenseRequired: "Yes",
+      licenseType: "Device License",
+      unitCost: 10,
+      totalCost: 48000,
+      notes: "No markup added"
     },
     {
       id: "2", 
-      component: "Development",
-      description: "Core application development",
-      resourceType: "Developer",
-      resourceBand: "Senior (Band 3)",
-      effortsWeeks: 8,
-      quantity: 2,
+      component: "AI Intelligence Package (Optional)",
+      description: "Per device/annum",
+      resourceType: "License",
+      resourceBand: "Premium",
+      effortsWeeks: 52,
+      quantity: 4800,
       licenseRequired: "Yes",
-      licenseType: "Development License",
-      unitCost: 7500,
-      totalCost: 120000,
-      notes: "Notes"
+      licenseType: "AI License",
+      unitCost: 3,
+      totalCost: 14400,
+      notes: "No markup added"
+    },
+    {
+      id: "3",
+      component: "Consulting, Governance and Implementation",
+      description: "Fixed / OneTime",
+      resourceType: "Consultant",
+      resourceBand: "Senior (Band 3)",
+      effortsWeeks: 12,
+      quantity: 1,
+      licenseRequired: "No",
+      licenseType: "None",
+      unitCost: 20721.25,
+      totalCost: 20721.25,
+      notes: "Presto rates"
+    },
+    {
+      id: "4",
+      component: "BAU",
+      description: "Resource/annum",
+      resourceType: "DW Architect",
+      resourceBand: "G7-G10 (Offshore)",
+      effortsWeeks: 60,
+      quantity: 1,
+      licenseRequired: "No",
+      licenseType: "None",
+      unitCost: 147000,
+      totalCost: 147000,
+      notes: "ITO - IMS - Workplace Engineering Track Specialist"
     }
   ]);
 
