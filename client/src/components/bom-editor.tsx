@@ -412,6 +412,14 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       // Restore TDx configuration if saved
       if (bom.config) {
         setConfig(bom.config);
+        
+        // Load selected solution and nexthink config
+        if (bom.config.selectedSolution) {
+          setSelectedSolution(bom.config.selectedSolution);
+        }
+        if (bom.config.nexthinkConfig) {
+          setNexthinkConfig(prev => ({ ...prev, ...bom.config.nexthinkConfig }));
+        }
       } else {
         // Use defaults if no config found
       }
@@ -1405,7 +1413,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       locationSettings: locationSettings,
       manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
       manuallyOverriddenWages: Array.from(manuallyOverriddenWages),
-      config: config
+      config: {
+        ...config,
+        selectedSolution,
+        nexthinkConfig
+      }
     };
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
