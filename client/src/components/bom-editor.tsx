@@ -443,7 +443,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         setSelectedCurrency(bom.currency);
       }
       if (bom.consultingLocationSettings) {
+        console.log('📥 LOADING from DB - Consulting settings:', bom.consultingLocationSettings);
+        console.log('📥 Working hours from DB:', bom.consultingLocationSettings.onsite?.workingHoursPerDay);
+        console.log('📥 Hourly rate from DB:', bom.consultingLocationSettings.onsite?.wagesPerHour);
         setConsultingLocationSettings(bom.consultingLocationSettings);
+      } else {
+        console.log('❌ No consulting settings in database');
       }
       if (bom.bauLocationSettings) {
         setBauLocationSettings(bom.bauLocationSettings);
