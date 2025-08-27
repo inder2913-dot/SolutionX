@@ -46,7 +46,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Enrich BOMs with project and owner data
       const enrichedBoms = boms.map(bom => {
         const project = projects.find(p => p.id === bom.projectId);
-        const owner = users.find(u => u.id === bom.ownerId);
+        const owner = users.find(u => u?.id === bom.ownerId);
         return {
           ...bom,
           projectName: project?.name || "Unknown Project",
@@ -114,7 +114,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Enrich solutions with owner data
       const enrichedSolutions = solutions.map(solution => {
-        const owner = users.find(u => u.id === solution.ownerId);
+        const owner = users.find(u => u?.id === solution.ownerId);
         return {
           ...solution,
           ownerName: owner ? `${owner.firstName} ${owner.lastName}` : "Unknown Owner",

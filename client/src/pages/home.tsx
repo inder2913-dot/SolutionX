@@ -4,6 +4,7 @@ import NavigationTabs from "@/components/navigation-tabs";
 import Dashboard from "@/components/dashboard";
 import BOMsManagement from "@/components/boms-management";
 import SolutionsLibrary from "@/components/solutions-library";
+import TemplatesHub from "@/components/templates-hub";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -17,15 +18,7 @@ export default function Home() {
       case "solutions":
         return <SolutionsLibrary />;
       case "templates":
-        return (
-          <div className="text-center py-12">
-            <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
-              <i className="fas fa-copy text-muted-foreground text-2xl"></i>
-            </div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">Templates Coming Soon</h3>
-            <p className="text-muted-foreground">Pre-built solution templates and wizards will be available here.</p>
-          </div>
-        );
+        return <TemplatesHub />;
       case "workspace":
         return (
           <div className="text-center py-12">

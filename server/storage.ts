@@ -171,6 +171,7 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
+      role: insertUser.role || "employee",
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -194,6 +195,8 @@ export class MemStorage implements IStorage {
     const project: Project = { 
       ...insertProject, 
       id,
+      description: insertProject.description || null,
+      status: insertProject.status || "active",
       createdAt: now,
       updatedAt: now,
     };
@@ -241,6 +244,11 @@ export class MemStorage implements IStorage {
     const bom: Bom = { 
       ...insertBom, 
       id,
+      description: insertBom.description || null,
+      status: insertBom.status || "draft",
+      version: insertBom.version || "1.0",
+      items: insertBom.items || [],
+      totalItems: insertBom.totalItems || 0,
       createdAt: now,
       updatedAt: now,
     };
@@ -288,6 +296,10 @@ export class MemStorage implements IStorage {
     const solution: Solution = { 
       ...insertSolution, 
       id,
+      description: insertSolution.description || null,
+      status: insertSolution.status || "draft",
+      content: insertSolution.content || {},
+      tags: insertSolution.tags || [],
       createdAt: now,
       updatedAt: now,
     };
