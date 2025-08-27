@@ -299,6 +299,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   // Configuration state
   const [selectedSolution, setSelectedSolution] = useState('');
   const [nexthinkConfig, setNexthinkConfig] = useState({
+    // Global device count for all SKUs
+    totalDevices: 4000,
     // License labels and values
     workplaceExperienceLabel: 'MSP Workplace Experience Bundle - Nexthink Infinity subscription - Base',
     workplaceExperienceVolume: 4000,
@@ -797,8 +799,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           });
         }
       });
-      
-      console.log('Generated Nexthink license items:', updatedItems);
       
       return updatedItems;
     });
@@ -1416,8 +1416,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   const handleSave = (asNewVersion: boolean = false, shouldRedirect: boolean = false) => {
     // Combine all items for saving
     const allItems = [...bomItems, ...consultingItems, ...bauItems, ...licenseItems];
-    console.log('Saving BOM with licenseItems:', licenseItems);
-    console.log('Total license items count:', licenseItems.length);
     const bomData = {
       name: bomName,
       description: bomDescription,
@@ -2085,6 +2083,54 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsList>
                 
                 <TabsContent value="license" className="mt-6">
+                  {/* Global Total Devices Input */}
+                  <div className="bg-blue-50 dark:bg-blue-950 p-4 rounded-lg border border-blue-200 dark:border-blue-800 mb-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-medium text-blue-900 dark:text-blue-100">Global Device Settings</h3>
+                      <Button
+                        onClick={() => {
+                          const totalDevices = nexthinkConfig.totalDevices;
+                          setNexthinkConfig(prev => ({
+                            ...prev,
+                            workplaceExperienceVolume: totalDevices,
+                            employeeEngagementVolume: totalDevices,
+                            endpointAmplifyVolume: totalDevices,
+                            endpointExperienceCentralVolume: totalDevices,
+                            collaborationExperienceVolume: totalDevices,
+                            applicationExperienceVolume: totalDevices,
+                            flowVolume: totalDevices
+                          }));
+                        }}
+                        size="sm"
+                        className="bg-blue-600 hover:bg-blue-700"
+                        data-testid="button-apply-to-all-skus"
+                      >
+                        Apply to All SKUs
+                      </Button>
+                    </div>
+                    <div className="grid grid-cols-1 gap-4">
+                      <div>
+                        <Label className="text-blue-800 dark:text-blue-200 font-medium">Total Devices</Label>
+                        <Input
+                          type="number"
+                          value={nexthinkConfig.totalDevices}
+                          onChange={(e) => {
+                            setNexthinkConfig(prev => ({
+                              ...prev,
+                              totalDevices: parseInt(e.target.value) || 0
+                            }));
+                          }}
+                          className="mt-1"
+                          placeholder="Enter total device count for all SKUs"
+                          data-testid="input-total-devices"
+                        />
+                        <p className="text-xs text-blue-600 dark:text-blue-300 mt-1">
+                          Click "Apply to All SKUs" to set this value across all Nexthink license items
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  
                   {/* First three SKUs in horizontal layout - matching Systrack format */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                     
