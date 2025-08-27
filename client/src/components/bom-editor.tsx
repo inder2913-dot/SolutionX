@@ -284,12 +284,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     offshore: {
       country: '',
       wagesPerHour: 35,
-      workingHoursPerDay: undefined
+      workingHoursPerDay: ''
     },
     onsite: {
       country: '',
       wagesPerHour: 150,
-      workingHoursPerDay: undefined
+      workingHoursPerDay: ''
     }
   });
   
@@ -297,12 +297,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     offshore: {
       country: '',
       wagesPerHour: 35,
-      workingHoursPerDay: undefined
+      workingHoursPerDay: ''
     },
     onsite: {
       country: '',
       wagesPerHour: 150,
-      workingHoursPerDay: undefined
+      workingHoursPerDay: ''
     }
   });
   
@@ -629,7 +629,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       description: '',
       quantity: 1,
       wagesPerHour: 75,
-      workingHoursPerDay: undefined,
+      workingHoursPerDay: '',
       workingDaysPerWeek: 5,
       totalCost: 0,
       vendor: '',
@@ -650,7 +650,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       description: '',
       quantity: 1,
       wagesPerHour: 75,
-      workingHoursPerDay: undefined,
+      workingHoursPerDay: '',
       workingDaysPerWeek: 5,
       totalCost: 0,
       vendor: '',
