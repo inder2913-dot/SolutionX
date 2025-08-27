@@ -1700,224 +1700,228 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsContent>
 
                 <TabsContent value="consulting" className="mt-6">
-                  {/* Offshore Settings for Consulting */}
-                  <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                    <h4 className="font-medium mb-4 text-blue-800">Offshore Configuration</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Country</Label>
-                        <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                          handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, country: value }
-                          });
-                        }}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select Country" />
-                          </SelectTrigger>
-                          <SelectContent className="max-h-64 overflow-y-auto">
-                            {COUNTRIES.map((country) => (
-                              <SelectItem key={country} value={country}>
-                                {country}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Hourly Rate ({selectedCurrency.symbol})</Label>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          value={locationSettings.offshore.wagesPerHour}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="35"
-                        />
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Working Hours/Day</Label>
-                        <Input
-                          type="number"
-                          step="0.5"
-                          value={locationSettings.offshore.workingHoursPerDay}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="8"
-                        />
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    {/* Offshore Settings for Consulting */}
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <h4 className="font-medium mb-4 text-blue-800">Offshore Configuration</h4>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Country</Label>
+                          <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                            handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, country: value }
+                            });
+                          }}>
+                            <SelectTrigger className="mt-1">
+                              <SelectValue placeholder="Select Country" />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-64 overflow-y-auto">
+                              {COUNTRIES.map((country) => (
+                                <SelectItem key={country} value={country}>
+                                  {country}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Hourly Rate ({selectedCurrency.symbol})</Label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.offshore.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="35"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Working Hours/Day</Label>
+                          <Input
+                            type="number"
+                            step="0.5"
+                            value={locationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="8"
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Onsite Settings for Consulting */}
-                  <div className="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
-                    <h4 className="font-medium mb-4 text-green-800">Onsite Configuration</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Country</Label>
-                        <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                          handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, country: value }
-                          });
-                        }}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select Country" />
-                          </SelectTrigger>
-                          <SelectContent className="max-h-64 overflow-y-auto">
-                            {COUNTRIES.map((country) => (
-                              <SelectItem key={country} value={country}>
-                                {country}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Hourly Rate ({selectedCurrency.symbol})</Label>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          value={locationSettings.onsite.wagesPerHour}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="150"
-                        />
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Working Hours/Day</Label>
-                        <Input
-                          type="number"
-                          step="0.5"
-                          value={locationSettings.onsite.workingHoursPerDay}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="8"
-                        />
+                    {/* Onsite Settings for Consulting */}
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <h4 className="font-medium mb-4 text-green-800">Onsite Configuration</h4>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Country</Label>
+                          <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                            handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, country: value }
+                            });
+                          }}>
+                            <SelectTrigger className="mt-1">
+                              <SelectValue placeholder="Select Country" />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-64 overflow-y-auto">
+                              {COUNTRIES.map((country) => (
+                                <SelectItem key={country} value={country}>
+                                  {country}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Hourly Rate ({selectedCurrency.symbol})</Label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.onsite.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="150"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Working Hours/Day</Label>
+                          <Input
+                            type="number"
+                            step="0.5"
+                            value={locationSettings.onsite.workingHoursPerDay}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="8"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
                 </TabsContent>
 
                 <TabsContent value="bau" className="mt-6">
-                  {/* Offshore Settings for BAU */}
-                  <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                    <h4 className="font-medium mb-4 text-blue-800">Offshore Configuration</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Country</Label>
-                        <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                          handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, country: value }
-                          });
-                        }}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select Country" />
-                          </SelectTrigger>
-                          <SelectContent className="max-h-64 overflow-y-auto">
-                            {COUNTRIES.map((country) => (
-                              <SelectItem key={country} value={country}>
-                                {country}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Hourly Rate ({selectedCurrency.symbol})</Label>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          value={locationSettings.offshore.wagesPerHour}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="35"
-                        />
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Working Hours/Day</Label>
-                        <Input
-                          type="number"
-                          step="0.5"
-                          value={locationSettings.offshore.workingHoursPerDay}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="8"
-                        />
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    {/* Offshore Settings for BAU */}
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <h4 className="font-medium mb-4 text-blue-800">Offshore Configuration</h4>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Country</Label>
+                          <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                            handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, country: value }
+                            });
+                          }}>
+                            <SelectTrigger className="mt-1">
+                              <SelectValue placeholder="Select Country" />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-64 overflow-y-auto">
+                              {COUNTRIES.map((country) => (
+                                <SelectItem key={country} value={country}>
+                                  {country}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Hourly Rate ({selectedCurrency.symbol})</Label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.offshore.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="35"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Working Hours/Day</Label>
+                          <Input
+                            type="number"
+                            step="0.5"
+                            value={locationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="8"
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Onsite Settings for BAU */}
-                  <div className="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
-                    <h4 className="font-medium mb-4 text-green-800">Onsite Configuration</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Country</Label>
-                        <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                          handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, country: value }
-                          });
-                        }}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select Country" />
-                          </SelectTrigger>
-                          <SelectContent className="max-h-64 overflow-y-auto">
-                            {COUNTRIES.map((country) => (
-                              <SelectItem key={country} value={country}>
-                                {country}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Hourly Rate ({selectedCurrency.symbol})</Label>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          value={locationSettings.onsite.wagesPerHour}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="150"
-                        />
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Working Hours/Day</Label>
-                        <Input
-                          type="number"
-                          step="0.5"
-                          value={locationSettings.onsite.workingHoursPerDay}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="8"
-                        />
+                    {/* Onsite Settings for BAU */}
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <h4 className="font-medium mb-4 text-green-800">Onsite Configuration</h4>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Country</Label>
+                          <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                            handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, country: value }
+                            });
+                          }}>
+                            <SelectTrigger className="mt-1">
+                              <SelectValue placeholder="Select Country" />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-64 overflow-y-auto">
+                              {COUNTRIES.map((country) => (
+                                <SelectItem key={country} value={country}>
+                                  {country}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Hourly Rate ({selectedCurrency.symbol})</Label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.onsite.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="150"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Working Hours/Day</Label>
+                          <Input
+                            type="number"
+                            step="0.5"
+                            value={locationSettings.onsite.workingHoursPerDay}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="8"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2251,224 +2255,228 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsContent>
                 
                 <TabsContent value="consulting" className="mt-6">
-                  {/* Offshore Settings for Consulting */}
-                  <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                    <h4 className="font-medium mb-4 text-blue-800">Offshore Configuration</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Country</Label>
-                        <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                          handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, country: value }
-                          });
-                        }}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select Country" />
-                          </SelectTrigger>
-                          <SelectContent className="max-h-64 overflow-y-auto">
-                            {COUNTRIES.map((country) => (
-                              <SelectItem key={country} value={country}>
-                                {country}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Hourly Rate ({selectedCurrency.symbol})</Label>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          value={locationSettings.offshore.wagesPerHour}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="35"
-                        />
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Working Hours/Day</Label>
-                        <Input
-                          type="number"
-                          step="0.5"
-                          value={locationSettings.offshore.workingHoursPerDay}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="8"
-                        />
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    {/* Offshore Settings for Consulting */}
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <h4 className="font-medium mb-4 text-blue-800">Offshore Configuration</h4>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Country</Label>
+                          <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                            handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, country: value }
+                            });
+                          }}>
+                            <SelectTrigger className="mt-1">
+                              <SelectValue placeholder="Select Country" />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-64 overflow-y-auto">
+                              {COUNTRIES.map((country) => (
+                                <SelectItem key={country} value={country}>
+                                  {country}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Hourly Rate ({selectedCurrency.symbol})</Label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.offshore.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="35"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Working Hours/Day</Label>
+                          <Input
+                            type="number"
+                            step="0.5"
+                            value={locationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="8"
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Onsite Settings for Consulting */}
-                  <div className="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
-                    <h4 className="font-medium mb-4 text-green-800">Onsite Configuration</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Country</Label>
-                        <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                          handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, country: value }
-                          });
-                        }}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select Country" />
-                          </SelectTrigger>
-                          <SelectContent className="max-h-64 overflow-y-auto">
-                            {COUNTRIES.map((country) => (
-                              <SelectItem key={country} value={country}>
-                                {country}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Hourly Rate ({selectedCurrency.symbol})</Label>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          value={locationSettings.onsite.wagesPerHour}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="150"
-                        />
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Working Hours/Day</Label>
-                        <Input
-                          type="number"
-                          step="0.5"
-                          value={locationSettings.onsite.workingHoursPerDay}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="8"
-                        />
+                    {/* Onsite Settings for Consulting */}
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <h4 className="font-medium mb-4 text-green-800">Onsite Configuration</h4>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Country</Label>
+                          <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                            handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, country: value }
+                            });
+                          }}>
+                            <SelectTrigger className="mt-1">
+                              <SelectValue placeholder="Select Country" />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-64 overflow-y-auto">
+                              {COUNTRIES.map((country) => (
+                                <SelectItem key={country} value={country}>
+                                  {country}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Hourly Rate ({selectedCurrency.symbol})</Label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.onsite.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="150"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Working Hours/Day</Label>
+                          <Input
+                            type="number"
+                            step="0.5"
+                            value={locationSettings.onsite.workingHoursPerDay}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="8"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
                 </TabsContent>
                 
                 <TabsContent value="bau" className="mt-6">
-                  {/* Offshore Settings for BAU */}
-                  <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                    <h4 className="font-medium mb-4 text-blue-800">Offshore Configuration</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Country</Label>
-                        <Select value={locationSettings.offshore.country} onValueChange={(value) => {
-                          handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, country: value }
-                          });
-                        }}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select Country" />
-                          </SelectTrigger>
-                          <SelectContent className="max-h-64 overflow-y-auto">
-                            {COUNTRIES.map((country) => (
-                              <SelectItem key={country} value={country}>
-                                {country}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Hourly Rate ({selectedCurrency.symbol})</Label>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          value={locationSettings.offshore.wagesPerHour}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="35"
-                        />
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-blue-700">Working Hours/Day</Label>
-                        <Input
-                          type="number"
-                          step="0.5"
-                          value={locationSettings.offshore.workingHoursPerDay}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="8"
-                        />
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    {/* Offshore Settings for BAU */}
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <h4 className="font-medium mb-4 text-blue-800">Offshore Configuration</h4>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Country</Label>
+                          <Select value={locationSettings.offshore.country} onValueChange={(value) => {
+                            handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, country: value }
+                            });
+                          }}>
+                            <SelectTrigger className="mt-1">
+                              <SelectValue placeholder="Select Country" />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-64 overflow-y-auto">
+                              {COUNTRIES.map((country) => (
+                                <SelectItem key={country} value={country}>
+                                  {country}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Hourly Rate ({selectedCurrency.symbol})</Label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.offshore.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="35"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-blue-700">Working Hours/Day</Label>
+                          <Input
+                            type="number"
+                            step="0.5"
+                            value={locationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              offshore: { ...locationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="8"
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Onsite Settings for BAU */}
-                  <div className="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
-                    <h4 className="font-medium mb-4 text-green-800">Onsite Configuration</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Country</Label>
-                        <Select value={locationSettings.onsite.country} onValueChange={(value) => {
-                          handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, country: value }
-                          });
-                        }}>
-                          <SelectTrigger className="mt-1">
-                            <SelectValue placeholder="Select Country" />
-                          </SelectTrigger>
-                          <SelectContent className="max-h-64 overflow-y-auto">
-                            {COUNTRIES.map((country) => (
-                              <SelectItem key={country} value={country}>
-                                {country}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Hourly Rate ({selectedCurrency.symbol})</Label>
-                        <Input
-                          type="number"
-                          step="0.01"
-                          value={locationSettings.onsite.wagesPerHour}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="150"
-                        />
-                      </div>
-                      <div>
-                        <Label className="text-sm font-medium text-green-700">Working Hours/Day</Label>
-                        <Input
-                          type="number"
-                          step="0.5"
-                          value={locationSettings.onsite.workingHoursPerDay}
-                          onChange={(e) => handleLocationSettingsChange({
-                            ...locationSettings,
-                            onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
-                          })}
-                          className="mt-1"
-                          placeholder="8"
-                        />
+                    {/* Onsite Settings for BAU */}
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <h4 className="font-medium mb-4 text-green-800">Onsite Configuration</h4>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Country</Label>
+                          <Select value={locationSettings.onsite.country} onValueChange={(value) => {
+                            handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, country: value }
+                            });
+                          }}>
+                            <SelectTrigger className="mt-1">
+                              <SelectValue placeholder="Select Country" />
+                            </SelectTrigger>
+                            <SelectContent className="max-h-64 overflow-y-auto">
+                              {COUNTRIES.map((country) => (
+                                <SelectItem key={country} value={country}>
+                                  {country}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Hourly Rate ({selectedCurrency.symbol})</Label>
+                          <Input
+                            type="number"
+                            step="0.01"
+                            value={locationSettings.onsite.wagesPerHour}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, wagesPerHour: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="150"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-green-700">Working Hours/Day</Label>
+                          <Input
+                            type="number"
+                            step="0.5"
+                            value={locationSettings.onsite.workingHoursPerDay}
+                            onChange={(e) => handleLocationSettingsChange({
+                              ...locationSettings,
+                              onsite: { ...locationSettings.onsite, workingHoursPerDay: Number(e.target.value) }
+                            })}
+                            className="mt-1"
+                            placeholder="8"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
