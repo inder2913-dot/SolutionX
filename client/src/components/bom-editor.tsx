@@ -330,7 +330,38 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     }
   }, [config, bom]);
 
-  // Global location settings only affect new items being generated, not existing ones
+  // Populate countries for existing items that don't have them set (one-time only)
+  useEffect(() => {
+    if (bom && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
+      // Update consulting items that have location but no country
+      setConsultingItems(items => items.map(item => {
+        if (item.location && !item.country) {
+          const newItem = { ...item };
+          if (item.location === 'Offshore' && locationSettings.offshore.country) {
+            newItem.country = locationSettings.offshore.country;
+          } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
+            newItem.country = locationSettings.onsite.country;
+          }
+          return newItem;
+        }
+        return item;
+      }));
+      
+      // Update BAU items that have location but no country
+      setBauItems(items => items.map(item => {
+        if (item.location && !item.country) {
+          const newItem = { ...item };
+          if (item.location === 'Offshore' && locationSettings.offshore.country) {
+            newItem.country = locationSettings.offshore.country;
+          } else if (item.location === 'Onsite' && locationSettings.onsite.country) {
+            newItem.country = locationSettings.onsite.country;
+          }
+          return newItem;
+        }
+        return item;
+      }));
+    }
+  }, [locationSettings, bom]);
 
   const updateBomMutation = useMutation({
     mutationFn: async ({ bomData, asNewVersion, shouldRedirect = false }: { bomData: any; asNewVersion: boolean; shouldRedirect?: boolean }) => {
