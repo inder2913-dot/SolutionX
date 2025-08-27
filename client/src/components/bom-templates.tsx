@@ -203,15 +203,15 @@ export default function BOMTemplates() {
   });
 
   const createBomFromTemplate = useMutation({
-    mutationFn: async (data: { templateId: string; projectId: string; dealId?: string; bomName: string }) => {
+    mutationFn: async (data: { templateId: string; dealId: string; bomName: string }) => {
       const template = predefinedTemplates.find(t => t.id === data.templateId);
       if (!template) throw new Error("Template not found");
       
       const bomData = {
         name: data.bomName,
         description: `Generated from ${template.name} template`,
-        projectId: data.projectId,
-        dealId: data.dealId || null,
+        projectId: "project-1", // Default project for now
+        dealId: data.dealId,
         ownerId: "user-1", // Current user
         status: "draft",
         version: "1.0",
@@ -228,7 +228,6 @@ export default function BOMTemplates() {
         description: "BOM created successfully from template",
       });
       setShowCreateDialog(false);
-      setProjectName("");
       setDealName("");
       setSelectedTemplate(null);
     },
@@ -471,29 +470,12 @@ export default function BOMTemplates() {
                       </DialogHeader>
                       <div className="space-y-4">
                         <div>
-                          <Label htmlFor="project-select">Select Project</Label>
-                          <Select value={projectName} onValueChange={setProjectName}>
-                            <SelectTrigger data-testid="select-project">
-                              <SelectValue placeholder="Choose a project" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {projects.map((project: any) => (
-                                <SelectItem key={project.id} value={project.id}>
-                                  {project.name}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        
-                        <div>
-                          <Label htmlFor="deal-select">Select Deal (Optional)</Label>
+                          <Label htmlFor="deal-select">Select Deal *</Label>
                           <Select value={dealName} onValueChange={setDealName}>
                             <SelectTrigger data-testid="select-deal">
                               <SelectValue placeholder="Choose a deal" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="none">No Deal Selected</SelectItem>
                               {deals.map((deal: any) => (
                                 <SelectItem key={deal.id} value={deal.id}>
                                   {deal.dealName} - {deal.clientName}
@@ -509,16 +491,15 @@ export default function BOMTemplates() {
                         </Button>
                         <Button 
                           onClick={() => {
-                            if (selectedTemplate && projectName) {
+                            if (selectedTemplate && dealName) {
                               createBomFromTemplate.mutate({
                                 templateId: selectedTemplate.id,
-                                projectId: projectName,
-                                dealId: dealName && dealName !== "none" ? dealName : undefined,
+                                dealId: dealName,
                                 bomName: `${selectedTemplate.name} - BOM`,
                               });
                             }
                           }}
-                          disabled={!projectName || createBomFromTemplate.isPending}
+                          disabled={!dealName || createBomFromTemplate.isPending}
                           data-testid="button-create-bom"
                         >
                           {createBomFromTemplate.isPending ? "Creating..." : "Create BOM"}
