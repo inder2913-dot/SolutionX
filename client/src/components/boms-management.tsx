@@ -21,7 +21,8 @@ import {
   Eye, 
   Edit, 
   Trash2,
-  FileText
+  FileText,
+  Copy
 } from "lucide-react";
 import { useState } from "react";
 import { apiRequest } from "@/lib/queryClient";
@@ -143,6 +144,13 @@ export default function BOMsManagement() {
           <p className="text-muted-foreground mt-1">Manage and track all project BOMs</p>
         </div>
         <div className="mt-4 sm:mt-0 flex space-x-3">
+          <Button variant="outline" onClick={() => {
+            const event = new CustomEvent('navigate-to-tab', { detail: 'templates' });
+            window.dispatchEvent(event);
+          }} data-testid="button-start-from-template">
+            <Copy className="w-4 h-4 mr-2" />
+            Start from Template
+          </Button>
           <Button data-testid="button-create-bom">
             <Plus className="w-4 h-4 mr-2" />
             Create New BOM

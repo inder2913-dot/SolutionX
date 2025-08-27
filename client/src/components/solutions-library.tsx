@@ -117,7 +117,10 @@ export default function SolutionsLibrary() {
             <Plus className="w-4 h-4 mr-2" />
             New Solution
           </Button>
-          <Button variant="outline" data-testid="button-from-template">
+          <Button variant="outline" onClick={() => {
+            const event = new CustomEvent('navigate-to-tab', { detail: 'templates' });
+            window.dispatchEvent(event);
+          }} data-testid="button-from-template">
             <Copy className="w-4 h-4 mr-2" />
             From Template
           </Button>

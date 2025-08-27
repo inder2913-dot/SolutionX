@@ -4,6 +4,7 @@ import {
   Lightbulb, 
   Calendar,
   Zap,
+  Copy,
   Building2
 } from "lucide-react";
 
@@ -19,6 +20,7 @@ export default function NavigationTabs({ activeTab, onTabChange }: NavigationTab
     { id: "solution-deck", label: "Solution Deck", icon: Lightbulb },
     { id: "project-plan", label: "Project Plan", icon: Calendar },
     { id: "presto", label: "PRESTO", icon: Zap },
+    { id: "templates", label: "Templates", icon: Copy },
     { id: "accounts", label: "Accounts/Deals", icon: Building2 },
   ];
 
