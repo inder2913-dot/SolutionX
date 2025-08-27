@@ -312,7 +312,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     resourceBand: 'G7-G10 (Offshore)',
     bauResourceBand: 'G7-G10 (Offshore)',
     dealDuration: 12,
-    dealDurationUnit: 'Months'
+    dealDurationUnit: 'Months',
+    // Custom field labels
+    licenseLabel: 'License Unit Cost',
+    aiLicenseLabel: 'AI License Unit Cost',
+    deviceCountLabel: 'Device Count'
   });
 
   // Initialize form data when BOM loads
@@ -653,15 +657,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       // Update or create TDx Standard License
       if (config.licenseUnitCost > 0 && config.deviceCount > 0) {
         const existingIndex = updatedItems.findIndex(item => 
-          item.category === 'TDx License' || item.item === 'TDx Standard License'
+          item.category === config.licenseLabel || item.item === config.licenseLabel
         );
         
         if (existingIndex !== -1) {
           // Update existing item
           updatedItems[existingIndex] = {
             ...updatedItems[existingIndex],
-            category: 'TDx License',
-            item: 'TDx Standard License',
+            category: config.licenseLabel,
+            item: config.licenseLabel,
             quantity: config.deviceCount,
             unitCost: config.licenseUnitCost,
             notes: 'Generated from TDx Configuration'
@@ -670,9 +674,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           // Create new item only if none exists
           updatedItems.push({
             id: `license-tdx-${Date.now()}`,
-            category: 'TDx License',
-            item: 'TDx Standard License',
-            description: 'TDx standard license per device',
+            category: config.licenseLabel,
+            item: config.licenseLabel,
+            description: `${config.licenseLabel} per device`,
             quantity: config.deviceCount,
             unitCost: config.licenseUnitCost,
             totalCost: config.deviceCount * config.licenseUnitCost,
@@ -687,15 +691,15 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       // Update or create TDx AI License
       if (config.aiLicenseUnitCost > 0 && config.deviceCount > 0) {
         const existingIndex = updatedItems.findIndex(item => 
-          item.category === 'TDx AI License' || item.item === 'TDx AI License'
+          item.category === config.aiLicenseLabel || item.item === config.aiLicenseLabel
         );
         
         if (existingIndex !== -1) {
           // Update existing item
           updatedItems[existingIndex] = {
             ...updatedItems[existingIndex],
-            category: 'TDx AI License',
-            item: 'TDx AI License',
+            category: config.aiLicenseLabel,
+            item: config.aiLicenseLabel,
             quantity: config.deviceCount,
             unitCost: config.aiLicenseUnitCost,
             notes: 'Generated from TDx Configuration'
@@ -704,9 +708,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           // Create new item only if none exists
           updatedItems.push({
             id: `license-ai-${Date.now()}`,
-            category: 'TDx AI License',
-            item: 'TDx AI License',
-            description: 'TDx AI license per device',
+            category: config.aiLicenseLabel,
+            item: config.aiLicenseLabel,
+            description: `${config.aiLicenseLabel} per device`,
             quantity: config.deviceCount,
             unitCost: config.aiLicenseUnitCost,
             totalCost: config.deviceCount * config.aiLicenseUnitCost,
@@ -1550,7 +1554,12 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 <TabsContent value="license" className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                      <Label htmlFor="license-cost">License Unit Cost ({selectedCurrency.symbol})</Label>
+                      <Input
+                        value={config.licenseLabel}
+                        onChange={(e) => setConfig({...config, licenseLabel: e.target.value})}
+                        placeholder="License Unit Cost"
+                        className="text-sm font-medium mb-2"
+                      />
                       <Input
                         id="license-cost"
                         type="number"
@@ -1559,10 +1568,16 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         onChange={(e) => setConfig({...config, licenseUnitCost: Number(e.target.value)})}
                         className="mt-1"
                       />
+                      <span className="text-xs text-muted-foreground mt-1 block">{selectedCurrency.symbol}</span>
                     </div>
                     
                     <div>
-                      <Label htmlFor="ai-license-cost">AI License Unit Cost ({selectedCurrency.symbol})</Label>
+                      <Input
+                        value={config.aiLicenseLabel}
+                        onChange={(e) => setConfig({...config, aiLicenseLabel: e.target.value})}
+                        placeholder="AI License Unit Cost"
+                        className="text-sm font-medium mb-2"
+                      />
                       <Input
                         id="ai-license-cost"
                         type="number"
@@ -1571,10 +1586,16 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         onChange={(e) => setConfig({...config, aiLicenseUnitCost: Number(e.target.value)})}
                         className="mt-1"
                       />
+                      <span className="text-xs text-muted-foreground mt-1 block">{selectedCurrency.symbol}</span>
                     </div>
                     
                     <div>
-                      <Label htmlFor="device-count">Device Count</Label>
+                      <Input
+                        value={config.deviceCountLabel}
+                        onChange={(e) => setConfig({...config, deviceCountLabel: e.target.value})}
+                        placeholder="Device Count"
+                        className="text-sm font-medium mb-2"
+                      />
                       <Input
                         id="device-count"
                         type="number"
