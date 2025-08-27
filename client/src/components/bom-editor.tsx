@@ -443,15 +443,49 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         setSelectedCurrency(bom.currency);
       }
       if (bom.consultingLocationSettings) {
-        setConsultingLocationSettings(bom.consultingLocationSettings);
+        setConsultingLocationSettings({
+          offshore: {
+            country: bom.consultingLocationSettings.offshore?.country || '',
+            wagesPerHour: bom.consultingLocationSettings.offshore?.wagesPerHour || 35,
+            workingHoursPerDay: bom.consultingLocationSettings.offshore?.workingHoursPerDay || ''
+          },
+          onsite: {
+            country: bom.consultingLocationSettings.onsite?.country || '',
+            wagesPerHour: bom.consultingLocationSettings.onsite?.wagesPerHour || 150,
+            workingHoursPerDay: bom.consultingLocationSettings.onsite?.workingHoursPerDay || ''
+          }
+        });
       }
       if (bom.bauLocationSettings) {
-        setBauLocationSettings(bom.bauLocationSettings);
+        setBauLocationSettings({
+          offshore: {
+            country: bom.bauLocationSettings.offshore?.country || '',
+            wagesPerHour: bom.bauLocationSettings.offshore?.wagesPerHour || 35,
+            workingHoursPerDay: bom.bauLocationSettings.offshore?.workingHoursPerDay || ''
+          },
+          onsite: {
+            country: bom.bauLocationSettings.onsite?.country || '',
+            wagesPerHour: bom.bauLocationSettings.onsite?.wagesPerHour || 150,
+            workingHoursPerDay: bom.bauLocationSettings.onsite?.workingHoursPerDay || ''
+          }
+        });
       }
       // For backward compatibility with old BOMs
       if (bom.locationSettings) {
-        setConsultingLocationSettings(bom.locationSettings);
-        setBauLocationSettings(bom.locationSettings);
+        const normalizedSettings = {
+          offshore: {
+            country: bom.locationSettings.offshore?.country || '',
+            wagesPerHour: bom.locationSettings.offshore?.wagesPerHour || 35,
+            workingHoursPerDay: bom.locationSettings.offshore?.workingHoursPerDay || ''
+          },
+          onsite: {
+            country: bom.locationSettings.onsite?.country || '',
+            wagesPerHour: bom.locationSettings.onsite?.wagesPerHour || 150,
+            workingHoursPerDay: bom.locationSettings.onsite?.workingHoursPerDay || ''
+          }
+        };
+        setConsultingLocationSettings(normalizedSettings);
+        setBauLocationSettings(normalizedSettings);
       }
       if (bom.manuallyOverriddenItems) {
         setManuallyOverriddenItems(new Set(bom.manuallyOverriddenItems));
@@ -825,10 +859,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to update existing BOM items
   const applyTDxConfiguration = () => {
-    console.log('Before Apply - Configuration values:', {
-      offshore: consultingLocationSettings.offshore.workingHoursPerDay,
-      onsite: consultingLocationSettings.onsite.workingHoursPerDay
-    });
     // Update existing Consulting items with location settings
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
