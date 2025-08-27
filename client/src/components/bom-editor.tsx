@@ -766,216 +766,92 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       return updatedItems;
     });
 
-    // Generate Consulting items based on location settings
-    const nexthinkConsultingItems = [];
-    if (consultingLocationSettings.offshore.country) {
-      nexthinkConsultingItems.push({
-        id: `consulting-nexthink-offshore-${Date.now()}`,
-        category: "Consulting - Implementation",
-        item: "Nexthink Implementation (Offshore)",
-        description: '',
-        location: "Offshore",
-        country: consultingLocationSettings.offshore.country,
-        quantity: 1,
-        wagesPerHour: consultingLocationSettings.offshore.wagesPerHour,
-        workingHoursPerDay: consultingLocationSettings.offshore.workingHoursPerDay || 8,
-        workingDaysPerWeek: 5,
-        duration: 16,
-        durationUnit: "Weeks" as const,
-        notes: 'Implementation and setup services'
-      });
-    }
-    
-    if (consultingLocationSettings.onsite.country) {
-      nexthinkConsultingItems.push({
-        id: `consulting-nexthink-onsite-${Date.now() + 1}`,
-        category: "Consulting - Implementation",
-        item: "Nexthink Implementation (Onsite)",
-        description: '',
-        location: "Onsite",
-        country: consultingLocationSettings.onsite.country,
-        quantity: 1,
-        wagesPerHour: consultingLocationSettings.onsite.wagesPerHour,
-        workingHoursPerDay: consultingLocationSettings.onsite.workingHoursPerDay || 8,
-        workingDaysPerWeek: 5,
-        duration: 10,
-        durationUnit: "Weeks" as const,
-        notes: 'On-site implementation and training'
-      });
-    }
-    
-    setConsultingItems(prev => [...prev, ...nexthinkConsultingItems]);
+    // Update existing Consulting items with location settings
+    setConsultingItems(items => items.map(item => {
+      const updatedItem = { ...item };
+      
+      // Apply offshore settings to offshore items
+      if (item.location === 'Offshore' && consultingLocationSettings.offshore.country) {
+        updatedItem.country = consultingLocationSettings.offshore.country;
+        updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay || 8;
+      }
+      
+      // Apply onsite settings to onsite items
+      if (item.location === 'Onsite' && consultingLocationSettings.onsite.country) {
+        updatedItem.country = consultingLocationSettings.onsite.country;
+        updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay || 8;
+      }
+      
+      return updatedItem;
+    }));
 
-    // Generate BAU items based on location settings
-    const nexthinkBauItems = [];
-    if (bauLocationSettings.offshore.country) {
-      nexthinkBauItems.push({
-        id: `bau-nexthink-offshore-${Date.now()}`,
-        category: "BAU - Support",
-        item: "Nexthink Ongoing Support (Offshore)",
-        description: '',
-        location: "Offshore",
-        country: bauLocationSettings.offshore.country,
-        quantity: 1,
-        wagesPerHour: bauLocationSettings.offshore.wagesPerHour,
-        workingHoursPerDay: bauLocationSettings.offshore.workingHoursPerDay || 8,
-        workingDaysPerWeek: 5,
-        duration: 12,
-        durationUnit: "Months" as const,
-        notes: 'Ongoing maintenance and support'
-      });
-    }
-    
-    if (bauLocationSettings.onsite.country) {
-      nexthinkBauItems.push({
-        id: `bau-nexthink-onsite-${Date.now() + 1}`,
-        category: "BAU - Support",
-        item: "Nexthink Ongoing Support (Onsite)",
-        description: '',
-        location: "Onsite",
-        country: bauLocationSettings.onsite.country,
-        quantity: 1,
-        wagesPerHour: bauLocationSettings.onsite.wagesPerHour,
-        workingHoursPerDay: bauLocationSettings.onsite.workingHoursPerDay || 8,
-        workingDaysPerWeek: 5,
-        duration: 12,
-        durationUnit: "Months" as const,
-        notes: 'On-site support and maintenance'
-      });
-    }
-    
-    setBauItems(prev => [...prev, ...nexthinkBauItems]);
+    // Update existing BAU items with location settings
+    setBauItems(items => items.map(item => {
+      const updatedItem = { ...item };
+      
+      // Apply offshore settings to offshore items
+      if (item.location === 'Offshore' && bauLocationSettings.offshore.country) {
+        updatedItem.country = bauLocationSettings.offshore.country;
+        updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
+        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay || 8;
+      }
+      
+      // Apply onsite settings to onsite items
+      if (item.location === 'Onsite' && bauLocationSettings.onsite.country) {
+        updatedItem.country = bauLocationSettings.onsite.country;
+        updatedItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
+        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay || 8;
+      }
+      
+      return updatedItem;
+    }));
   };
 
-  // Apply TDx Configuration to populate BOM items
+  // Apply TDx Configuration to update existing BOM items
   const applyTDxConfiguration = () => {
-    // Completely replace License items with Systrack configuration (clear any existing items)
-    const systrackLicenseItems = [
-      {
-        id: `license-systrack-1-${Date.now()}`,
-        category: config.licenseLabel,
-        item: config.licenseLabel,
-        description: '',
-        quantity: config.licenseDeviceCount,
-        unitCost: config.licenseUnitCost,
-        totalCost: config.licenseDeviceCount * config.licenseUnitCost,
-        duration: 1,
-        durationUnit: 'Years',
-        vendor: 'Systrack',
-        isOneTime: false,
-        notes: 'Systrack Base Bundle'
-      },
-      {
-        id: `license-systrack-2-${Date.now()}`,
-        category: config.aiLicenseLabel,
-        item: config.aiLicenseLabel,
-        description: '',
-        quantity: config.aiLicenseDeviceCount,
-        unitCost: config.aiLicenseUnitCost,
-        totalCost: config.aiLicenseDeviceCount * config.aiLicenseUnitCost,
-        duration: 1,
-        durationUnit: 'Years',
-        vendor: 'Systrack',
-        isOneTime: false,
-        notes: 'Included in base bundle'
-      },
-      {
-        id: `license-systrack-3-${Date.now()}`,
-        category: config.assistModuleLabel,
-        item: config.assistModuleLabel,
-        description: '',
-        quantity: config.assistModuleQuantity,
-        unitCost: config.assistModuleUnitCost,
-        totalCost: config.assistModuleQuantity * config.assistModuleUnitCost,
-        duration: 1,
-        durationUnit: 'Years',
-        vendor: 'Systrack',
-        isOneTime: false,
-        notes: 'Included in base bundle'
+    // Update existing Consulting items with location settings
+    setConsultingItems(items => items.map(item => {
+      const updatedItem = { ...item };
+      
+      // Apply offshore settings to offshore items
+      if (item.location === 'Offshore' && consultingLocationSettings.offshore.country) {
+        updatedItem.country = consultingLocationSettings.offshore.country;
+        updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay || 8;
       }
-    ];
-    
-    setLicenseItems(systrackLicenseItems);
+      
+      // Apply onsite settings to onsite items
+      if (item.location === 'Onsite' && consultingLocationSettings.onsite.country) {
+        updatedItem.country = consultingLocationSettings.onsite.country;
+        updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
+        updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay || 8;
+      }
+      
+      return updatedItem;
+    }));
 
-    // Generate Consulting items based on location settings
-    const systrackConsultingItems = [];
-    if (consultingLocationSettings.offshore.country) {
-      systrackConsultingItems.push({
-        id: `consulting-systrack-offshore-${Date.now()}`,
-        category: "Consulting - Implementation",
-        item: "Systrack Implementation (Offshore)",
-        description: '',
-        location: "Offshore",
-        country: consultingLocationSettings.offshore.country,
-        quantity: 1,
-        wagesPerHour: consultingLocationSettings.offshore.wagesPerHour,
-        workingHoursPerDay: consultingLocationSettings.offshore.workingHoursPerDay || 8,
-        workingDaysPerWeek: 5,
-        duration: 12,
-        durationUnit: "Weeks" as const,
-        notes: 'Implementation and setup services'
-      });
-    }
-    
-    if (consultingLocationSettings.onsite.country) {
-      systrackConsultingItems.push({
-        id: `consulting-systrack-onsite-${Date.now() + 1}`,
-        category: "Consulting - Implementation",
-        item: "Systrack Implementation (Onsite)",
-        description: '',
-        location: "Onsite",
-        country: consultingLocationSettings.onsite.country,
-        quantity: 1,
-        wagesPerHour: consultingLocationSettings.onsite.wagesPerHour,
-        workingHoursPerDay: consultingLocationSettings.onsite.workingHoursPerDay || 8,
-        workingDaysPerWeek: 5,
-        duration: 8,
-        durationUnit: "Weeks" as const,
-        notes: 'On-site implementation and training'
-      });
-    }
-    
-    setConsultingItems(prev => [...prev, ...systrackConsultingItems]);
-
-    // Generate BAU items based on location settings
-    const systrackBauItems = [];
-    if (bauLocationSettings.offshore.country) {
-      systrackBauItems.push({
-        id: `bau-systrack-offshore-${Date.now()}`,
-        category: "BAU - Support",
-        item: "Systrack Ongoing Support (Offshore)",
-        description: '',
-        location: "Offshore",
-        country: bauLocationSettings.offshore.country,
-        quantity: 1,
-        wagesPerHour: bauLocationSettings.offshore.wagesPerHour,
-        workingHoursPerDay: bauLocationSettings.offshore.workingHoursPerDay || 8,
-        workingDaysPerWeek: 5,
-        duration: 12,
-        durationUnit: "Months" as const,
-        notes: 'Ongoing maintenance and support'
-      });
-    }
-    
-    if (bauLocationSettings.onsite.country) {
-      systrackBauItems.push({
-        id: `bau-systrack-onsite-${Date.now() + 1}`,
-        category: "BAU - Support",
-        item: "Systrack Ongoing Support (Onsite)",
-        description: '',
-        location: "Onsite",
-        country: bauLocationSettings.onsite.country,
-        quantity: 1,
-        wagesPerHour: bauLocationSettings.onsite.wagesPerHour,
-        workingHoursPerDay: bauLocationSettings.onsite.workingHoursPerDay || 8,
-        workingDaysPerWeek: 5,
-        duration: 12,
-        durationUnit: "Months" as const,
-        notes: 'On-site support and maintenance'
-      });
-    }
-    
-    setBauItems(prev => [...prev, ...systrackBauItems]);
+    // Update existing BAU items with location settings
+    setBauItems(items => items.map(item => {
+      const updatedItem = { ...item };
+      
+      // Apply offshore settings to offshore items
+      if (item.location === 'Offshore' && bauLocationSettings.offshore.country) {
+        updatedItem.country = bauLocationSettings.offshore.country;
+        updatedItem.wagesPerHour = bauLocationSettings.offshore.wagesPerHour;
+        updatedItem.workingHoursPerDay = bauLocationSettings.offshore.workingHoursPerDay || 8;
+      }
+      
+      // Apply onsite settings to onsite items
+      if (item.location === 'Onsite' && bauLocationSettings.onsite.country) {
+        updatedItem.country = bauLocationSettings.onsite.country;
+        updatedItem.wagesPerHour = bauLocationSettings.onsite.wagesPerHour;
+        updatedItem.workingHoursPerDay = bauLocationSettings.onsite.workingHoursPerDay || 8;
+      }
+      
+      return updatedItem;
+    }));
   };
 
   const updateOverallItem = (id: string, field: string, value: any) => {
