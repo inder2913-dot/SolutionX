@@ -1165,7 +1165,6 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                                   onChange={(e) => updateLicenseItem(item.id, 'unitCost', Number(e.target.value))}
                                   className="min-w-[80px] text-xs"
                                 />
-                                <span className="text-xs text-muted-foreground">{selectedCurrency.code}</span>
                               </div>
                             </td>
                             <td className="p-2 text-xs">
