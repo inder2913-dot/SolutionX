@@ -1547,21 +1547,133 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     toast({ title: "Export Complete", description: "BOM exported as CSV successfully!" });
   };
 
-  // XLSX Export
+  // XLSX Export - Single sheet with 4 tables
   const exportToXLSX = (data: any[], info: any) => {
     const workbook = XLSX.utils.book_new();
     
-    // Create BOM Info sheet
-    const infoData = Object.entries(info).map(([key, value]) => [key, value]);
-    const infoSheet = XLSX.utils.aoa_to_sheet(infoData);
-    XLSX.utils.book_append_sheet(workbook, infoSheet, 'BOM Info');
+    // Helper function to format items for export
+    const formatItemsForExport = (items: any[]) => {
+      return items.map(item => ({
+        Category: item.category || '',
+        Component: item.component || '',
+        Description: item.description || '',
+        Quantity: item.quantity || 0,
+        'Unit Cost': item.unitCost || 0,
+        'Total Cost': item.totalCost || 0,
+        'Working Hours/Day': item.workingHoursPerDay || '',
+        'Working Days/Week': item.workingDaysPerWeek || '',
+        'Total Working Hours': item.totalWorkingHours || '',
+        Duration: item.duration || '',
+        'Duration Unit': item.durationUnit || '',
+        'One-Time': item.isOneTime ? 'Yes' : 'No',
+        Location: item.location || '',
+        Country: item.country || ''
+      }));
+    };
+
+    // Calculate totals for each section
+    const calculateTotal = (items: any[]) => 
+      items.reduce((sum, item) => sum + (item.totalCost || 0), 0);
+
+    // Prepare data for each section
+    const overallItems = [...bomItems, ...licenseItems, ...consultingItems, ...bauItems];
+    const formattedOverall = formatItemsForExport(overallItems);
+    const formattedLicense = formatItemsForExport(licenseItems);
+    const formattedConsulting = formatItemsForExport(consultingItems);
+    const formattedBAU = formatItemsForExport(bauItems);
+
+    // Calculate totals
+    const overallTotal = calculateTotal(overallItems);
+    const licenseTotal = calculateTotal(licenseItems);
+    const consultingTotal = calculateTotal(consultingItems);
+    const bauTotal = calculateTotal(bauItems);
+
+    // Create single sheet data array
+    const sheetData: any[][] = [];
     
-    // Create Items sheet
-    const itemsSheet = XLSX.utils.json_to_sheet(data);
-    XLSX.utils.book_append_sheet(workbook, itemsSheet, 'BOM Items');
+    // Add BOM Header Info
+    sheetData.push([`BOM Name: ${bomName}`]);
+    sheetData.push([`Description: ${bomDescription}`]);
+    sheetData.push([`Currency: ${selectedCurrency.symbol} ${selectedCurrency.code}`]);
+    sheetData.push([`Export Date: ${new Date().toLocaleDateString()}`]);
+    sheetData.push([]); // Empty row
     
+    // Add Overall BOM Table
+    sheetData.push(['OVERALL BOM']);
+    sheetData.push([]); // Empty row
+    if (formattedOverall.length > 0) {
+      // Headers
+      sheetData.push(Object.keys(formattedOverall[0]));
+      // Data rows
+      formattedOverall.forEach(item => {
+        sheetData.push(Object.values(item));
+      });
+      // Total row
+      sheetData.push(['', '', '', '', '', `TOTAL: ${selectedCurrency.symbol}${overallTotal.toLocaleString()}`, '', '', '', '', '', '', '', '']);
+    } else {
+      sheetData.push(['No items in Overall BOM']);
+    }
+    sheetData.push([]); // Empty row
+
+    // Add License Table
+    sheetData.push(['LICENSE']);
+    sheetData.push([]); // Empty row
+    if (formattedLicense.length > 0) {
+      // Headers
+      sheetData.push(Object.keys(formattedLicense[0]));
+      // Data rows
+      formattedLicense.forEach(item => {
+        sheetData.push(Object.values(item));
+      });
+      // Total row
+      sheetData.push(['', '', '', '', '', `TOTAL: ${selectedCurrency.symbol}${licenseTotal.toLocaleString()}`, '', '', '', '', '', '', '', '']);
+    } else {
+      sheetData.push(['No license items']);
+    }
+    sheetData.push([]); // Empty row
+
+    // Add Consulting Table
+    sheetData.push(['CONSULTING']);
+    sheetData.push([]); // Empty row
+    if (formattedConsulting.length > 0) {
+      // Headers
+      sheetData.push(Object.keys(formattedConsulting[0]));
+      // Data rows
+      formattedConsulting.forEach(item => {
+        sheetData.push(Object.values(item));
+      });
+      // Total row
+      sheetData.push(['', '', '', '', '', `TOTAL: ${selectedCurrency.symbol}${consultingTotal.toLocaleString()}`, '', '', '', '', '', '', '', '']);
+    } else {
+      sheetData.push(['No consulting items']);
+    }
+    sheetData.push([]); // Empty row
+
+    // Add BAU Table
+    sheetData.push(['BAU (Business As Usual)']);
+    sheetData.push([]); // Empty row
+    if (formattedBAU.length > 0) {
+      // Headers
+      sheetData.push(Object.keys(formattedBAU[0]));
+      // Data rows
+      formattedBAU.forEach(item => {
+        sheetData.push(Object.values(item));
+      });
+      // Total row
+      sheetData.push(['', '', '', '', '', `TOTAL: ${selectedCurrency.symbol}${bauTotal.toLocaleString()}`, '', '', '', '', '', '', '', '']);
+    } else {
+      sheetData.push(['No BAU items']);
+    }
+
+    // Create worksheet from array of arrays
+    const worksheet = XLSX.utils.aoa_to_sheet(sheetData);
+    
+    // Add the worksheet to workbook
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'BOM Export');
+    
+    // Export the file
     XLSX.writeFile(workbook, `${bomName || 'BOM'}_export.xlsx`);
-    toast({ title: "Export Complete", description: "BOM exported as XLSX successfully!" });
+    toast({ title: "Export Complete", description: "BOM exported as single-sheet XLSX with 4 tables successfully!" });
   };
 
   // PDF Export
