@@ -1762,10 +1762,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={consultingLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            value={bauLocationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
@@ -1876,10 +1876,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={consultingLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            value={bauLocationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
@@ -2317,10 +2317,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={consultingLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            value={bauLocationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
@@ -2431,10 +2431,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={consultingLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => setConsultingLocationSettings({
-                              ...consultingLocationSettings,
-                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            value={bauLocationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => setBauLocationSettings({
+                              ...bauLocationSettings,
+                              offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
