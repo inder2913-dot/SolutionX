@@ -23,6 +23,7 @@ import {
   Zap
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
+import TdxTemplateForm from "./tdx-template-form";
 
 interface BomTemplateItem {
   category: string;
@@ -188,6 +189,7 @@ const predefinedTemplates: BomTemplate[] = [
 export default function BOMTemplates() {
   const [selectedTemplate, setSelectedTemplate] = useState<BomTemplate | null>(null);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [showTdxForm, setShowTdxForm] = useState(false);
   const [projectName, setProjectName] = useState("");
   const [dealName, setDealName] = useState("");
   const [templateTeam, setTemplateTeam] = useState("all");
@@ -228,6 +230,7 @@ export default function BOMTemplates() {
         description: "BOM created successfully from template",
       });
       setShowCreateDialog(false);
+      setShowTdxForm(false);
       setDealName("");
       setSelectedTemplate(null);
     },
@@ -454,7 +457,15 @@ export default function BOMTemplates() {
                     <DialogTrigger asChild>
                       <Button 
                         className="flex-1"
-                        onClick={() => setSelectedTemplate(template)}
+                        onClick={() => {
+                          setSelectedTemplate(template);
+                          if (template.name.includes("TDx")) {
+                            // For TDx templates, we need to select a deal first
+                            setShowCreateDialog(true);
+                          } else {
+                            setShowCreateDialog(true);
+                          }
+                        }}
                         data-testid={`button-use-template-${template.id}`}
                       >
                         <Copy className="w-4 h-4 mr-2" />
@@ -476,7 +487,7 @@ export default function BOMTemplates() {
                               <SelectValue placeholder="Choose a deal" />
                             </SelectTrigger>
                             <SelectContent>
-                              {deals.map((deal: any) => (
+                              {(deals as any[]).map((deal: any) => (
                                 <SelectItem key={deal.id} value={deal.id}>
                                   {deal.dealName} - {deal.clientName}
                                 </SelectItem>
@@ -492,17 +503,24 @@ export default function BOMTemplates() {
                         <Button 
                           onClick={() => {
                             if (selectedTemplate && dealName) {
-                              createBomFromTemplate.mutate({
-                                templateId: selectedTemplate.id,
-                                dealId: dealName,
-                                bomName: `${selectedTemplate.name} - BOM`,
-                              });
+                              if (selectedTemplate.name.includes("TDx")) {
+                                // Show TDx form for TDx templates
+                                setShowCreateDialog(false);
+                                setShowTdxForm(true);
+                              } else {
+                                // Use regular template creation for other templates
+                                createBomFromTemplate.mutate({
+                                  templateId: selectedTemplate.id,
+                                  dealId: dealName,
+                                  bomName: `${selectedTemplate.name} - BOM`,
+                                });
+                              }
                             }
                           }}
                           disabled={!dealName || createBomFromTemplate.isPending}
                           data-testid="button-create-bom"
                         >
-                          {createBomFromTemplate.isPending ? "Creating..." : "Create BOM"}
+                          {createBomFromTemplate.isPending ? "Creating..." : selectedTemplate?.name.includes("TDx") ? "Configure TDx" : "Create BOM"}
                         </Button>
                       </DialogFooter>
                     </DialogContent>
@@ -541,6 +559,53 @@ export default function BOMTemplates() {
           );
         })}
       </div>
+
+      {/* TDx Template Form Modal */}
+      {showTdxForm && selectedTemplate && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-background rounded-lg w-full max-w-7xl max-h-[90vh] overflow-auto">
+            <TdxTemplateForm 
+              dealId={dealName}
+              onSave={async (tdxData) => {
+                // Convert TDx data to BOM format and create BOM
+                const bomData = {
+                  name: `${selectedTemplate.name} - BOM`,
+                  description: `Generated from ${selectedTemplate.name} template with TDx configuration`,
+                  projectId: "project-1",
+                  dealId: dealName,
+                  ownerId: "user-1",
+                  status: "draft",
+                  version: "1.0",
+                  items: tdxData.map(row => ({
+                    category: row.component,
+                    item: row.description,
+                    description: `${row.resourceType} (${row.resourceBand}) - ${row.effortsWeeks} weeks`,
+                    quantity: row.quantity,
+                    unit: "weeks",
+                    unitCost: row.unitCost,
+                    totalCost: row.totalCost,
+                    vendor: row.licenseType !== "None" ? row.licenseType : undefined,
+                    notes: row.notes
+                  })),
+                  totalItems: tdxData.length,
+                };
+
+                await apiRequest("POST", "/api/boms", bomData);
+
+                queryClient.invalidateQueries({ queryKey: ["/api/boms"] });
+                setShowTdxForm(false);
+                setSelectedTemplate(null);
+                setDealName("");
+              }}
+              onCancel={() => {
+                setShowTdxForm(false);
+                setSelectedTemplate(null);
+                setDealName("");
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
