@@ -163,7 +163,7 @@ const convertDurationToWeeks = (duration: number, durationUnit: string): number 
     case 'Weeks':
       return duration;
     case 'Months':
-      return duration * 4.33; // Average weeks per month
+      return duration * 4; // 4 weeks per month
     case 'Years':
       return duration * 52; // Weeks per year
     default:
