@@ -859,6 +859,13 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to update existing BOM items
   const applyTDxConfiguration = () => {
+    // Force React to flush pending state updates before proceeding
+    setTimeout(() => {
+      applyConfigurationWithCurrentState();
+    }, 0);
+  };
+
+  const applyConfigurationWithCurrentState = () => {
     // Update existing Consulting items with location settings - FORCE UPDATE values
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
