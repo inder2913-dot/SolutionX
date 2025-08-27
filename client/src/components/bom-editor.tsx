@@ -36,6 +36,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   const [bomItems, setBomItems] = useState<any[]>([]);
   const [consultingItems, setConsultingItems] = useState<any[]>([]);
+  const [bauItems, setBauItems] = useState<any[]>([]);
   const [bomName, setBomName] = useState('');
   const [bomDescription, setBomDescription] = useState('');
   
@@ -55,20 +56,25 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   useEffect(() => {
     if (bom) {
       const allItems = bom.items || [];
-      // Split items into overall BOM and consulting details
+      // Split items into overall BOM, consulting details, and BAU
       const consulting = allItems.filter((item: any) => 
         item.category?.toLowerCase().includes('consulting') ||
         item.category?.toLowerCase().includes('governance') ||
         item.category?.toLowerCase().includes('implementation')
       );
+      const bau = allItems.filter((item: any) => 
+        item.category?.toLowerCase().includes('bau')
+      );
       const overall = allItems.filter((item: any) => 
         !item.category?.toLowerCase().includes('consulting') &&
         !item.category?.toLowerCase().includes('governance') &&
-        !item.category?.toLowerCase().includes('implementation')
+        !item.category?.toLowerCase().includes('implementation') &&
+        !item.category?.toLowerCase().includes('bau')
       );
       
       setBomItems(overall);
       setConsultingItems(consulting);
+      setBauItems(bau);
       setBomName(bom.name || '');
       setBomDescription(bom.description || '');
     }
@@ -148,6 +154,22 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     setConsultingItems([...consultingItems, newItem]);
   };
 
+  const addBauItem = () => {
+    const newItem = {
+      id: `bau-${Date.now()}`,
+      category: 'BAU',
+      item: '',
+      description: '',
+      quantity: 1,
+      unit: '',
+      unitCost: 0,
+      totalCost: 0,
+      vendor: '',
+      notes: ''
+    };
+    setBauItems([...bauItems, newItem]);
+  };
+
   const updateOverallItem = (id: string, field: string, value: any) => {
     setBomItems(items => items.map(item => {
       if (item.id === id) {
@@ -184,10 +206,29 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     setConsultingItems(items => items.filter(item => item.id !== id));
   };
 
+  const updateBauItem = (id: string, field: string, value: any) => {
+    setBauItems(items => items.map(item => {
+      if (item.id === id) {
+        const updatedItem = { ...item, [field]: value };
+        // Auto-calculate total cost
+        if (field === 'quantity' || field === 'unitCost') {
+          updatedItem.totalCost = updatedItem.quantity * updatedItem.unitCost;
+        }
+        return updatedItem;
+      }
+      return item;
+    }));
+  };
+
+  const deleteBauItem = (id: string) => {
+    setBauItems(items => items.filter(item => item.id !== id));
+  };
+
   // Auto-populate items based on configuration
   const generateItemsFromConfig = () => {
-    // Calculate consulting total for overall BOM
+    // Calculate totals for overall BOM
     const consultingTotal = config.consultingRate;
+    const bauTotal = config.bauResources * config.bauWeeklyRate * 52;
     
     // Overall BOM items
     const overallItems = [
@@ -230,6 +271,38 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       {
         id: 'overall-4',
         category: 'BAU',
+        item: 'Total from detailed breakdown',
+        description: `Total BAU services`,
+        quantity: 1,
+        unit: 'lump sum',
+        unitCost: bauTotal,
+        totalCost: bauTotal,
+        vendor: 'Vendor',
+        notes: 'See detailed breakdown in BAU tab'
+      }
+    ];
+
+    // Detailed consulting breakdown - simplified to match Excel
+    const consultingDetails = [
+      {
+        id: 'consulting-1',
+        category: 'Consulting, Governance and Implementation',
+        item: 'Fixed / OneTime',
+        description: `Consultant (Senior Band 3)`,
+        quantity: 1,
+        unit: 'weeks',
+        unitCost: config.consultingRate,
+        totalCost: config.consultingRate,
+        vendor: 'Vendor',
+        notes: 'Presto rates'
+      }
+    ];
+
+    // Detailed BAU breakdown
+    const bauDetails = [
+      {
+        id: 'bau-1',
+        category: 'BAU',
         item: 'Resource/annum',
         description: `DW Architect (${config.resourceBand})`,
         quantity: config.bauResources,
@@ -241,53 +314,14 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       }
     ];
 
-    // Detailed consulting breakdown
-    const consultingDetails = [
-      {
-        id: 'consulting-1',
-        category: 'Consulting, Governance and Implementation',
-        item: 'Project Manager',
-        description: `Senior Project Manager (${config.resourceBand})`,
-        quantity: config.consultingWeeks,
-        unit: 'weeks',
-        unitCost: config.consultingRate * 0.3,
-        totalCost: config.consultingWeeks * config.consultingRate * 0.3,
-        vendor: 'Vendor',
-        notes: 'Project management and governance'
-      },
-      {
-        id: 'consulting-2',
-        category: 'Consulting, Governance and Implementation',
-        item: 'Solution Architect',
-        description: `Senior Solution Architect (${config.resourceBand})`,
-        quantity: config.consultingWeeks,
-        unit: 'weeks',
-        unitCost: config.consultingRate * 0.4,
-        totalCost: config.consultingWeeks * config.consultingRate * 0.4,
-        vendor: 'Vendor',
-        notes: 'Solution design and architecture'
-      },
-      {
-        id: 'consulting-3',
-        category: 'Consulting, Governance and Implementation',
-        item: 'Implementation Specialist',
-        description: `Implementation Specialist (${config.resourceBand})`,
-        quantity: config.consultingWeeks,
-        unit: 'weeks',
-        unitCost: config.consultingRate * 0.3,
-        totalCost: config.consultingWeeks * config.consultingRate * 0.3,
-        vendor: 'Vendor',
-        notes: 'Implementation and deployment'
-      }
-    ];
-
     setBomItems(overallItems);
     setConsultingItems(consultingDetails);
+    setBauItems(bauDetails);
   };
 
   const handleSave = (asNewVersion: boolean = false) => {
     // Combine all items for saving
-    const allItems = [...bomItems, ...consultingItems];
+    const allItems = [...bomItems, ...consultingItems, ...bauItems];
     const bomData = {
       name: bomName,
       description: bomDescription,
@@ -508,13 +542,14 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
           {/* BOM Items with Tabs */}
           <Card>
             <CardHeader>
-              <CardTitle>BOM Items ({bomItems.length + consultingItems.length})</CardTitle>
+              <CardTitle>BOM Items ({bomItems.length + consultingItems.length + bauItems.length})</CardTitle>
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="overall" className="w-full">
-                <TabsList className="grid w-full grid-cols-2">
+                <TabsList className="grid w-full grid-cols-3">
                   <TabsTrigger value="overall">Overall BOM</TabsTrigger>
                   <TabsTrigger value="consulting">Consulting, Governance and Implementation</TabsTrigger>
+                  <TabsTrigger value="bau">BAU</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="overall" className="mt-6">
@@ -760,13 +795,136 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     </div>
                   </div>
                 </TabsContent>
+
+                <TabsContent value="bau" className="mt-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-medium">BAU Detailed Breakdown</h3>
+                    <Button onClick={addBauItem} size="sm">
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add BAU Item
+                    </Button>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full">
+                      <thead className="bg-muted/50">
+                        <tr>
+                          <th className="p-3 text-left text-sm font-medium">Category</th>
+                          <th className="p-3 text-left text-sm font-medium">Component</th>
+                          <th className="p-3 text-left text-sm font-medium">Description</th>
+                          <th className="p-3 text-left text-sm font-medium">Quantity</th>
+                          <th className="p-3 text-left text-sm font-medium">Unit</th>
+                          <th className="p-3 text-left text-sm font-medium">Unit Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Total Cost</th>
+                          <th className="p-3 text-left text-sm font-medium">Vendor</th>
+                          <th className="p-3 text-left text-sm font-medium">Notes</th>
+                          <th className="p-3 text-left text-sm font-medium">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {bauItems.map((item) => (
+                          <tr key={item.id} className="border-t">
+                            <td className="p-3">
+                              <Input
+                                value={item.category || ''}
+                                onChange={(e) => updateBauItem(item.id, 'category', e.target.value)}
+                                placeholder="Category"
+                                className="min-w-[120px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.item || ''}
+                                onChange={(e) => updateBauItem(item.id, 'item', e.target.value)}
+                                placeholder="Component"
+                                className="min-w-[150px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.description || ''}
+                                onChange={(e) => updateBauItem(item.id, 'description', e.target.value)}
+                                placeholder="Description"
+                                className="min-w-[200px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                type="number"
+                                value={item.quantity || 0}
+                                onChange={(e) => updateBauItem(item.id, 'quantity', Number(e.target.value))}
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.unit || ''}
+                                onChange={(e) => updateBauItem(item.id, 'unit', e.target.value)}
+                                placeholder="Unit"
+                                className="min-w-[80px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                type="number"
+                                step="0.01"
+                                value={item.unitCost || 0}
+                                onChange={(e) => updateBauItem(item.id, 'unitCost', Number(e.target.value))}
+                                className="min-w-[100px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <div className="min-w-[100px] font-medium">
+                                ${(item.totalCost || 0).toLocaleString()}
+                              </div>
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.vendor || ''}
+                                onChange={(e) => updateBauItem(item.id, 'vendor', e.target.value)}
+                                placeholder="Vendor"
+                                className="min-w-[100px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Input
+                                value={item.notes || ''}
+                                onChange={(e) => updateBauItem(item.id, 'notes', e.target.value)}
+                                placeholder="Notes"
+                                className="min-w-[120px]"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => deleteBauItem(item.id)}
+                                className="text-destructive hover:text-destructive"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t mt-6">
+                    <div className="text-sm text-muted-foreground">
+                      BAU Items: {bauItems.length} | 
+                      Total Cost: ${bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0).toLocaleString()}
+                    </div>
+                  </div>
+                </TabsContent>
               </Tabs>
 
               <div className="flex items-center justify-between pt-6 border-t mt-6 bg-muted/20 p-4 rounded">
                 <div className="text-sm font-medium">
-                  <strong>Grand Total:</strong> All Items: {bomItems.length + consultingItems.length} | 
+                  <strong>Grand Total:</strong> All Items: {bomItems.length + consultingItems.length + bauItems.length} | 
                   Total Cost: ${(bomItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) + 
-                              consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
+                              consultingItems.reduce((sum, item) => sum + (item.totalCost || 0), 0) +
+                              bauItems.reduce((sum, item) => sum + (item.totalCost || 0), 0)).toLocaleString()}
                 </div>
               </div>
             </CardContent>
