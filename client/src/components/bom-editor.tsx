@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { 
   ArrowLeft, 
   Package,
@@ -17,13 +18,20 @@ import {
   X,
   GitBranch,
   Check,
-  ChevronsUpDown
+  ChevronsUpDown,
+  Download,
+  FileText,
+  FileSpreadsheet,
+  FileType
 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import * as XLSX from 'xlsx';
+import jsPDF from 'jspdf';
+import 'jspdf-autotable';
 
 interface BomEditorProps {
   bomId: string;
@@ -754,6 +762,117 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     updateBomMutation.mutate({ bomData, asNewVersion, shouldRedirect });
   };
 
+  // Export function for CSV, XLSX, and PDF
+  const handleExport = (format: 'csv' | 'xlsx' | 'pdf') => {
+    const allItems = [...bomItems, ...consultingItems, ...bauItems, ...licenseItems];
+    
+    // Prepare data for export
+    const exportData = allItems.map(item => ({
+      Category: item.category || '',
+      Component: item.component || '',
+      Description: item.description || '',
+      Quantity: item.quantity || 0,
+      'Unit Cost': item.unitCost ? `${selectedCurrency.symbol}${item.unitCost}` : '',
+      'Total Cost': item.totalCost ? `${selectedCurrency.symbol}${item.totalCost}` : '',
+      'Working Hours/Day': item.workingHoursPerDay || '',
+      'Total Working Hours': item.totalWorkingHours || '',
+      Duration: item.duration || '',
+      Location: item.location || '',
+      Country: item.country || '',
+      'BOM Tab': item.bomType || ''
+    }));
+
+    const bomInfo = {
+      'BOM Name': bomName,
+      'Description': bomDescription,
+      'Currency': `${selectedCurrency.symbol} ${selectedCurrency.code}`,
+      'Total Items': allItems.length,
+      'Export Date': new Date().toLocaleDateString()
+    };
+
+    if (format === 'csv') {
+      exportToCSV(exportData, bomInfo);
+    } else if (format === 'xlsx') {
+      exportToXLSX(exportData, bomInfo);
+    } else if (format === 'pdf') {
+      exportToPDF(exportData, bomInfo);
+    }
+  };
+
+  // CSV Export
+  const exportToCSV = (data: any[], info: any) => {
+    const csvContent = [
+      // BOM Info
+      `BOM Name,${info['BOM Name']}`,
+      `Description,${info['Description']}`,
+      `Currency,${info['Currency']}`,
+      `Total Items,${info['Total Items']}`,
+      `Export Date,${info['Export Date']}`,
+      '', // Empty line
+      // Headers
+      Object.keys(data[0] || {}).join(','),
+      // Data
+      ...data.map(row => Object.values(row).join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `${bomName || 'BOM'}_export.csv`;
+    link.click();
+    toast({ title: "Export Complete", description: "BOM exported as CSV successfully!" });
+  };
+
+  // XLSX Export
+  const exportToXLSX = (data: any[], info: any) => {
+    const workbook = XLSX.utils.book_new();
+    
+    // Create BOM Info sheet
+    const infoData = Object.entries(info).map(([key, value]) => [key, value]);
+    const infoSheet = XLSX.utils.aoa_to_sheet(infoData);
+    XLSX.utils.book_append_sheet(workbook, infoSheet, 'BOM Info');
+    
+    // Create Items sheet
+    const itemsSheet = XLSX.utils.json_to_sheet(data);
+    XLSX.utils.book_append_sheet(workbook, itemsSheet, 'BOM Items');
+    
+    XLSX.writeFile(workbook, `${bomName || 'BOM'}_export.xlsx`);
+    toast({ title: "Export Complete", description: "BOM exported as XLSX successfully!" });
+  };
+
+  // PDF Export
+  const exportToPDF = (data: any[], info: any) => {
+    const doc = new jsPDF();
+    
+    // Add title
+    doc.setFontSize(20);
+    doc.text('Bill of Materials (BOM) Export', 20, 20);
+    
+    // Add BOM info
+    doc.setFontSize(12);
+    let y = 40;
+    Object.entries(info).forEach(([key, value]) => {
+      doc.text(`${key}: ${value}`, 20, y);
+      y += 8;
+    });
+    
+    // Add table
+    const tableData = data.map(item => Object.values(item));
+    const headers = Object.keys(data[0] || {});
+    
+    (doc as any).autoTable({
+      head: [headers],
+      body: tableData,
+      startY: y + 10,
+      theme: 'grid',
+      styles: { fontSize: 8 },
+      headStyles: { fillColor: [41, 128, 185] }
+    });
+    
+    doc.save(`${bomName || 'BOM'}_export.pdf`);
+    toast({ title: "Export Complete", description: "BOM exported as PDF successfully!" });
+  };
+
   if (!bom) {
     return <div>Loading...</div>;
   }
@@ -808,19 +927,37 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   variant="outline" 
                   onClick={() => handleSave(false, false)}
                   disabled={updateBomMutation.isPending}
-                  data-testid="button-save-current"
+                  data-testid="button-only-save"
                 >
                   <Save className="w-4 h-4 mr-2" />
-                  Save v{bom.version}
+                  Only Save
                 </Button>
-                <Button 
-                  onClick={() => handleSave(true, false)}
-                  disabled={updateBomMutation.isPending}
-                  data-testid="button-save-new-version"
-                >
-                  <GitBranch className="w-4 h-4 mr-2" />
-                  Save as v{getNextVersion(bom.version)}
-                </Button>
+                
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button 
+                      disabled={updateBomMutation.isPending}
+                      data-testid="button-export"
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Export
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem onClick={() => handleExport('csv')} data-testid="export-csv">
+                      <FileText className="w-4 h-4 mr-2" />
+                      Export as CSV
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleExport('xlsx')} data-testid="export-xlsx">
+                      <FileSpreadsheet className="w-4 h-4 mr-2" />
+                      Export as XLSX
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleExport('pdf')} data-testid="export-pdf">
+                      <FileType className="w-4 h-4 mr-2" />
+                      Export as PDF
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 </div>
               </div>
 
