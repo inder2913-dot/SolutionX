@@ -56,20 +56,16 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   useEffect(() => {
     if (bom) {
       const allItems = bom.items || [];
-      // Split items into overall BOM, consulting details, and BAU
+      
+      // Filter items for detailed tabs only - consulting and BAU details (not summary rows)
       const consulting = allItems.filter((item: any) => 
-        item.category?.toLowerCase().includes('consulting') ||
-        item.category?.toLowerCase().includes('governance') ||
-        item.category?.toLowerCase().includes('implementation')
+        item.id?.startsWith('consulting-') // Only detailed consulting items
       );
       const bau = allItems.filter((item: any) => 
-        item.category?.toLowerCase().includes('bau')
+        item.id?.startsWith('bau-') // Only detailed BAU items
       );
       const overall = allItems.filter((item: any) => 
-        !item.category?.toLowerCase().includes('consulting') &&
-        !item.category?.toLowerCase().includes('governance') &&
-        !item.category?.toLowerCase().includes('implementation') &&
-        !item.category?.toLowerCase().includes('bau')
+        item.id?.startsWith('overall-') // Overall BOM summary items including consulting and BAU totals
       );
       
       setBomItems(overall);
