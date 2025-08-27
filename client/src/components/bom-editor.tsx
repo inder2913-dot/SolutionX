@@ -329,6 +329,35 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     }
   }, [config, bom]);
 
+  // Update existing items when location settings change
+  useEffect(() => {
+    if (bom && consultingItems.length > 0) {
+      // Update consulting items with new location settings
+      setConsultingItems(items => items.map(item => {
+        const newItem = { ...item };
+        if (item.location === 'Offshore') {
+          newItem.country = locationSettings.offshore.country;
+        } else if (item.location === 'Onsite') {
+          newItem.country = locationSettings.onsite.country;
+        }
+        return newItem;
+      }));
+    }
+    
+    if (bom && bauItems.length > 0) {
+      // Update BAU items with new location settings
+      setBauItems(items => items.map(item => {
+        const newItem = { ...item };
+        if (item.location === 'Offshore') {
+          newItem.country = locationSettings.offshore.country;
+        } else if (item.location === 'Onsite') {
+          newItem.country = locationSettings.onsite.country;
+        }
+        return newItem;
+      }));
+    }
+  }, [locationSettings, bom]);
+
   const updateBomMutation = useMutation({
     mutationFn: async ({ bomData, asNewVersion, shouldRedirect = false }: { bomData: any; asNewVersion: boolean; shouldRedirect?: boolean }) => {
       if (asNewVersion) {
@@ -580,7 +609,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'Planning and implementation phase',
         duration: config.consultingWeeks,
-        durationUnit: 'Weeks'
+        durationUnit: 'Weeks',
+        location: 'Offshore',
+        country: locationSettings.offshore.country,
+        workingHoursPerDay: config.consultingPerDayHours,
+        totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       },
       {
         id: 'consulting-2',
@@ -594,7 +627,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'Testing and validation phase',
         duration: config.consultingWeeks,
-        durationUnit: 'Weeks'
+        durationUnit: 'Weeks',
+        location: 'Offshore',
+        country: locationSettings.offshore.country,
+        workingHoursPerDay: config.consultingPerDayHours,
+        totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       },
       {
         id: 'consulting-3',
@@ -608,7 +645,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'Deployment phase',
         duration: config.consultingWeeks,
-        durationUnit: 'Weeks'
+        durationUnit: 'Weeks',
+        location: 'Onsite',
+        country: locationSettings.onsite.country,
+        workingHoursPerDay: config.consultingPerDayHours,
+        totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       },
       {
         id: 'consulting-4',
@@ -622,7 +663,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'Optional ITSM integration',
         duration: config.consultingWeeks,
-        durationUnit: 'Weeks'
+        durationUnit: 'Weeks',
+        location: 'Offshore',
+        country: locationSettings.offshore.country,
+        workingHoursPerDay: config.consultingPerDayHours,
+        totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       },
       {
         id: 'consulting-5',
@@ -636,7 +681,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'Project management and governance',
         duration: config.consultingWeeks,
-        durationUnit: 'Weeks'
+        durationUnit: 'Weeks',
+        location: 'Onsite',
+        country: locationSettings.onsite.country,
+        workingHoursPerDay: config.consultingPerDayHours,
+        totalWorkingHours: config.consultingPerDayHours * 5 * config.consultingWeeks
       }
     ];
 
@@ -654,7 +703,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'Ongoing architecture support',
         duration: config.dealDuration,
-        durationUnit: config.dealDurationUnit
+        durationUnit: config.dealDurationUnit,
+        location: 'Offshore',
+        country: locationSettings.offshore.country,
+        workingHoursPerDay: config.bauPerDayHours,
+        totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       },
       {
         id: 'bau-2',
@@ -668,7 +721,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'System monitoring and support',
         duration: config.dealDuration,
-        durationUnit: config.dealDurationUnit
+        durationUnit: config.dealDurationUnit,
+        location: 'Offshore',
+        country: locationSettings.offshore.country,
+        workingHoursPerDay: config.bauPerDayHours,
+        totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       },
       {
         id: 'bau-3',
@@ -682,7 +739,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'Regular maintenance and updates',
         duration: config.dealDuration,
-        durationUnit: config.dealDurationUnit
+        durationUnit: config.dealDurationUnit,
+        location: 'Onsite',
+        country: locationSettings.onsite.country,
+        workingHoursPerDay: config.bauPerDayHours,
+        totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       },
       {
         id: 'bau-4',
@@ -696,7 +757,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'ITSM service management',
         duration: config.dealDuration,
-        durationUnit: config.dealDurationUnit
+        durationUnit: config.dealDurationUnit,
+        location: 'Offshore',
+        country: locationSettings.offshore.country,
+        workingHoursPerDay: config.bauPerDayHours,
+        totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       },
       {
         id: 'bau-5',
@@ -710,7 +775,11 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         vendor: 'G7-G10',
         notes: 'Ongoing project coordination',
         duration: config.dealDuration,
-        durationUnit: config.dealDurationUnit
+        durationUnit: config.dealDurationUnit,
+        location: 'Onsite',
+        country: locationSettings.onsite.country,
+        workingHoursPerDay: config.bauPerDayHours,
+        totalWorkingHours: config.bauPerDayHours * 5 * config.bauWeeks
       }
     ];
 
@@ -985,7 +1054,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     }));
                   }}>
                     <SelectTrigger className="w-32">
-                      <SelectValue placeholder="Country" />
+                      <SelectValue placeholder="Country">
+                        {locationSettings.offshore.country || "Country"}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent className="max-h-64 overflow-y-auto">
                       {COUNTRIES.map((country) => (
@@ -1022,7 +1093,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                     }));
                   }}>
                     <SelectTrigger className="w-32">
-                      <SelectValue placeholder="Country" />
+                      <SelectValue placeholder="Country">
+                        {locationSettings.onsite.country || "Country"}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent className="max-h-64 overflow-y-auto">
                       {COUNTRIES.map((country) => (
