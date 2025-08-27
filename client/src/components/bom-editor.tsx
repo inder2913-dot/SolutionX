@@ -165,7 +165,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
     aiLicenseUnitCost: 3,
     deviceCount: 4800,
     consultingWeeks: 12,
-    consultingRate: 20721.25,
+    consultingHourlyRate: 150,
+    consultingPerDayHours: 8,
+    consultingResources: 2.4, // Total FTE from consulting breakdown (0.5+1+0.5+0.25+0.15)
     bauResources: 1,
     bauWeeklyRate: 2826.92, // 147000 / 52 weeks
     resourceBand: 'G7-G10 (Offshore)',
@@ -414,8 +416,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'Total from detailed breakdown',
         quantity: 1,
         unit: 'NA',
-        unitCost: (0.5 + 1 + 0.5 + 0.25 + 0.15) * config.bauWeeklyRate * config.consultingWeeks,
-        totalCost: (0.5 + 1 + 0.5 + 0.25 + 0.15) * config.bauWeeklyRate * config.consultingWeeks,
+        unitCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks * config.consultingResources,
+        totalCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks * config.consultingResources,
         vendor: '$',
         notes: 'See Consulting tab for details'
       },
@@ -442,8 +444,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO - IMS - Workplace Engineering Track Consultant',
         quantity: 0.5,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * config.consultingWeeks,
-        totalCost: 0.5 * config.bauWeeklyRate * config.consultingWeeks,
+        unitCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
+        totalCost: 0.5 * config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
         vendor: 'G7-G10',
         notes: 'Planning and implementation phase',
         duration: config.consultingWeeks,
@@ -456,8 +458,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO - IMS - Workplace Engineering Track Consultant',
         quantity: 1,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * config.consultingWeeks,
-        totalCost: 1 * config.bauWeeklyRate * config.consultingWeeks,
+        unitCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
+        totalCost: 1 * config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
         vendor: 'G7-G10',
         notes: 'Testing and validation phase',
         duration: config.consultingWeeks,
@@ -470,8 +472,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO - IMS - Workplace Engineering Track Consultant',
         quantity: 0.5,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * config.consultingWeeks,
-        totalCost: 0.5 * config.bauWeeklyRate * config.consultingWeeks,
+        unitCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
+        totalCost: 0.5 * config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
         vendor: 'G7-G10',
         notes: 'Deployment phase',
         duration: config.consultingWeeks,
@@ -484,8 +486,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO-IMS-ESMI Architect',
         quantity: 0.25,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * config.consultingWeeks,
-        totalCost: 0.25 * config.bauWeeklyRate * config.consultingWeeks,
+        unitCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
+        totalCost: 0.25 * config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
         vendor: 'G7-G10',
         notes: 'Optional ITSM integration',
         duration: config.consultingWeeks,
@@ -498,8 +500,8 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         description: 'ITO - IMS - Project Manager',
         quantity: 0.15,
         unit: 'FTE',
-        unitCost: config.bauWeeklyRate * config.consultingWeeks,
-        totalCost: 0.15 * config.bauWeeklyRate * config.consultingWeeks,
+        unitCost: config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
+        totalCost: 0.15 * config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks,
         vendor: 'G7-G10',
         notes: 'Project management and governance',
         duration: config.consultingWeeks,
@@ -787,15 +789,39 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                 </TabsContent>
 
                 <TabsContent value="consulting" className="mt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
-                      <Label htmlFor="consulting-rate">Consulting Rate ($)</Label>
+                      <Label htmlFor="consulting-hourly-rate">Hourly Rate ($)</Label>
                       <Input
-                        id="consulting-rate"
+                        id="consulting-hourly-rate"
                         type="number"
                         step="0.01"
-                        value={config.consultingRate}
-                        onChange={(e) => setConfig({...config, consultingRate: Number(e.target.value)})}
+                        value={config.consultingHourlyRate}
+                        onChange={(e) => setConfig({...config, consultingHourlyRate: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="consulting-per-day-hours">Per Day Hours</Label>
+                      <Input
+                        id="consulting-per-day-hours"
+                        type="number"
+                        step="0.5"
+                        value={config.consultingPerDayHours}
+                        onChange={(e) => setConfig({...config, consultingPerDayHours: Number(e.target.value)})}
+                        className="mt-1"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="consulting-resources">Consulting Resources</Label>
+                      <Input
+                        id="consulting-resources"
+                        type="number"
+                        step="0.1"
+                        value={config.consultingResources}
+                        onChange={(e) => setConfig({...config, consultingResources: Number(e.target.value)})}
                         className="mt-1"
                       />
                     </div>
@@ -810,7 +836,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         className="mt-1"
                       />
                     </div>
-                    
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-1 gap-4 mt-4">
                     <div>
                       <Label htmlFor="resource-band">Resource Band</Label>
                       <Select 
@@ -834,7 +862,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                   
                   <div className="mt-4 p-3 bg-blue-50 rounded border">
                     <p className="text-sm text-blue-800">
-                      <strong>Preview:</strong> Consulting: ${config.consultingRate.toLocaleString()} | 
+                      <strong>Preview:</strong> Consulting: ${(config.consultingHourlyRate * config.consultingPerDayHours * 5 * config.consultingWeeks * config.consultingResources).toLocaleString()} | 
                       Duration: {config.consultingWeeks} Weeks | 
                       Band: {config.resourceBand}
                     </p>
