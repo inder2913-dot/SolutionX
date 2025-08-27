@@ -342,14 +342,27 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
   // Track which items have been manually overridden
   const [manuallyOverriddenItems, setManuallyOverriddenItems] = useState<Set<string>>(new Set());
 
+  // Track when BOM data is fully loaded (including manual overrides)
+  const [isBomFullyLoaded, setIsBomFullyLoaded] = useState(false);
+  
+  useEffect(() => {
+    if (bom && bom.manuallyOverriddenItems !== undefined) {
+      // BOM is fully loaded when both bom exists and manual overrides are processed
+      setIsBomFullyLoaded(true);
+    } else {
+      setIsBomFullyLoaded(false);
+    }
+  }, [bom]);
+
   // Initial population when BOM loads - only fill empty countries, preserve database values and manual overrides
   useEffect(() => {
     console.log('Initial population effect running with:');
     console.log('- BOM exists:', !!bom);
+    console.log('- BOM fully loaded:', isBomFullyLoaded);
     console.log('- LocationSettings:', locationSettings);
     console.log('- ManuallyOverriddenItems:', Array.from(manuallyOverriddenItems));
     
-    if (bom && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
+    if (isBomFullyLoaded && locationSettings && (locationSettings.offshore.country || locationSettings.onsite.country)) {
       // Only populate items that have location but no country AND aren't manually overridden
       setConsultingItems(items => {
         console.log('Processing consulting items for initial population:', items.map(item => ({ id: item.id, location: item.location, country: item.country, isOverridden: manuallyOverriddenItems.has(item.id) })));
@@ -383,7 +396,7 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
         return item; // Keep existing country values and manual overrides
       }));
     }
-  }, [bom, locationSettings, manuallyOverriddenItems]); // Include manuallyOverriddenItems in dependencies
+  }, [isBomFullyLoaded, locationSettings, manuallyOverriddenItems]); // Wait for BOM to be fully loaded
 
   // Handle user changes to global location settings
   const handleLocationSettingsChange = (newSettings: any) => {

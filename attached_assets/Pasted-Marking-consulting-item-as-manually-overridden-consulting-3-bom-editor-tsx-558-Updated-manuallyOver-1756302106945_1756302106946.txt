@@ -1,0 +1,58 @@
+Marking consulting item as manually overridden: consulting-3
+bom-editor.tsx:558 Updated manuallyOverriddenItems: ['consulting-3']
+bom-editor.tsx:347 Initial population effect running with:
+bom-editor.tsx:348 - BOM exists: true
+bom-editor.tsx:349 - LocationSettings: {onsite: {…}, offshore: {…}}
+bom-editor.tsx:350 - ManuallyOverriddenItems: ['consulting-3']
+bom-editor.tsx:355 Processing consulting items for initial population: (5) [{…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:358 Item consulting-1: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-2: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-3: shouldUpdate=false, location=Onsite, country=Chile, overridden=true
+bom-editor.tsx:358 Item consulting-4: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-5: shouldUpdate=false, location=Onsite, country=Bolivia, overridden=false
+bom-editor.tsx:927 Saving BOM with manuallyOverriddenItems: ['consulting-3']
+bom-editor.tsx:325 Restoring manually overridden items: ['consulting-3']
+bom-editor.tsx:330 Consulting items loaded from database: (5) [{…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:347 Initial population effect running with:
+bom-editor.tsx:348 - BOM exists: true
+bom-editor.tsx:349 - LocationSettings: {onsite: {…}, offshore: {…}}
+bom-editor.tsx:350 - ManuallyOverriddenItems: ['consulting-3']
+bom-editor.tsx:355 Processing consulting items for initial population: (5) [{…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:358 Item consulting-1: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-2: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-3: shouldUpdate=false, location=Onsite, country=Chile, overridden=true
+bom-editor.tsx:358 Item consulting-4: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-5: shouldUpdate=false, location=Onsite, country=Bolivia, overridden=false
+bom-editor.tsx:347 Initial population effect running with:
+bom-editor.tsx:348 - BOM exists: true
+bom-editor.tsx:349 - LocationSettings: {onsite: {…}, offshore: {…}}
+bom-editor.tsx:350 - ManuallyOverriddenItems: ['consulting-3']
+bom-editor.tsx:355 Processing consulting items for initial population: (5) [{…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:358 Item consulting-1: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-2: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-3: shouldUpdate=false, location=Onsite, country=Chile, overridden=true
+bom-editor.tsx:358 Item consulting-4: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-5: shouldUpdate=false, location=Onsite, country=Bolivia, overridden=false
+bom-editor.tsx:927 Saving BOM with manuallyOverriddenItems: ['consulting-3']
+bom-editor.tsx:325 Restoring manually overridden items: ['consulting-3']
+bom-editor.tsx:330 Consulting items loaded from database: (5) [{…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:347 Initial population effect running with:
+bom-editor.tsx:348 - BOM exists: true
+bom-editor.tsx:349 - LocationSettings: {onsite: {…}, offshore: {…}}
+bom-editor.tsx:350 - ManuallyOverriddenItems: ['consulting-3']
+bom-editor.tsx:355 Processing consulting items for initial population: (5) [{…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:358 Item consulting-1: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-2: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-3: shouldUpdate=false, location=Onsite, country=Chile, overridden=true
+bom-editor.tsx:358 Item consulting-4: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-5: shouldUpdate=false, location=Onsite, country=Bolivia, overridden=false
+bom-editor.tsx:347 Initial population effect running with:
+bom-editor.tsx:348 - BOM exists: true
+bom-editor.tsx:349 - LocationSettings: {onsite: {…}, offshore: {…}}
+bom-editor.tsx:350 - ManuallyOverriddenItems: ['consulting-3']
+bom-editor.tsx:355 Processing consulting items for initial population: (5) [{…}, {…}, {…}, {…}, {…}]
+bom-editor.tsx:358 Item consulting-1: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-2: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-3: shouldUpdate=false, location=Onsite, country=Chile, overridden=true
+bom-editor.tsx:358 Item consulting-4: shouldUpdate=false, location=Offshore, country=Argentina, overridden=false
+bom-editor.tsx:358 Item consulting-5: shouldUpdate=false, location=Onsite, country=Bolivia, overridden=false
