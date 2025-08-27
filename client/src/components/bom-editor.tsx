@@ -819,35 +819,26 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to update existing BOM items
   const applyTDxConfiguration = () => {
-    console.log('Apply TDx Configuration called');
-    console.log('consultingLocationSettings:', consultingLocationSettings);
-    console.log('consultingItems before:', consultingItems);
-    
     // Update existing Consulting items with location settings
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
-      console.log('Processing item:', item.location, item);
       
       // Apply offshore settings to offshore items
       if (item.location === 'Offshore') {
-        console.log('Applying offshore settings:', consultingLocationSettings.offshore);
         if (consultingLocationSettings.offshore.country) {
           updatedItem.country = consultingLocationSettings.offshore.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.offshore.wagesPerHour;
         updatedItem.workingHoursPerDay = consultingLocationSettings.offshore.workingHoursPerDay ?? 8;
-        console.log('Updated offshore item:', updatedItem);
       }
       
       // Apply onsite settings to onsite items
       if (item.location === 'Onsite') {
-        console.log('Applying onsite settings:', consultingLocationSettings.onsite);
         if (consultingLocationSettings.onsite.country) {
           updatedItem.country = consultingLocationSettings.onsite.country;
         }
         updatedItem.wagesPerHour = consultingLocationSettings.onsite.wagesPerHour;
         updatedItem.workingHoursPerDay = consultingLocationSettings.onsite.workingHoursPerDay ?? 8;
-        console.log('Updated onsite item:', updatedItem);
       }
       
       return updatedItem;
@@ -1729,9 +1720,9 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         <div>
                           <Label className="text-sm font-medium text-blue-700">Country</Label>
                           <Select value={consultingLocationSettings.offshore.country} onValueChange={(value) => {
-                            setBauLocationSettings({
-                              ...bauLocationSettings,
-                              offshore: { ...bauLocationSettings.offshore, country: value }
+                            setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              offshore: { ...consultingLocationSettings.offshore, country: value }
                             });
                           }}>
                             <SelectTrigger className="mt-1">
@@ -1751,10 +1742,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.01"
-                            value={bauLocationSettings.offshore.wagesPerHour}
-                            onChange={(e) => setBauLocationSettings({
-                              ...bauLocationSettings,
-                              offshore: { ...bauLocationSettings.offshore, wagesPerHour: Number(e.target.value) }
+                            value={consultingLocationSettings.offshore.wagesPerHour}
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              offshore: { ...consultingLocationSettings.offshore, wagesPerHour: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="35"
@@ -1765,10 +1756,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => setBauLocationSettings({
-                              ...bauLocationSettings,
-                              offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            value={consultingLocationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
@@ -1879,10 +1870,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => setBauLocationSettings({
-                              ...bauLocationSettings,
-                              offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            value={consultingLocationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
@@ -2320,10 +2311,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => setBauLocationSettings({
-                              ...bauLocationSettings,
-                              offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            value={consultingLocationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
@@ -2434,10 +2425,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                           <Input
                             type="number"
                             step="0.5"
-                            value={bauLocationSettings.offshore.workingHoursPerDay}
-                            onChange={(e) => setBauLocationSettings({
-                              ...bauLocationSettings,
-                              offshore: { ...bauLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
+                            value={consultingLocationSettings.offshore.workingHoursPerDay}
+                            onChange={(e) => setConsultingLocationSettings({
+                              ...consultingLocationSettings,
+                              offshore: { ...consultingLocationSettings.offshore, workingHoursPerDay: Number(e.target.value) }
                             })}
                             className="mt-1"
                             placeholder="8"
