@@ -822,6 +822,10 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
 
   // Apply TDx Configuration to update existing BOM items
   const applyTDxConfiguration = () => {
+    console.log('🔧 APPLYING TDx CONFIGURATION:');
+    console.log('📊 Consulting offshore hours:', consultingLocationSettings.offshore.workingHoursPerDay, 'type:', typeof consultingLocationSettings.offshore.workingHoursPerDay);
+    console.log('📊 Consulting onsite hours:', consultingLocationSettings.onsite.workingHoursPerDay, 'type:', typeof consultingLocationSettings.onsite.workingHoursPerDay);
+    console.log('📊 Current consulting items before:', consultingItems.map(item => ({id: item.id, location: item.location, currentHours: item.workingHoursPerDay})));
     // Update existing Consulting items with location settings
     setConsultingItems(items => items.map(item => {
       const updatedItem = { ...item };
