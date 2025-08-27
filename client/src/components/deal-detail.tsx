@@ -396,6 +396,18 @@ function BomEditor({ bom, onSave, onCancel }: {
   const [bomItems, setBomItems] = useState<any[]>(bom.items || []);
   const [bomName, setBomName] = useState(bom.name || '');
   const [bomDescription, setBomDescription] = useState(bom.description || '');
+  
+  // Configuration state
+  const [config, setConfig] = useState({
+    licenseUnitCost: 10,
+    aiLicenseUnitCost: 3,
+    deviceCount: 4800,
+    consultingWeeks: 12,
+    consultingRate: 20721.25,
+    bauResources: 1,
+    bauWeeklyRate: 2826.92, // 147000 / 52 weeks
+    resourceBand: 'G7-G10 (Offshore)'
+  });
 
   const addItem = () => {
     const newItem = {
@@ -429,6 +441,61 @@ function BomEditor({ bom, onSave, onCancel }: {
 
   const deleteItem = (id: string) => {
     setBomItems(items => items.filter(item => item.id !== id));
+  };
+
+  // Auto-populate items based on configuration
+  const generateItemsFromConfig = () => {
+    const generatedItems = [
+      {
+        id: '1',
+        category: 'License Cost English',
+        item: 'Per device/annum',
+        description: `License (Standard) - 52 weeks`,
+        quantity: config.deviceCount,
+        unit: 'weeks',
+        unitCost: config.licenseUnitCost,
+        totalCost: config.deviceCount * config.licenseUnitCost,
+        vendor: 'Device License',
+        notes: 'No markup added'
+      },
+      {
+        id: '2',
+        category: 'AI Intelligence Package (Optional)',
+        item: 'Per device/annum',
+        description: `License (Premium) - 52 weeks`,
+        quantity: config.deviceCount,
+        unit: 'weeks',
+        unitCost: config.aiLicenseUnitCost,
+        totalCost: config.deviceCount * config.aiLicenseUnitCost,
+        vendor: 'AI License',
+        notes: 'No markup added'
+      },
+      {
+        id: '3',
+        category: 'Consulting, Governance and Implementation',
+        item: 'Fixed / OneTime',
+        description: `Consultant (Senior Band 3)`,
+        quantity: 1,
+        unit: 'weeks',
+        unitCost: config.consultingRate,
+        totalCost: config.consultingRate,
+        vendor: 'Vendor',
+        notes: 'Presto rates'
+      },
+      {
+        id: '4',
+        category: 'BAU',
+        item: 'Resource/annum',
+        description: `DW Architect (${config.resourceBand})`,
+        quantity: config.bauResources,
+        unit: 'weeks',
+        unitCost: config.bauWeeklyRate * 52, // Annual cost
+        totalCost: config.bauResources * config.bauWeeklyRate * 52,
+        vendor: 'Vendor',
+        notes: 'ITO - IMS - Workplace Engineering Track Specialist'
+      }
+    ];
+    setBomItems(generatedItems);
   };
 
   const handleSave = () => {
@@ -467,6 +534,128 @@ function BomEditor({ bom, onSave, onCancel }: {
         </div>
       </div>
 
+      {/* Configuration Section */}
+      <div className="border rounded-lg p-6 bg-muted/30">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="font-semibold text-lg">TDx Configuration</h3>
+          <Button onClick={generateItemsFromConfig} variant="outline" size="sm">
+            Apply Configuration
+          </Button>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <Label htmlFor="license-cost">License Unit Cost ($)</Label>
+            <Input
+              id="license-cost"
+              type="number"
+              step="0.01"
+              value={config.licenseUnitCost}
+              onChange={(e) => setConfig({...config, licenseUnitCost: Number(e.target.value)})}
+              className="mt-1"
+            />
+          </div>
+          
+          <div>
+            <Label htmlFor="ai-license-cost">AI License Unit Cost ($)</Label>
+            <Input
+              id="ai-license-cost"
+              type="number"
+              step="0.01"
+              value={config.aiLicenseUnitCost}
+              onChange={(e) => setConfig({...config, aiLicenseUnitCost: Number(e.target.value)})}
+              className="mt-1"
+            />
+          </div>
+          
+          <div>
+            <Label htmlFor="device-count">Device Count</Label>
+            <Input
+              id="device-count"
+              type="number"
+              value={config.deviceCount}
+              onChange={(e) => setConfig({...config, deviceCount: Number(e.target.value)})}
+              className="mt-1"
+            />
+          </div>
+          
+          <div>
+            <Label htmlFor="resource-band">Resource Band</Label>
+            <Select 
+              value={config.resourceBand} 
+              onValueChange={(value) => setConfig({...config, resourceBand: value})}
+            >
+              <SelectTrigger className="mt-1">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="G7-G10 (Offshore)">G7-G10 (Offshore)</SelectItem>
+                <SelectItem value="G5-G6 (Offshore)">G5-G6 (Offshore)</SelectItem>
+                <SelectItem value="G3-G4 (Offshore)">G3-G4 (Offshore)</SelectItem>
+                <SelectItem value="Senior (Band 3)">Senior (Band 3)</SelectItem>
+                <SelectItem value="Mid-Level (Band 2)">Mid-Level (Band 2)</SelectItem>
+                <SelectItem value="Junior (Band 1)">Junior (Band 1)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          
+          <div>
+            <Label htmlFor="consulting-rate">Consulting Rate ($)</Label>
+            <Input
+              id="consulting-rate"
+              type="number"
+              step="0.01"
+              value={config.consultingRate}
+              onChange={(e) => setConfig({...config, consultingRate: Number(e.target.value)})}
+              className="mt-1"
+            />
+          </div>
+          
+          <div>
+            <Label htmlFor="bau-resources">BAU Resources</Label>
+            <Input
+              id="bau-resources"
+              type="number"
+              value={config.bauResources}
+              onChange={(e) => setConfig({...config, bauResources: Number(e.target.value)})}
+              className="mt-1"
+            />
+          </div>
+          
+          <div>
+            <Label htmlFor="bau-weekly-rate">BAU Weekly Rate ($)</Label>
+            <Input
+              id="bau-weekly-rate"
+              type="number"
+              step="0.01"
+              value={config.bauWeeklyRate}
+              onChange={(e) => setConfig({...config, bauWeeklyRate: Number(e.target.value)})}
+              className="mt-1"
+            />
+          </div>
+          
+          <div>
+            <Label htmlFor="consulting-weeks">Consulting Weeks</Label>
+            <Input
+              id="consulting-weeks"
+              type="number"
+              value={config.consultingWeeks}
+              onChange={(e) => setConfig({...config, consultingWeeks: Number(e.target.value)})}
+              className="mt-1"
+            />
+          </div>
+        </div>
+        
+        <div className="mt-4 p-3 bg-blue-50 rounded border">
+          <p className="text-sm text-blue-800">
+            <strong>Preview:</strong> License: ${(config.deviceCount * config.licenseUnitCost).toLocaleString()} | 
+            AI: ${(config.deviceCount * config.aiLicenseUnitCost).toLocaleString()} | 
+            Consulting: ${config.consultingRate.toLocaleString()} | 
+            BAU Annual: ${(config.bauResources * config.bauWeeklyRate * 52).toLocaleString()}
+          </p>
+        </div>
+      </div>
+
       {/* BOM Items Table */}
       <div className="border rounded-lg overflow-hidden">
         <div className="bg-muted p-4 flex items-center justify-between">
@@ -494,7 +683,7 @@ function BomEditor({ bom, onSave, onCancel }: {
               </tr>
             </thead>
             <tbody>
-              {bomItems.map((item, index) => (
+              {bomItems.map((item) => (
                 <tr key={item.id} className="border-t">
                   <td className="p-3">
                     <Input
