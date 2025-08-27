@@ -909,34 +909,36 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
       return updatedItem;
     }));
 
-    // Configuration applied - automatically save to persist changes
-    const bomData = {
-      id: bomId,
-      name: bomName,
-      description: bomDescription,
-      items: [...consultingItems, ...bauItems, ...licenseItems, ...bomItems],
-      consultingItems,
-      bauItems,
-      licenseItems,
-      config,
-      selectedSolution,
-      nexthinkConfig,
-      currency: selectedCurrency,
-      consultingLocationSettings,
-      bauLocationSettings,
-      manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
-      manuallyOverriddenWages: Array.from(manuallyOverriddenWages)
-    };
-    
-    // Automatically save to database
-    updateBomMutation.mutate({ bomData, asNewVersion: false }, {
-      onSuccess: () => {
-        toast({
-          title: "Configuration Applied & Saved",
-          description: "Working hours configuration has been applied and saved successfully!",
-        });
-      }
-    });
+    // Configuration applied - wait for state updates then save
+    setTimeout(() => {
+      const bomData = {
+        id: bomId,
+        name: bomName,
+        description: bomDescription,
+        items: [...consultingItems, ...bauItems, ...licenseItems, ...bomItems],
+        consultingItems,
+        bauItems,
+        licenseItems,
+        config,
+        selectedSolution,
+        nexthinkConfig,
+        currency: selectedCurrency,
+        consultingLocationSettings,
+        bauLocationSettings,
+        manuallyOverriddenItems: Array.from(manuallyOverriddenItems),
+        manuallyOverriddenWages: Array.from(manuallyOverriddenWages)
+      };
+      
+      // Save to database with updated items
+      updateBomMutation.mutate({ bomData, asNewVersion: false }, {
+        onSuccess: () => {
+          toast({
+            title: "Configuration Applied & Saved",
+            description: "Working hours configuration has been applied and saved successfully!",
+          });
+        }
+      });
+    }, 100); // Small delay to ensure React state updates complete
   };
 
   const updateOverallItem = (id: string, field: string, value: any) => {
