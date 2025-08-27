@@ -15,15 +15,133 @@ import {
   Plus, 
   Save, 
   X,
-  GitBranch
+  GitBranch,
+  Check,
+  ChevronsUpDown
 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
 
 interface BomEditorProps {
   bomId: string;
   dealId: string;
   onBack: () => void;
+}
+
+// Predefined options for dropdowns
+const CATEGORIES = [
+  'Planning, Implementation and UAT',
+  'Functional Testing',
+  'Deployment',
+  'ITSM Integration', 
+  'Project Governance',
+  'BAU Operations',
+  'Monitoring & Support',
+  'Maintenance & Updates',
+  'Service Management',
+  'Project Coordination',
+  'License Cost',
+  'Software License',
+  'AI Platform License'
+];
+
+const COMPONENTS = [
+  'DW Architect',
+  'DW SME', 
+  'SCCM & APF SME',
+  'Service Now Developer/Architect (Optional)',
+  'Project Manager',
+  'Service Now Administrator',
+  'Project Coordinator',
+  'Base License',
+  'AI License'
+];
+
+const DESCRIPTIONS = [
+  'ITO - IMS - Workplace Engineering Track Consultant',
+  'ITO - IMS - Workplace Engineering Track Specialist',
+  'ITO-IMS-ESMI Architect',
+  'ITO - IMS - Project Manager',
+  'ITO-IMS-ESMI Specialist',
+  'ITO - IMS - Project Coordination'
+];
+
+interface ComboboxProps {
+  value: string;
+  onChange: (value: string) => void;
+  options: string[];
+  placeholder: string;
+  className?: string;
+}
+
+function Combobox({ value, onChange, options, placeholder, className }: ComboboxProps) {
+  const [open, setOpen] = useState(false);
+  const [inputValue, setInputValue] = useState(value);
+
+  // Sync inputValue with value prop
+  useEffect(() => {
+    setInputValue(value);
+  }, [value]);
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className={cn("justify-between text-xs", className)}
+        >
+          <input
+            value={inputValue}
+            onChange={(e) => {
+              setInputValue(e.target.value);
+              onChange(e.target.value);
+            }}
+            placeholder={placeholder}
+            className="flex-1 bg-transparent border-none outline-none text-xs"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                setOpen(false);
+              }
+            }}
+          />
+          <ChevronsUpDown className="ml-2 h-3 w-3 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-full p-0" align="start">
+        <Command>
+          <CommandInput placeholder={`Search ${placeholder.toLowerCase()}...`} className="text-xs" />
+          <CommandEmpty>No option found.</CommandEmpty>
+          <CommandGroup className="max-h-48 overflow-auto">
+            {options.map((option) => (
+              <CommandItem
+                key={option}
+                value={option}
+                onSelect={() => {
+                  setInputValue(option);
+                  onChange(option);
+                  setOpen(false);
+                }}
+                className="text-xs"
+              >
+                <Check
+                  className={cn(
+                    "mr-2 h-3 w-3",
+                    value === option ? "opacity-100" : "opacity-0"
+                  )}
+                />
+                {option}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
 }
 
 export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
@@ -801,27 +919,30 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         {bomItems.map((item) => (
                           <tr key={item.id} className="border-t">
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.category || ''}
-                                onChange={(e) => updateOverallItem(item.id, 'category', e.target.value)}
+                                onChange={(value) => updateOverallItem(item.id, 'category', value)}
+                                options={CATEGORIES}
                                 placeholder="Category"
-                                className="min-w-[100px] text-xs"
+                                className="min-w-[100px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.item || ''}
-                                onChange={(e) => updateOverallItem(item.id, 'item', e.target.value)}
+                                onChange={(value) => updateOverallItem(item.id, 'item', value)}
+                                options={COMPONENTS}
                                 placeholder="Component"
-                                className="min-w-[120px] text-xs"
+                                className="min-w-[120px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.description || ''}
-                                onChange={(e) => updateOverallItem(item.id, 'description', e.target.value)}
+                                onChange={(value) => updateOverallItem(item.id, 'description', value)}
+                                options={DESCRIPTIONS}
                                 placeholder="Description"
-                                className="min-w-[150px] text-xs"
+                                className="min-w-[150px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
@@ -926,27 +1047,30 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         {licenseItems.map((item) => (
                           <tr key={item.id} className="border-t">
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.category || ''}
-                                onChange={(e) => updateLicenseItem(item.id, 'category', e.target.value)}
+                                onChange={(value) => updateLicenseItem(item.id, 'category', value)}
+                                options={CATEGORIES}
                                 placeholder="Category"
-                                className="min-w-[100px] text-xs"
+                                className="min-w-[100px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.item || ''}
-                                onChange={(e) => updateLicenseItem(item.id, 'item', e.target.value)}
+                                onChange={(value) => updateLicenseItem(item.id, 'item', value)}
+                                options={COMPONENTS}
                                 placeholder="Component"
-                                className="min-w-[120px] text-xs"
+                                className="min-w-[120px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.description || ''}
-                                onChange={(e) => updateLicenseItem(item.id, 'description', e.target.value)}
+                                onChange={(value) => updateLicenseItem(item.id, 'description', value)}
+                                options={DESCRIPTIONS}
                                 placeholder="Description"
-                                className="min-w-[150px] text-xs"
+                                className="min-w-[150px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
@@ -1050,27 +1174,30 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         {consultingItems.map((item) => (
                           <tr key={item.id} className="border-t">
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.category || ''}
-                                onChange={(e) => updateConsultingItem(item.id, 'category', e.target.value)}
+                                onChange={(value) => updateConsultingItem(item.id, 'category', value)}
+                                options={CATEGORIES}
                                 placeholder="Category"
-                                className="min-w-[100px] text-xs"
+                                className="min-w-[100px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.item || ''}
-                                onChange={(e) => updateConsultingItem(item.id, 'item', e.target.value)}
+                                onChange={(value) => updateConsultingItem(item.id, 'item', value)}
+                                options={COMPONENTS}
                                 placeholder="Component"
-                                className="min-w-[120px] text-xs"
+                                className="min-w-[120px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.description || ''}
-                                onChange={(e) => updateConsultingItem(item.id, 'description', e.target.value)}
+                                onChange={(value) => updateConsultingItem(item.id, 'description', value)}
+                                options={DESCRIPTIONS}
                                 placeholder="Description"
-                                className="min-w-[150px] text-xs"
+                                className="min-w-[150px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
@@ -1197,27 +1324,30 @@ export default function BomEditor({ bomId, dealId, onBack }: BomEditorProps) {
                         {bauItems.map((item) => (
                           <tr key={item.id} className="border-t">
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.category || ''}
-                                onChange={(e) => updateBauItem(item.id, 'category', e.target.value)}
+                                onChange={(value) => updateBauItem(item.id, 'category', value)}
+                                options={CATEGORIES}
                                 placeholder="Category"
-                                className="min-w-[100px] text-xs"
+                                className="min-w-[100px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.item || ''}
-                                onChange={(e) => updateBauItem(item.id, 'item', e.target.value)}
+                                onChange={(value) => updateBauItem(item.id, 'item', value)}
+                                options={COMPONENTS}
                                 placeholder="Component"
-                                className="min-w-[120px] text-xs"
+                                className="min-w-[120px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
-                              <Input
+                              <Combobox
                                 value={item.description || ''}
-                                onChange={(e) => updateBauItem(item.id, 'description', e.target.value)}
+                                onChange={(value) => updateBauItem(item.id, 'description', value)}
+                                options={DESCRIPTIONS}
                                 placeholder="Description"
-                                className="min-w-[150px] text-xs"
+                                className="min-w-[150px]"
                               />
                             </td>
                             <td className="p-2 text-xs">
